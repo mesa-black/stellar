@@ -915,6 +915,9 @@ func TestStardate(t *testing.T) {
 	if !strings.Contains(body, `</dt><dd class="mono stardate" title="2026-11-26 10:00 UTC"><svg`) || !strings.Contains(body, `<dt>Date stellaire <button`) {
 		t.Error("the page does not give its stardate")
 	}
+	if !strings.Contains(body, "2026.90 : l&#39;année 2026, dont 90 % sont déjà passés") && !strings.Contains(body, "2026.90 : l'année 2026, dont 90 % sont déjà passés") {
+		t.Error("the words on the stardate do not speak of the stardate of the page")
+	}
 	if !strings.Contains(body, `</svg>2026.90</dd>`) {
 		t.Error("the stardate is not 2026.90")
 	}

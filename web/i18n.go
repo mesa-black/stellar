@@ -36,7 +36,7 @@ var messages = map[string]map[string]string{
 		"about.fingerprint":   "A short code that stands for the key. Same key, same code. Two different keys never share one. To compare two keys, compare this.",
 		"about.certificate":   "Three things: the type of key, the date after which the certificate is no longer valid, and who issued it. When the site renews it, the key often changes, and the sky too.",
 		"about.connection":    "How our server and the site encrypted their exchange. TLS is what puts the padlock in your browser; 1.3 is its latest version.",
-		"about.stardate":      "The date of this reading, Star Trek style: the year, then how much of the year has passed. 2026.90 is nine tenths into 2026. Just a wink.",
+		"about.stardate":      "The date of this reading, Star Trek style. %s: the year %s, %s%% of it already gone. Just a wink.",
 		"cert.until":          ", valid until %s",
 		"cert.issuer":         ", issued by %s",
 		"conn.exchange":       ", key exchange %s",
@@ -150,7 +150,7 @@ var messages = map[string]map[string]string{
 		"about.fingerprint":   "Un code court qui désigne la clé. Même clé, même code. Deux clés différentes n'ont jamais le même. Pour comparer deux clés, c'est lui qu'on compare.",
 		"about.certificate":   "Trois informations : le type de clé, la date après laquelle le certificat n'est plus valable, et qui l'a délivré. Quand le site le renouvelle, la clé change souvent, et le ciel aussi.",
 		"about.connection":    "Comment notre serveur et le site ont chiffré leur échange. TLS est ce qui affiche le cadenas dans votre navigateur ; 1.3 est sa version la plus récente.",
-		"about.stardate":      "La date de cette lecture, façon Star Trek : l'année, puis la part de l'année déjà passée. 2026.90, c'est 2026 aux neuf dixièmes. Juste un clin d'œil.",
+		"about.stardate":      "La date de cette lecture, façon Star Trek. %s : l'année %s, dont %s %% sont déjà passés. Juste un clin d'œil.",
 		"cert.until":          ", valide jusqu'au %s",
 		"cert.issuer":         ", émis par %s",
 		"conn.exchange":       ", échange de clés %s",
@@ -264,7 +264,7 @@ var messages = map[string]map[string]string{
 		"about.fingerprint":   "Un código corto que designa la clave. Misma clave, mismo código. Dos claves distintas nunca tienen el mismo. Para comparar dos claves, se compara este código.",
 		"about.certificate":   "Tres datos: el tipo de clave, la fecha a partir de la cual el certificado deja de ser válido, y quién lo emitió. Cuando el sitio lo renueva, la clave suele cambiar, y el cielo también.",
 		"about.connection":    "Cómo nuestro servidor y el sitio han cifrado su intercambio. TLS es lo que muestra el candado en su navegador; 1.3 es su versión más reciente.",
-		"about.stardate":      "La fecha de esta lectura, al estilo Star Trek: el año, y luego la parte del año ya pasada. 2026.90 son nueve décimas de 2026. Solo un guiño.",
+		"about.stardate":      "La fecha de esta lectura, al estilo Star Trek. %s: el año %s, del que ya ha pasado el %s %%. Solo un guiño.",
 		"cert.until":          ", válido hasta el %s",
 		"cert.issuer":         ", emitido por %s",
 		"conn.exchange":       ", intercambio de claves %s",
@@ -451,6 +451,18 @@ func (v view) S(key string, args ...any) string {
 		return msg
 	}
 	return fmt.Sprintf(msg, args...)
+}
+
+// AboutStardate says what the stardate of the page means, with the page's
+// own figures: the year, and how many hundredths of it are gone.
+func (v view) AboutStardate() template.HTML {
+	year, gone, _ := strings.Cut(v.Stardate, ".")
+	if trimmed := strings.TrimLeft(gone, "0"); trimmed != "" {
+		gone = trimmed
+	} else {
+		gone = "0"
+	}
+	return v.T("about.stardate", v.Stardate, year, gone)
 }
 
 // KindLabel names the kind of key in the page's language. OpenSSH key types
