@@ -223,6 +223,19 @@ jobs:
         name: Build the binaries
         run: docker build --target dist --build-arg "VERSION=$GITHUB_REF_NAME" --output dist .
       -
+        # A timestamp says the checksums, and the reference skies every
+        # implementation must draw, existed on the day of the release: the
+        # digest of each file is sent to the OpenTimestamps calendars, which
+        # anchor it in Bitcoin within a few hours. Only digests leave. A
+        # calendar that does not answer must not stop a release: the proof
+        # is then missing, and the log says so.
+        name: Timestamp the checksums and the reference skies
+        run: |
+          cp testdata/v1.json dist/reference-skies-v1.json
+          pipx install opentimestamps-client==0.8.0
+          ( cd dist && ots stamp SHA256SUMS reference-skies-v1.json ) ||
+            echo "::warning::The release is not timestamped: the calendars did not answer."
+      -
         name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}

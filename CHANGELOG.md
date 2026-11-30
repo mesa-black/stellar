@@ -26,6 +26,10 @@ and may be ahead of the last entry: what it has gained since is under
   whether its signature holds. Nothing is asked of anybody: the keys of
   the logs are built in (`ctlogs.json`, `make ctlogs`). The probe checks
   the site's own receipts, which tells when that list has grown old.
+- Releases are timestamped: `SHA256SUMS.ots` and
+  `reference-skies-v1.json.ots` are OpenTimestamps proofs, anchored in
+  Bitcoin, that the checksums and the reference skies existed on the day
+  of the release.
 - When a key given differs from the one a host serves, the site can look
   for it in the public certificate logs, and say whether it is one of the
   site's own keys or one no authority ever certified for that name.

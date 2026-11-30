@@ -26,6 +26,8 @@ podman run --rm ghcr.io/mesa-black/stellar:<commit> -host example.com
 
 Binaries exist for `linux` and `darwin`, on `amd64` and `arm64`; `SHA256SUMS` beside them lists their checksums. `stellar version` says which build is running.
 
+From the release after v0.5.0 on, `SHA256SUMS.ots` is an [OpenTimestamps](https://opentimestamps.org) proof that these checksums existed on the day of the release, anchored in Bitcoin, and `reference-skies-v1.json.ots` proves the same of the 32 reference skies: nobody, us included, can swap a binary or redraw a sky afterwards and keep the date. `ots info SHA256SUMS.ots` shows the proof and `ots verify SHA256SUMS.ots` checks it; a full check reads a Bitcoin block header, from a node of your own or through the verifier on opentimestamps.org. A proof is complete a few hours after the release; before that it names the calendar that will complete it.
+
 ## Build
 
 Stellar needs Go 1.27 or later and has no dependency outside the standard library. Without Go, `make image` builds everything in a container, with Podman or Docker (see [Container](#container)).
