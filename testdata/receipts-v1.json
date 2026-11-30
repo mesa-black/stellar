@@ -1,0 +1,42 @@
+{
+  "about": "A certificate authority and a log made for the tests: the receipts every implementation must read alike. Certificates are DER in base64.",
+  "at": 1795164720000,
+  "cases": [
+    {
+      "name": "a receipt of the known log, and one of a log nobody knows",
+      "certificate": "MIICYzCCAgqgAwIBAgIBAjAKBggqhkjOPQQDAjAaMRgwFgYDVQQDEw9TdGVsbGFyIFRlc3QgQ0EwIBcNMjMxMTE0MjIxMzIwWhgPMjA5NjEwMDIwNzA2NDBaMBYxFDASBgNVBAMTC2V4YW1wbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPuet6AkO+JmkL/aIxzsGqu3T/1TmQ0bfn92RMywHYYCeif8Co0PYBa5EVfW0FDi6rYGbOEhvJYlHSuywjyRJcqOCAUEwggE9MB8GA1UdIwQYMBaAFJbblEz+lOoXM2lNtSVT/yIlOau2MBYGA1UdEQQPMA2CC2V4YW1wbGUuY29tMIIBAAYKKwYBBAHWeQIEAgSB8QSB7gDsAHQAHUYHUbiLLqaJmqh52CS6sje6irb6Khv26feSQdUprvsAAAGh+CfLgAAABAMARTBDAiB/8qTosFmkBdvlyUtcgrc7tfzbNwLs/fx/W5IOn5EJ/wIfDlgFmJ6rms1Esj+3kyCFGMacccoUjt1RAe7kfG90qwB0ALHxbbtvyNxbyVyG1Sq34aqOcydkYcbzCdmdKFjvpbEmAAABofgny4AAAAQDAEUwQwIgf/Kk6LBZpAXb5clLXIK3O7X82zcC7P38f1uSDp+RCf8CHw5YBZieq5rNRLI/t5MghRjGnHHKFI7dUQHu5HxvdKswCgYIKoZIzj0EAwIDRwAwRAIgQoo19YQmlF9MSeoWa//b4WH3lb78mdjein+mQbvAsEgCIHccf5UQdfduNHQZVJB4VlZAHfydrh9VeiQeNLibM4CJ",
+      "want": [
+        {
+          "known": true,
+          "verified": true
+        },
+        {
+          "known": false,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "name": "the same receipt moved to another certificate",
+      "certificate": "MIIB6TCCAY+gAwIBAgIBAjAKBggqhkjOPQQDAjAaMRgwFgYDVQQDEw9TdGVsbGFyIFRlc3QgQ0EwIBcNMjMxMTE0MjIxMzIwWhgPMjA5NjEwMDIwNzA2NDBaMBYxFDASBgNVBAMTC2V4YW1wbGUub3JnMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPuet6AkO+JmkL/aIxzsGqu3T/1TmQ0bfn92RMywHYYCeif8Co0PYBa5EVfW0FDi6rYGbOEhvJYlHSuywjyRJcqOBxzCBxDAfBgNVHSMEGDAWgBSW25RM/pTqFzNpTbUlU/8iJTmrtjAWBgNVHREEDzANggtleGFtcGxlLm9yZzCBiAYKKwYBBAHWeQIEAgR6BHgAdgB0AB1GB1G4iy6miZqoedgkurI3uoq2+iob9un3kkHVKa77AAABofgny4AAAAQDAEUwQwIgf/Kk6LBZpAXb5clLXIK3O7X82zcC7P38f1uSDp+RCf8CHw5YBZieq5rNRLI/t5MghRjGnHHKFI7dUQHu5HxvdKswCgYIKoZIzj0EAwIDSAAwRQIhAMX8XfCsIZK6I49JUypOvQXI+ZJFS2d+/ztKJjLfcFQkAiBC++ePOgHYtp7WcJbS0pn1wWThNH4tcnFPb7dWnC3gnA==",
+      "want": [
+        {
+          "known": true,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "name": "a certificate without receipts",
+      "certificate": "MIIBWzCCAQKgAwIBAgIBAjAKBggqhkjOPQQDAjAaMRgwFgYDVQQDEw9TdGVsbGFyIFRlc3QgQ0EwIBcNMjMxMTE0MjIxMzIwWhgPMjA5NjEwMDIwNzA2NDBaMBYxFDASBgNVBAMTC2V4YW1wbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPuet6AkO+JmkL/aIxzsGqu3T/1TmQ0bfn92RMywHYYCeif8Co0PYBa5EVfW0FDi6rYGbOEhvJYlHSuywjyRJcqM7MDkwHwYDVR0jBBgwFoAUltuUTP6U6hczaU21JVP/IiU5q7YwFgYDVR0RBA8wDYILZXhhbXBsZS5jb20wCgYIKoZIzj0EAwIDRwAwRAIgUMxwotNrRJLsQ5oYg9nseDu6TAlcBqVzX19V+hLFcpACIAJy4R6IXV5gm7Nm+WSE+0z6gq+42+HntUmox9p8G1sw",
+      "want": []
+    }
+  ],
+  "issuer": "MIIBZjCCAQ2gAwIBAgIBATAKBggqhkjOPQQDAjAaMRgwFgYDVQQDEw9TdGVsbGFyIFRlc3QgQ0EwIBcNMjMxMTE0MjIxMzIwWhgPMjA5NjEwMDIwNzA2NDBaMBoxGDAWBgNVBAMTD1N0ZWxsYXIgVGVzdCBDQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABINJhdpW0cr5e8otOhWieLQs1dVsoMLCa+rakSNBhBtXLHnt+OFtyiBgi7wISn1P0BuhkEfBz6dJRNXgcEh7mQSjQjBAMA4GA1UdDwEB/wQEAwICBDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBSW25RM/pTqFzNpTbUlU/8iJTmrtjAKBggqhkjOPQQDAgNHADBEAiAgchjgun1/uSVDdTIFpyqVnWguE5V4fyVHV4f7tSe93gIgORueT/QVEdXDCc4C9D8HdWnlPm6kTEM2C9esU+VXYdY=",
+  "log": {
+    "id": "HUYHUbiLLqaJmqh52CS6sje6irb6Khv26feSQdUprvs=",
+    "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAERZ9sAnLo40txNU0fyJ58P5/TRPNFaTQyAyy5ozHQ8nbQvtbfoFqp5pyST4yss1r36JE6fMao2+jWsTFBp8bumQ==",
+    "name": "Stellar Test Log",
+    "operator": "Stellar"
+  }
+}

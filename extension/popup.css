@@ -21,6 +21,11 @@ h1 { margin: 12px 0 8px; font-size: 19px; font-weight: 600; letter-spacing: .03e
 dl { margin: 0 0 12px; }
 dt { color: var(--muted); font-size: 12px; margin-top: 8px; }
 dd { margin: 1px 0 0; overflow-wrap: anywhere; }
+#logs[data-state="ok"]::before { content: "✓ "; color: var(--ok); }
+#logs[data-state="none"], #logs[data-state="bad"] { color: var(--warn); }
+#logs ul { list-style: none; margin: 3px 0 0; padding: 0; color: var(--muted); font-size: 12px; }
+#logs li[data-state="ok"] span { color: var(--ok); }
+#logs li[data-state="bad"] span { color: var(--warn); }
 .mono { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 #check { padding-top: 10px; border-top: 1px solid var(--line); }
 #check p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }

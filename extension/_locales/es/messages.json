@@ -58,5 +58,38 @@
   },
   "grant": {
     "message": "Permitir en todos los sitios"
+  },
+  "labelLogs": {
+    "message": "Registros públicos"
+  },
+  "logsOk": {
+    "message": "Recibos verificados: $1 ($2), desde el $3"
+  },
+  "logsNone": {
+    "message": "Ningún recibo en este certificado: no se ha hecho público. Así es un certificado fabricado por un proxy de empresa, un antivirus, o alguien situado en el camino."
+  },
+  "logsBad": {
+    "message": "Recibos que no se verifican: $1 de $2"
+  },
+  "logsBlind": {
+    "message": "Hay recibos, pero el sitio no ha enviado lo necesario para comprobarlos."
+  },
+  "logsUnknown": {
+    "message": "Recibos de registros que esta versión no conoce: $1"
+  },
+  "logsUnread": {
+    "message": "No se han podido leer los recibos."
+  },
+  "logsLogUnknown": {
+    "message": "Un registro que esta versión no conoce"
+  },
+  "logsStateOk": {
+    "message": "firma verificada, $1"
+  },
+  "logsStateBad": {
+    "message": "firma no verificada, $1"
+  },
+  "logsStateUnknown": {
+    "message": "no comprobado, $1"
   }
 }

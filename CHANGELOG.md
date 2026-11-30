@@ -6,6 +6,11 @@ and may be ahead of the last entry: what it has gained since is under
 
 ## Unreleased
 
+- **Stellar for Firefox 0.6.0** checks the receipts of the public logs in
+  the certificate your own browser received, and lists them in its popup:
+  the certificate of a proxy or of somebody in the way has none that
+  verifies. The Go package and the extension read the same test
+  certificates, `testdata/receipts-v1.json`.
 - The foot of the site says that releases and reference skies are
   timestamped, and links to the proofs.
 

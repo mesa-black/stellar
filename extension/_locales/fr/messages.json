@@ -58,5 +58,38 @@
   },
   "grant": {
     "message": "Autoriser sur tous les sites"
+  },
+  "labelLogs": {
+    "message": "Journaux publics"
+  },
+  "logsOk": {
+    "message": "Reçus vérifiés : $1 ($2), depuis le $3"
+  },
+  "logsNone": {
+    "message": "Aucun reçu dans ce certificat : il n'a pas été rendu public. C'est ce à quoi ressemble un certificat fabriqué par un proxy d'entreprise, un antivirus, ou quelqu'un placé sur le chemin."
+  },
+  "logsBad": {
+    "message": "Reçus qui ne se vérifient pas : $1 sur $2"
+  },
+  "logsBlind": {
+    "message": "Des reçus sont là, mais le site n'a pas envoyé de quoi les vérifier."
+  },
+  "logsUnknown": {
+    "message": "Reçus de journaux que cette version ne connaît pas : $1"
+  },
+  "logsUnread": {
+    "message": "Les reçus n'ont pas pu être lus."
+  },
+  "logsLogUnknown": {
+    "message": "Un journal que cette version ne connaît pas"
+  },
+  "logsStateOk": {
+    "message": "signature vérifiée, $1"
+  },
+  "logsStateBad": {
+    "message": "signature non vérifiée, $1"
+  },
+  "logsStateUnknown": {
+    "message": "non contrôlé, $1"
   }
 }

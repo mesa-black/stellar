@@ -60,6 +60,27 @@ you want to look at: a key is read while a page arrives.
 `make extension`, at the root of the repository, packages it into
 `bin/stellar-extension.zip`.
 
+## The receipts of the public logs
+
+A certificate from a public authority carries signed receipts from the
+Certificate Transparency logs it was written in. `receipts.js` checks the
+signature of each against the key of its log, as `sct.go` does on the
+server, and the popup lists them: which log, on what day, whether the
+signature holds. It is done from the certificate Firefox received and the
+one above it, with the keys in `ctlogs.json`; nothing is asked of anybody.
+
+This is the check that sees an interception by itself: the certificate a
+company proxy, an antivirus or somebody in the way makes for the occasion
+was never written in a public log, and carries no receipt that verifies.
+Firefox shows its usual padlock for it when the authority that made it was
+installed on the machine.
+
+`ctlogs.json` is a copy of the one at the root of the repository, written
+by `make ctlogs`; logs rotate, and a receipt from a log opened since is
+shown as from a log this version does not know. `node extension/test.js`
+reads the certificates of `testdata/receipts-v1.json` and must find what
+the Go package finds.
+
 ## The mapping
 
 `stellar.js` is a port of version 1 of the mapping, the third after Go and

@@ -58,5 +58,38 @@
   },
   "grant": {
     "message": "Allow on all sites"
+  },
+  "labelLogs": {
+    "message": "Public logs"
+  },
+  "logsOk": {
+    "message": "Verified receipts: $1 ($2), since $3"
+  },
+  "logsNone": {
+    "message": "No receipt in this certificate: it was not made public. That is what a certificate made by a company proxy, an antivirus, or somebody in the way looks like."
+  },
+  "logsBad": {
+    "message": "Receipts that do not verify: $1 of $2"
+  },
+  "logsBlind": {
+    "message": "Receipts are there, but the site did not send what is needed to check them."
+  },
+  "logsUnknown": {
+    "message": "Receipts from logs this version does not know: $1"
+  },
+  "logsUnread": {
+    "message": "The receipts could not be read."
+  },
+  "logsLogUnknown": {
+    "message": "A log this version does not know"
+  },
+  "logsStateOk": {
+    "message": "signature verified, $1"
+  },
+  "logsStateBad": {
+    "message": "signature not verified, $1"
+  },
+  "logsStateUnknown": {
+    "message": "not checked, $1"
   }
 }

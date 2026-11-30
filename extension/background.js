@@ -7,6 +7,10 @@
 // browser itself, and keeps the SHA-256 of its public key, which is the
 // digest a sky is drawn from.
 //
+// It also checks the receipts of the public logs in that certificate
+// (receipts.js): a certificate made by a proxy, or by somebody in the way,
+// has none that verifies.
+//
 // Nothing leaves the machine: no request is made, nothing is logged. What a
 // tab showed is kept for the session, to answer the popup; what a site
 // showed last time is kept in this browser, to say when it changed.
@@ -20,9 +24,28 @@ function hex(base64) {
   return out;
 }
 
+// The public logs and their keys, read once from the extension's own files.
+var logs = fetch(browser.runtime.getURL("ctlogs.json"))
+  .then(function (answer) { return answer.json(); })
+  .then(function (list) { return list.logs; })
+  .catch(function () { return []; });
+
+// What the receipts in the certificate are worth, and each one: the log,
+// when it received the certificate, and whether its signature holds. The
+// certificate above the site's own is needed to check them.
+async function receipts(chain) {
+  try {
+    var above = chain[1] && chain[1].rawDER;
+    var read = await Receipts.read(chain[0].rawDER, above, await logs);
+    return { state: Receipts.sum(read, !above), list: read };
+  } catch (e) {
+    return { state: "unread", list: [] };
+  }
+}
+
 async function seen(details) {
   try {
-    var info = await browser.webRequest.getSecurityInfo(details.requestId, {});
+    var info = await browser.webRequest.getSecurityInfo(details.requestId, { certificateChain: true, rawDER: true });
     var entry = { host: new URL(details.url).host, state: info.state };
     var certificate = info.certificates && info.certificates[0];
     if (certificate) {
@@ -32,6 +55,7 @@ async function seen(details) {
       entry.protocol = info.protocolVersion;
       entry.exchange = info.keaGroupName;
       entry.untrusted = !!(info.isUntrusted || info.isNotValidAtThisTime || info.isDomainMismatch);
+      entry.receipts = await receipts(info.certificates);
     }
     await browser.storage.session.set({ ["tab:" + details.tabId]: entry });
     await mark(details.tabId, entry);

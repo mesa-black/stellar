@@ -33,6 +33,7 @@ Stellar reads the certificate of the page in each tab from Firefox itself and dr
 
 - The sky of this page: its name, its fingerprint, who issued the certificate and until when, and whether the key exchange was a post-quantum hybrid.
 - Whether it changed: the extension remembers the sky each site showed last time, and marks its button when it is not the same.
+- Whether it was made public: the certificate carries signed receipts from the public Certificate Transparency logs, and the extension checks each signature. The certificate a proxy or an interceptor makes for the occasion has none that verifies.
 - Whether a server elsewhere sees the same: one button asks stellar.mesa.black to compare the key your machine received with the one its server receives from the same site. Two different keys is what an interception looks like.
 
 Nothing leaves your machine until you press that button. It then sends the name of the site and the fingerprint of its public key, and nothing else.
@@ -47,6 +48,7 @@ Stellar lit le certificat de la page de chaque onglet dans Firefox lui-même, et
 
 - Le ciel de cette page : son nom, son empreinte, qui a émis le certificat et jusqu'à quand, et si l'échange de clés était hybride post-quantique.
 - S'il a changé : l'extension retient le ciel que chaque site montrait la dernière fois, et marque son bouton quand ce n'est plus le même.
+- S'il a été rendu public : le certificat porte des reçus signés par les journaux publics de Certificate Transparency, et l'extension vérifie chaque signature. Le certificat qu'un proxy ou un intercepteur fabrique pour l'occasion n'en a aucun qui se vérifie.
 - Si un serveur situé ailleurs voit le même : un bouton demande à stellar.mesa.black de comparer la clé reçue par votre machine à celle que son serveur reçoit du même site. Deux clés différentes, c'est à quoi ressemble une interception.
 
 Rien ne quitte votre machine avant ce bouton. Il envoie alors le nom du site et l'empreinte de sa clé publique, et rien d'autre.
@@ -61,6 +63,7 @@ Stellar lee el certificado de la página de cada pestaña en el propio Firefox y
 
 - El cielo de esta página: su nombre, su huella, quién emitió el certificado y hasta cuándo, y si el intercambio de claves fue híbrido poscuántico.
 - Si ha cambiado: la extensión recuerda el cielo que cada sitio mostraba la última vez, y marca su botón cuando ya no es el mismo.
+- Si se ha hecho público: el certificado lleva recibos firmados por los registros públicos de Certificate Transparency, y la extensión comprueba cada firma. El certificado que un proxy o un interceptor fabrica para la ocasión no tiene ninguno que se verifique.
 - Si un servidor en otro lugar ve el mismo: un botón pide a stellar.mesa.black que compare la clave que recibió su máquina con la que su servidor recibe del mismo sitio. Dos claves distintas es lo que parece una interceptación.
 
 Nada sale de su máquina antes de ese botón. Entonces envía el nombre del sitio y la huella de su clave pública, y nada más.
@@ -84,4 +87,5 @@ Contact: the issue tracker of https://github.com/mesa-black/stellar.
 - `storage`: `storage.session` holds what the page of each tab showed, for the popup; `storage.local` holds the digest and the name each host showed last time.
 - Data collection: `browsingActivity` is declared because the button "Compare with what the server sees" opens `https://stellar.mesa.black/verify?host=<host of the tab>&key=<fingerprint>` in a new tab. It is the only transmission, it happens only on that click, and the popup says what is sent just above the button.
 - `stellar.js` is a port of the project's mapping (SHAKE256 written out on BigInt, since the browser has none); `node extension/test.js`, in the repository, checks it against 32 reference vectors.
-- To test: open any https site, open the popup, press the button.
+- `receipts.js` checks the signed certificate timestamps (RFC 6962) in the certificate, with `crypto.subtle` and a small DER reader written for it. The certificate chain is asked for with `getSecurityInfo(requestId, { certificateChain: true, rawDER: true })`; the bytes are read and not kept. `ctlogs.json` is data, not code: the names and public keys of the Certificate Transparency logs, taken from the list Chrome publishes (https://www.gstatic.com/ct/log_list/v3/log_list.json) by `tools/ctlogs.go` in the repository. It is read with `fetch` from the extension's own files; no request leaves the machine for it.
+- To test: open any https site, open the popup, press the button. The line "Public logs" lists the receipts of the page's certificate.

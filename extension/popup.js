@@ -63,6 +63,39 @@ if (!entry || !entry.digest) {
   }).filter(Boolean).join(" ") || entry.issuer || "?";
   $("certificate").textContent = t("certificate", [issuer, new Date(entry.until).toLocaleDateString()]) +
     (entry.untrusted ? " " + t("untrusted") : "");
+  // The receipts of the public logs, checked when the page arrived: what
+  // they are worth in a sentence, then each one. A certificate with none
+  // that verifies was not made public, which is what the certificate of a
+  // proxy, or of somebody in the way, looks like.
+  $("label-logs").textContent = t("labelLogs");
+  var receipts = entry.receipts || { state: "unread", list: [] };
+  var verified = receipts.list.filter(function (r) { return r.verified; });
+  var operators = verified.map(function (r) { return r.operator; }).filter(function (o, i, all) { return all.indexOf(o) === i; });
+  var since = Math.min.apply(null, verified.map(function (r) { return r.at; }));
+  var failed = receipts.list.filter(function (r) { return r.known && !r.verified; }).length;
+  $("logs").dataset.state = receipts.state;
+  $("logs").textContent = {
+    ok: t("logsOk", [String(verified.length), operators.join(", "), new Date(since).toLocaleDateString()]),
+    none: t("logsNone"),
+    bad: t("logsBad", [String(failed), String(receipts.list.length)]),
+    blind: t("logsBlind"),
+    unknown: t("logsUnknown", [String(receipts.list.length)]),
+    unread: t("logsUnread"),
+  }[receipts.state];
+  if (receipts.list.length) {
+    var list = document.createElement("ul");
+    receipts.list.forEach(function (r) {
+      var state = r.verified ? "ok" : !r.known || receipts.state === "blind" ? "unknown" : "bad";
+      var line = document.createElement("li"), word = document.createElement("span");
+      line.dataset.state = state;
+      line.textContent = (r.log || t("logsLogUnknown")) + " · ";
+      word.textContent = t({ ok: "logsStateOk", bad: "logsStateBad", unknown: "logsStateUnknown" }[state], [new Date(r.at).toLocaleDateString()]);
+      line.appendChild(word);
+      list.appendChild(line);
+    });
+    $("logs").appendChild(list);
+  }
+
   // The hybrid key exchanges all carry ML-KEM in their name.
   var hybrid = /mlkem|kyber/i.test(entry.exchange || "");
   $("connection").textContent = [entry.protocol, entry.exchange, t(hybrid ? "postQuantum" : "notPostQuantum")]

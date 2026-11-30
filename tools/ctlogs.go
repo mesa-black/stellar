@@ -1,6 +1,6 @@
 //go:build ignore
 
-// Command ctlogs writes ctlogs.json: the certificate logs Stellar knows,
+// Command ctlogs writes ctlogs.json, and its copy in extension/: the certificate logs Stellar knows,
 // with the public key of each, taken from the list Chrome publishes. A log
 // serves a few months of certificates and then another takes over, so the
 // file has to be refreshed a few times a year: run "make ctlogs".
@@ -76,8 +76,12 @@ func main() {
 	if err != nil {
 		fail(err)
 	}
-	if err := os.WriteFile("ctlogs.json", append(data, '\n'), 0o644); err != nil {
-		fail(err)
+	// The program builds the first in; the Firefox extension ships the
+	// second, and a test holds them equal.
+	for _, name := range []string{"ctlogs.json", "extension/ctlogs.json"} {
+		if err := os.WriteFile(name, append(data, '\n'), 0o644); err != nil {
+			fail(err)
+		}
 	}
 	fmt.Printf("ctlogs.json: %d logs as of %s\n", len(out.Logs), out.As)
 }

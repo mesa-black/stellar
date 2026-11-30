@@ -8,8 +8,11 @@ import (
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/asn1"
+	"encoding/base64"
 	"encoding/binary"
+	"encoding/json"
 	"math/big"
+	"os"
 	"testing"
 	"time"
 )
@@ -131,5 +134,76 @@ func TestReceipts(t *testing.T) {
 	// Nonsense where the receipts should be is read as nothing, quietly.
 	if got := Receipts(leaf(pkix.Extension{Id: sctList, Value: []byte{4, 3, 0, 9, 9}}), ca, nil); len(got) != 0 {
 		t.Errorf("nonsense gives %d receipts", len(got))
+	}
+}
+
+// testdata/receipts-v1.json holds certificates and receipts made once for
+// the tests, with the log that signed them: this package and the Firefox
+// extension (extension/test.js) must read them alike.
+func TestReceiptsFixture(t *testing.T) {
+	data, err := os.ReadFile("testdata/receipts-v1.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fixture struct {
+		At  int64
+		Log struct {
+			ID, Key, Name, Operator string
+		}
+		Issuer string
+		Cases  []struct {
+			Name, Certificate string
+			Want              []struct{ Known, Verified bool }
+		}
+	}
+	if err := json.Unmarshal(data, &fixture); err != nil {
+		t.Fatal(err)
+	}
+	der := func(text string) []byte {
+		out, err := base64.StdEncoding.DecodeString(text)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	logDER := der(fixture.Log.Key)
+	logKey, err := x509.ParsePKIXPublicKey(logDER)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := sha256.Sum256(logDER)
+	logs, _ := ctLogs()
+	logs[id] = ctLog{fixture.Log.Name, fixture.Log.Operator, logKey}
+	defer delete(logs, id)
+	issuer, err := x509.ParseCertificate(der(fixture.Issuer))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range fixture.Cases {
+		cert, err := x509.ParseCertificate(der(c.Certificate))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := Receipts(cert, issuer, nil)
+		if len(got) != len(c.Want) {
+			t.Errorf("%s: %d receipts, want %d", c.Name, len(got), len(c.Want))
+			continue
+		}
+		for i, r := range got {
+			if r.Known != c.Want[i].Known || r.Verified != c.Want[i].Verified || r.At.UnixMilli() != fixture.At {
+				t.Errorf("%s: receipt %d is read as %+v", c.Name, i, r)
+			}
+		}
+	}
+}
+
+// The extension carries its own copy of the list of logs: the same one.
+func TestExtensionLogList(t *testing.T) {
+	copied, err := os.ReadFile("extension/ctlogs.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(copied) != string(ctlogsJSON) {
+		t.Error("extension/ctlogs.json is not ctlogs.json: run make ctlogs")
 	}
 }
