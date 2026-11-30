@@ -525,7 +525,7 @@ func TestLogs(t *testing.T) {
 		t.Error("the certificates are not drawn along time")
 	}
 	// A key whose type the logs gave is said classical or post-quantum.
-	if !strings.Contains(body, `<span class="key">RSA 2048, classical</span>`) || !strings.Contains(body, "None of these keys is post-quantum") {
+	if !strings.Contains(body, `<span class="key">RSA 2048, ordinary key <button`) || !strings.Contains(body, `role="tooltip" id="about-key-1">The kind of key every site has today.`) || !strings.Contains(body, "All these keys are of today's ordinary kind") {
 		t.Error("the type of a logged key is not told")
 	}
 	get(t, h, "/?host=example.com&logs=1")
@@ -533,7 +533,7 @@ func TestLogs(t *testing.T) {
 		t.Errorf("the logs were asked %d times for one host", asked.Load())
 	}
 
-	if body := get(t, h, "/?host=strange.example&logs=1").Body.String(); !strings.Contains(body, "The key this site showed is not among them.") || !strings.Contains(body, `<span class="key" data-pq="yes">ML-DSA-65, post-quantum</span>`) || !strings.Contains(body, "Post-quantum keys among these: 1 of 1.") {
+	if body := get(t, h, "/?host=strange.example&logs=1").Body.String(); !strings.Contains(body, "The key this site showed is not among them.") || !strings.Contains(body, `<span class="key" data-pq="yes">ML-DSA-65, resists a quantum computer <button`) || !strings.Contains(body, "Keys among these that resist a quantum computer: 1 of 1.") {
 		t.Error("a site whose key the logs do not hold is not told so")
 	}
 	if body := get(t, h, "/?host=bare.example&logs=1").Body.String(); !strings.Contains(body, "hold no valid certificate") {

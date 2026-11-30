@@ -297,6 +297,9 @@ pre { margin: 0; padding: 12px; background: var(--panel); border-radius: var(--r
 .skies .current svg { box-shadow: 0 0 0 2px var(--ok); }
 .skies strong { color: var(--text); font-size: 14.5px; }
 .skies .key { font: 11px var(--mono); }
+/* The words on a kind of key stand above its line, as wide as the card. */
+.skies .key { position: relative; display: block; }
+.skies .gloss { width: 100%; padding: 8px 10px; font: 12.5px/1.45 var(--sans); }
 .skies .key[data-pq="yes"] { color: var(--ok); }
 .skies .over { font-size: .62rem; color: var(--ok); }
 
