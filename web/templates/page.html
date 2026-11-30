@@ -220,6 +220,7 @@
   <p class="links">
     <a href="https://github.com/mesa-black/sablier" rel="noopener noreferrer" target="_blank">Sablier</a><span class="sep" aria-hidden="true">·</span><a href="https://mesa.black" rel="noopener noreferrer" target="_blank">BlackMesa Labs</a>
   </p>
+  <p class="links credit">{{.T "footer.proofs"}}</p>
   <p class="links credit">{{.T "footer.design"}}</p>
   <p class="links langs">
     {{range $i, $l := .Langs}}{{if $i}}<span class="sep" aria-hidden="true">·</span>{{end}}{{if $l.Current}}<span aria-current="true">{{$l.Name}}</span>{{else}}<a href="{{$l.URL}}" hreflang="{{$l.Code}}" lang="{{$l.Code}}">{{$l.Name}}</a>{{end}}{{end}}

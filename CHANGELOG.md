@@ -6,7 +6,8 @@ and may be ahead of the last entry: what it has gained since is under
 
 ## Unreleased
 
-Nothing yet.
+- The foot of the site says that releases and reference skies are
+  timestamped, and links to the proofs.
 
 ## v0.6.0 — 2026-12-01
 
