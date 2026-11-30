@@ -167,7 +167,7 @@
         <strong>{{.Name}}</strong>{{if .Current}} <span class="over">{{$.T "logs.current"}}</span>{{end}}
         <span>{{$.T "logs.span" .Since .Until}}</span>
         <span>{{.Issuer}}</span>
-        {{if .Key}}<span class="key"{{if .PostQuantum}} data-pq="yes"{{end}}>{{if .PostQuantum}}{{$.T "logs.key.quantum" .Key}}{{else}}{{$.T "logs.key.classical" .Key}}{{end}} <button type="button" class="ask" aria-label="{{$.S "about.open" .Key}}" aria-describedby="about-key-{{$i}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0.5 L9.7 6.3 L15.5 8 L9.7 9.7 L8 15.5 L6.3 9.7 L0.5 8 L6.3 6.3 Z"/></svg></button><span class="gloss" role="tooltip" id="about-key-{{$i}}">{{if .PostQuantum}}{{$.T "about.key.quantum"}}{{else}}{{$.T "about.key.ordinary"}}{{end}}</span></span>{{end}}
+        {{if .Key}}<span class="key"{{if .PostQuantum}} data-pq="yes"{{end}}>{{if .PostQuantum}}{{$.T "logs.key.quantum" .Key}}{{else}}{{$.T "logs.key.classical" .Key}}{{end}}{{if .Current}} <button type="button" class="ask" aria-label="{{$.S "about.open" .Key}}" aria-describedby="about-key-{{$i}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0.5 L9.7 6.3 L15.5 8 L9.7 9.7 L8 15.5 L6.3 9.7 L0.5 8 L6.3 6.3 Z"/></svg></button><span class="gloss" role="tooltip" id="about-key-{{$i}}">{{if .PostQuantum}}{{$.T "about.key.quantum"}}{{else}}{{$.T "about.key.ordinary"}}{{end}}</span>{{end}}</span>{{end}}
       </li>
       {{end}}{{end}}
     </ol>

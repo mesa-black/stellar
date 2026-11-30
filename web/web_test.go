@@ -500,7 +500,7 @@ func TestLogs(t *testing.T) {
 		}
 		return []Issuance{
 			{Key: older, NotBefore: now.AddDate(0, -2, 0), NotAfter: now.AddDate(0, 1, 0), Issuer: "Example CA", KeyAlgorithm: "RSA 2048"},
-			{Key: shown, NotBefore: now.AddDate(0, 0, -3), NotAfter: now.AddDate(0, 3, -3), Issuer: "Example CA"},
+			{Key: shown, NotBefore: now.AddDate(0, 0, -3), NotAfter: now.AddDate(0, 3, -3), Issuer: "Example CA", KeyAlgorithm: "ECDSA P-256"},
 			{Key: shown, NotBefore: now.AddDate(0, 0, -3), NotAfter: now.AddDate(0, 3, -3), Issuer: "Example CA"}, // its precertificate
 		}, nil
 	}
@@ -525,7 +525,7 @@ func TestLogs(t *testing.T) {
 		t.Error("the certificates are not drawn along time")
 	}
 	// A key whose type the logs gave is said classical or post-quantum.
-	if !strings.Contains(body, `<span class="key">RSA 2048, ordinary key <button`) || !strings.Contains(body, `role="tooltip" id="about-key-1">The kind of key every site has today.`) || !strings.Contains(body, "All these keys are of today's ordinary kind") {
+	if !strings.Contains(body, `<span class="key">RSA 2048, ordinary key</span>`) || !strings.Contains(body, `role="tooltip" id="about-key-0">An ordinary key, as on every site`) || strings.Count(body, `id="about-key-`) != 1 || !strings.Contains(body, "All these keys are of today's ordinary kind") {
 		t.Error("the type of a logged key is not told")
 	}
 	get(t, h, "/?host=example.com&logs=1")
@@ -533,7 +533,7 @@ func TestLogs(t *testing.T) {
 		t.Errorf("the logs were asked %d times for one host", asked.Load())
 	}
 
-	if body := get(t, h, "/?host=strange.example&logs=1").Body.String(); !strings.Contains(body, "The key this site showed is not among them.") || !strings.Contains(body, `<span class="key" data-pq="yes">ML-DSA-65, resists a quantum computer <button`) || !strings.Contains(body, "Keys among these that resist a quantum computer: 1 of 1.") {
+	if body := get(t, h, "/?host=strange.example&logs=1").Body.String(); !strings.Contains(body, "The key this site showed is not among them.") || !strings.Contains(body, `<span class="key" data-pq="yes">ML-DSA-65, resists a quantum computer</span>`) || !strings.Contains(body, "Keys among these that resist a quantum computer: 1 of 1.") {
 		t.Error("a site whose key the logs do not hold is not told so")
 	}
 	if body := get(t, h, "/?host=bare.example&logs=1").Body.String(); !strings.Contains(body, "hold no valid certificate") {
