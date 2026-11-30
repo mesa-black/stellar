@@ -166,9 +166,11 @@
         <strong>{{.Name}}</strong>{{if .Current}} <span class="over">{{$.T "logs.current"}}</span>{{end}}
         <span>{{$.T "logs.span" .Since .Until}}</span>
         <span>{{.Issuer}}</span>
+        {{if .Key}}<span class="key"{{if .PostQuantum}} data-pq="yes"{{end}}>{{if .PostQuantum}}{{$.T "logs.key.quantum" .Key}}{{else}}{{$.T "logs.key.classical" .Key}}{{end}}</span>{{end}}
       </li>
       {{end}}
     </ol>
+    {{if .LogsKeyed}}<p>{{if .LogsQuantum}}{{.T "logs.quantum.some" .LogsQuantum .LogsKeyed}}{{else}}{{.T "logs.quantum.none"}}{{end}}</p>{{end}}
     <p class="source">{{.T "logs.source"}}</p>
     {{else if eq .LogsState "empty"}}
     <p>{{.T "logs.empty"}}</p>

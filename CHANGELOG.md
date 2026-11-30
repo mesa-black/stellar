@@ -18,6 +18,8 @@ and may be ahead of the last entry: what it has gained since is under
   line each from issuance to expiry, with today and the one the site
   serves marked: it shows that the certificate served is seldom the
   latest one obtained, and the page says why.
+- Each certificate read in the logs says the type of its key and whether
+  it is a post-quantum one, the ones not served yet included.
 - When a key given differs from the one a host serves, the site can look
   for it in the public certificate logs, and say whether it is one of the
   site's own keys or one no authority ever certified for that name.

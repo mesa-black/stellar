@@ -239,9 +239,13 @@ type view struct {
 	// LogsState says what became of a look at the public logs: "offer" (the
 	// visitor may ask), "shown", "empty", "busy" or "failed". Empty when the
 	// site does not read them.
-	LogsState   string
-	Logs        []loggedSky
-	LogsFrieze  template.HTML
+	LogsState  string
+	Logs       []loggedSky
+	LogsFrieze template.HTML
+	// LogsKeyed counts the logged keys whose type is known, and LogsQuantum
+	// those of them that are post-quantum.
+	LogsKeyed   int
+	LogsQuantum int
 	LogsCurrent bool
 	LogsURL     string
 

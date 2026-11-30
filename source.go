@@ -9,6 +9,8 @@ import (
 	"crypto/sha256"
 	"crypto/tls"
 	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/asn1"
 	"encoding/base64"
 	"encoding/binary"
 	"encoding/pem"
@@ -211,6 +213,43 @@ func keyAlgorithm(cert *x509.Certificate) string {
 		return "Ed25519"
 	}
 	return cert.PublicKeyAlgorithm.String()
+}
+
+// CertificateKey names the key of a certificate given in DER, the way
+// KeyAlgorithm does for a host, and says whether it is a post-quantum
+// one: a signature key a quantum computer could not forge with. It
+// returns an empty name for what is not a certificate.
+func CertificateKey(der []byte) (algorithm string, postQuantum bool) {
+	cert, err := x509.ParseCertificate(der)
+	if err != nil {
+		return "", false
+	}
+	var spki struct {
+		Algorithm pkix.AlgorithmIdentifier
+		Key       asn1.BitString
+	}
+	if _, err := asn1.Unmarshal(cert.RawSubjectPublicKeyInfo, &spki); err != nil {
+		return keyAlgorithm(cert), false
+	}
+	// The signature algorithms NIST standardised in FIPS 204 and 205 sit
+	// under one arc: 17 to 19 are ML-DSA, 20 to 35 SLH-DSA.
+	oid := spki.Algorithm.Algorithm
+	if len(oid) == 9 && oid[:8].Equal(asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3}) {
+		switch n := oid[8]; {
+		case n == 17:
+			return "ML-DSA-44", true
+		case n == 18:
+			return "ML-DSA-65", true
+		case n == 19:
+			return "ML-DSA-87", true
+		case n >= 20 && n <= 35:
+			return "SLH-DSA", true
+		}
+	}
+	if cert.PublicKeyAlgorithm != x509.UnknownPublicKeyAlgorithm {
+		return keyAlgorithm(cert), false
+	}
+	return oid.String(), false
 }
 
 func issuer(cert *x509.Certificate) string {

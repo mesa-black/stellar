@@ -288,6 +288,8 @@ pre { margin: 0; padding: 12px; background: var(--panel); border-radius: var(--r
 .skies svg { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); }
 .skies .current svg { box-shadow: 0 0 0 2px var(--ok); }
 .skies strong { color: var(--text); font-size: 14.5px; }
+.skies .key { font: 11px var(--mono); }
+.skies .key[data-pq="yes"] { color: var(--ok); }
 .skies .over { font-size: .62rem; color: var(--ok); }
 
 .about { max-width: 560px; margin: 0 auto 32px; color: var(--muted); }

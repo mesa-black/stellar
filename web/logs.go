@@ -37,6 +37,11 @@ type Issuance struct {
 	NotBefore time.Time
 	NotAfter  time.Time
 	Issuer    string
+	// KeyAlgorithm names the key, e.g. "ECDSA P-256", when the log service
+	// gave the certificate itself; PostQuantum says whether a quantum
+	// computer could not forge its signatures.
+	KeyAlgorithm string
+	PostQuantum  bool
 }
 
 // Logs returns the unexpired certificates the public logs hold for a host.
@@ -52,7 +57,7 @@ var errLogsBusy = errors.New("the log service refuses more questions for now")
 // CertSpotter asks SSLMate's Cert Spotter. The address is fixed; only the
 // host name, already validated, goes into the query.
 func CertSpotter(ctx context.Context, host string) ([]Issuance, error) {
-	query := url.Values{"domain": {host}, "match_wildcards": {"true"}, "expand": {"issuer"}}
+	query := url.Values{"domain": {host}, "match_wildcards": {"true"}, "expand": {"issuer", "cert_der"}}
 	req, err := http.NewRequestWithContext(ctx, "GET", "https://api.certspotter.com/v1/issuances?"+query.Encode(), nil)
 	if err != nil {
 		return nil, err
@@ -77,6 +82,7 @@ func CertSpotter(ctx context.Context, host string) ([]Issuance, error) {
 			Friendly string `json:"friendly_name"`
 			Name     string `json:"name"`
 		} `json:"issuer"`
+		Cert []byte `json:"cert_der"`
 	}
 	if err := json.NewDecoder(http.MaxBytesReader(nil, resp.Body, 4<<20)).Decode(&raw); err != nil {
 		return nil, err
@@ -91,7 +97,9 @@ func CertSpotter(ctx context.Context, host string) ([]Issuance, error) {
 		if issuer == "" {
 			issuer = r.Issuer.Name
 		}
-		out = append(out, Issuance{Key: [32]byte(key), NotBefore: r.NotBefore, NotAfter: r.NotAfter, Issuer: issuer})
+		is := Issuance{Key: [32]byte(key), NotBefore: r.NotBefore, NotAfter: r.NotAfter, Issuer: issuer}
+		is.KeyAlgorithm, is.PostQuantum = stellar.CertificateKey(r.Cert)
+		out = append(out, is)
 	}
 	return out, nil
 }
@@ -121,6 +129,8 @@ type loggedSky struct {
 	Since       string
 	Until       string
 	Issuer      string
+	Key         string
+	PostQuantum bool
 	Count       int
 	Current     bool
 }
@@ -156,6 +166,8 @@ func (v *view) showLogs(issuances []Issuance, seen [32]byte, now time.Time) {
 	type span struct {
 		since, until time.Time
 		issuer       string
+		key          string
+		quantum      bool
 		count        int
 	}
 	byKey := map[[32]byte]*span{}
@@ -166,6 +178,9 @@ func (v *view) showLogs(issuances []Issuance, seen [32]byte, now time.Time) {
 			sp = &span{since: is.NotBefore, until: is.NotAfter, issuer: is.Issuer}
 			byKey[is.Key] = sp
 			order = append(order, is.Key)
+		}
+		if sp.key == "" {
+			sp.key, sp.quantum = is.KeyAlgorithm, is.PostQuantum
 		}
 		if is.NotBefore.Before(sp.since) {
 			sp.since = is.NotBefore
@@ -192,11 +207,19 @@ func (v *view) showLogs(issuances []Issuance, seen [32]byte, now time.Time) {
 			Since:       longDate(v.Lang, sp.since),
 			Until:       longDate(v.Lang, sp.until),
 			Issuer:      sp.issuer,
+			Key:         sp.key,
+			PostQuantum: sp.quantum,
 			Count:       sp.count,
 			Current:     key == seen,
 		}
 		if sky.Current {
 			v.LogsCurrent = true
+		}
+		if sky.Key != "" {
+			v.LogsKeyed++
+		}
+		if sky.PostQuantum {
+			v.LogsQuantum++
 		}
 		v.Logs = append(v.Logs, sky)
 		v.LogsState = "shown"
