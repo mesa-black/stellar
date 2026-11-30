@@ -10,6 +10,10 @@ and may be ahead of the last entry: what it has gained since is under
   front of you presented to your own browser, whether it changed since
   last time, and one button to ask stellar.mesa.black whether its server
   sees the same key. Not published on addons.mozilla.org yet.
+- A star beside each fact of a sky (kind, fingerprint, certificate,
+  connection, stardate) shows a few lines on what the fact is when the
+  pointer or the keyboard reaches it, in the three languages, without
+  script.
 - When a key given differs from the one a host serves, the site can look
   for it in the public certificate logs, and say whether it is one of the
   site's own keys or one no authority ever certified for that name.

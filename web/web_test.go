@@ -902,7 +902,7 @@ func TestStardate(t *testing.T) {
 	s := New(fakeLookup(&calls))
 	s.now = func() time.Time { return time.Date(2026, 11, 26, 10, 0, 0, 0, time.UTC) }
 	body := get(t, s.Handler(), "/?host=example.com&lang=fr").Body.String()
-	if !strings.Contains(body, `<dt>Date stellaire</dt><dd class="mono stardate" title="2026-11-26 10:00 UTC"><svg`) {
+	if !strings.Contains(body, `</dt><dd class="mono stardate" title="2026-11-26 10:00 UTC"><svg`) || !strings.Contains(body, `<dt>Date stellaire <button`) {
 		t.Error("the page does not give its stardate")
 	}
 	if !strings.Contains(body, `</svg>2026.90</dd>`) {
@@ -1111,6 +1111,25 @@ func TestNoSentenceIsBroken(t *testing.T) {
 			body := get(t, h, path+"&lang="+lang).Body.String()
 			if i := strings.Index(body, "%!"); i >= 0 {
 				t.Errorf("%s in %s: %q", path, lang, body[max(0, i-60):min(len(body), i+40)])
+			}
+		}
+	}
+}
+
+// Each fact that has a star has the few words the star opens, and the
+// other way round, in every language.
+func TestFactsAreExplained(t *testing.T) {
+	var calls atomic.Int32
+	h := New(fakeLookup(&calls)).Handler()
+	for _, lang := range languages {
+		body := get(t, h, "/?host=example.com&lang="+lang).Body.String()
+		stars := strings.Count(body, `aria-describedby="about-`)
+		if glosses := strings.Count(body, `<span class="gloss" role="tooltip" id="about-`); stars != glosses || stars < 4 {
+			t.Errorf("%s: %d stars for %d explanations", lang, stars, glosses)
+		}
+		for _, name := range []string{"kind", "fingerprint", "stardate"} {
+			if !strings.Contains(body, `aria-describedby="about-`+name+`"`) || !strings.Contains(body, `role="tooltip" id="about-`+name+`"`) {
+				t.Errorf("%s: the fact %q is not explained", lang, name)
 			}
 		}
 	}

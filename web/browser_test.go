@@ -155,7 +155,7 @@ func findFirefox() string {
 
 // browserFindings is how many things the driver reports when it goes all
 // the way.
-const browserFindings = 12
+const browserFindings = 13
 
 // browserDriver walks the site as a visitor: the page of a host, the guard
 // against a private key, a key that is the right one, a key that is not,
@@ -194,6 +194,13 @@ const browserDriver = `(function () {
         report("a first visit is said to be one", status && !status.hidden && status.dataset.state === "new", status && status.textContent);
         var heavens = document.querySelector(".heavens");
         var points = heavens ? heavens.querySelectorAll("b").length : 0;
+        var star = document.querySelector("dt .ask"), gloss = document.getElementById(star.getAttribute("aria-describedby"));
+        // A window nobody looks at has neither pointer nor focus, so the
+        // rule that shows the words is read rather than set off.
+        var shown = Array.prototype.some.call(document.styleSheets[0].cssRules, function (rule) {
+          return /\.ask:hover \+ \.gloss/.test(rule.selectorText || "") && /\.ask:focus \+ \.gloss/.test(rule.selectorText) && rule.style.visibility === "visible";
+        });
+        report("a star shows a few words on a fact", shown && getComputedStyle(gloss).visibility === "hidden" && gloss.textContent.length > 80, shown + " " + getComputedStyle(gloss).visibility);
         report("the background sky is sown", points >= 25, points + " points");
 
         var chart = document.querySelector("svg[data-yaw]");
