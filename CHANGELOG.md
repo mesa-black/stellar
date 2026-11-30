@@ -6,6 +6,12 @@ and may be ahead of the last entry: what it has gained since is under
 
 ## Unreleased
 
+Nothing yet.
+
+## v0.6.0 — 2026-12-01
+
+What the public logs say, checked.
+
 - **Stellar for Firefox**, in `extension/`: the sky of the key the page in
   front of you presented to your own browser, whether it changed since
   last time, and one button to ask stellar.mesa.black whether its server
