@@ -20,6 +20,12 @@ and may be ahead of the last entry: what it has gained since is under
   latest one obtained, and the page says why.
 - Each certificate read in the logs says the type of its key and whether
   it is a post-quantum one, the ones not served yet included.
+- The receipts of the public logs that a certificate carries (its signed
+  certificate timestamps) are verified, on the site and on the command
+  line (`Logged:`), and the page lists each one: the log, the day, and
+  whether its signature holds. Nothing is asked of anybody: the keys of
+  the logs are built in (`ctlogs.json`, `make ctlogs`). The probe checks
+  the site's own receipts, which tells when that list has grown old.
 - When a key given differs from the one a host serves, the site can look
   for it in the public certificate logs, and say whether it is one of the
   site's own keys or one no authority ever certified for that name.

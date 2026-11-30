@@ -249,6 +249,14 @@ dl { margin: 0 0 16px; }
 dt { color: var(--muted); font-size: 13px; margin-top: 12px; }
 dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 .mono { font: 13px/1.5 var(--mono); }
+/* What the public logs' receipts are worth, then each receipt on a line. */
+dd.proof[data-receipts="ok"]::before { content: "✓ "; color: var(--ok); }
+dd.proof[data-receipts="none"], dd.proof[data-receipts="bad"] { color: var(--warn); }
+.receipts { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; color: var(--muted); }
+.receipts li { margin-top: 2px; }
+.receipts span::before { content: " · "; }
+.receipts [data-state="ok"] span { color: var(--ok); }
+.receipts [data-state="bad"] span { color: var(--warn); }
 /* A star after the name of a fact shows a few lines on what the fact is,
    while the pointer is on it or the keyboard has reached it. They stand
    above the name, so that the value they speak of stays in sight. No

@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help test image serve stop sky extension browser
+.PHONY: help test image serve stop sky extension browser ctlogs
 
 # Everything runs in containers: the workstation needs a container engine, not
 # Go. Podman by default; `make serve ENGINE=docker` works the same.
@@ -21,6 +21,11 @@ browser: ## Drive the site in a real Firefox, without a window, and check what i
 		-e GOFLAGS=-buildvcs=false -e GOCACHE=/tmp/gocache -e HOME=/tmp -e STELLAR_BROWSER_REQUIRED=1 \
 		$$(sed -n 's/^FROM --platform=[^ ]* \([^ ]*\) AS build$$/\1/p' Dockerfile) \
 		sh -c 'apk add --no-cache firefox >/dev/null && go test -count=1 -run TestBrowser -v ./web'
+
+# The logs rotate: each serves a few months of certificates. A receipt from
+# a log opened since the list was taken cannot be checked.
+ctlogs: ## Refresh ctlogs.json, the public logs whose receipts Stellar can check
+	@go run tools/ctlogs.go
 
 extension: ## Package the Firefox extension into bin/stellar-extension.zip
 	@mkdir -p bin && rm -f bin/stellar-extension.zip

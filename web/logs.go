@@ -11,6 +11,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -298,4 +299,59 @@ func frieze(bars []friezeBar, now time.Time, today string, date func(time.Time) 
 	fmt.Fprintf(&b, `<g class="ends"><text x="%g" y="%.1f">%s</text><text x="%g" y="%.1f" text-anchor="end">%s</text></g></svg>`,
 		names, height-4, template.HTMLEscapeString(date(first)), width, height-4, template.HTMLEscapeString(date(last)))
 	return template.HTML(b.String())
+}
+
+// receiptLine is one receipt as the page lists it: the log, the day it
+// took the certificate in, and what the check gave ("ok", "bad",
+// "unknown").
+type receiptLine struct {
+	Log, At, State string
+}
+
+// logged sums up the receipts a host's certificate carries: how many
+// verify, from whose logs, and since when the certificate is public. Each
+// receipt is listed too: what was checked is said, not only concluded.
+func (v *view) logged(seen stellar.Host) {
+	if seen.Version == "" {
+		return
+	}
+	var verified, failed, unknown int
+	var operators []string
+	var since time.Time
+	for _, r := range seen.Receipts {
+		line := receiptLine{Log: r.Log, At: longDate(v.Lang, r.At)}
+		switch {
+		case !r.Known:
+			unknown++
+			line.Log, line.State = v.S("logged.log.unknown"), "unknown"
+		case !r.Verified:
+			failed++
+			line.State = "bad"
+			if seen.ReceiptsBlind {
+				line.State = "unknown"
+			}
+		default:
+			verified++
+			line.State = "ok"
+			if !slices.Contains(operators, r.Operator) {
+				operators = append(operators, r.Operator)
+			}
+			if since.IsZero() || r.At.Before(since) {
+				since = r.At
+			}
+		}
+		v.Receipts = append(v.Receipts, line)
+	}
+	switch {
+	case len(seen.Receipts) == 0:
+		v.Logged, v.LoggedText = "none", v.T("logged.none")
+	case seen.ReceiptsBlind && failed > 0:
+		v.Logged, v.LoggedText = "blind", v.T("logged.blind")
+	case failed > 0:
+		v.Logged, v.LoggedText = "bad", v.T("logged.bad", failed, len(seen.Receipts))
+	case verified == 0:
+		v.Logged, v.LoggedText = "unknown", v.T("logged.unknown", unknown)
+	default:
+		v.Logged, v.LoggedText = "ok", v.T("logged.ok", verified, strings.Join(operators, ", "), longDate(v.Lang, since))
+	}
 }

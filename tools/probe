@@ -5,8 +5,9 @@
 #
 # It exits with an error, and says which answer was wrong, if the site does
 # not answer, if a real host cannot be looked up, if the key the site itself
-# serves is not confirmed, if a foreign key is, or if the certificate ends
-# within two weeks. It needs curl and openssl, and changes nothing.
+# serves is not confirmed, if a foreign key is, if the public logs' receipts
+# in its certificate no longer verify, or if the certificate ends within two
+# weeks. It needs curl and openssl, and changes nothing.
 set -eu
 
 base=${1:?usage: tools/probe https://host}
@@ -36,10 +37,15 @@ if [ -n "$print" ]; then
 	case "$asked" in *'data-match="no"'*) ok "another key is refused" ;; *) bad "a key that is not the site's is not refused" ;; esac
 fi
 
-# 4. No page shows a sentence broken by its own values.
+# 4. The receipts of the public logs in its own certificate verify. When
+# they stop doing so, the list of logs built into the program has grown old:
+# run "make ctlogs" and release.
+case "$page" in *'data-receipts="ok"'*) ok "the public logs' receipts in its certificate verify" ;; *) bad "the receipts in its certificate do not verify: the list of logs may be old (make ctlogs)" ;; esac
+
+# 5. No page shows a sentence broken by its own values.
 case "$page" in *'%!'*) bad "a page shows a broken sentence (%!…)" ;; *) ok "no broken sentence on the page" ;; esac
 
-# 5. The certificate is not about to end: fourteen days is two renewals missed.
+# 6. The certificate is not about to end: fourteen days is two renewals missed.
 if end=$(echo | openssl s_client -connect "$host:443" -servername "$host" 2>/dev/null | openssl x509 -noout -checkend 1209600 2>/dev/null); then
 	ok "the certificate is valid for more than fourteen days"
 else

@@ -35,15 +35,61 @@ func fakeLookup(calls *atomic.Int32) Lookup {
 			return stellar.Host{}, errors.New("dial tcp 10.1.2.3:443: connection refused")
 		}
 		return stellar.Host{
-			Key:          stellar.Key{Digest: sha256.Sum256([]byte(host)), Kind: "X.509 certificate"},
-			Version:      "TLS 1.3",
-			KeyExchange:  "X25519MLKEM768",
-			PostQuantum:  host != "classical.example",
-			KeyAlgorithm: "ECDSA P-256",
-			Issuer:       "Example CA",
-			NotAfter:     time.Date(2027, 2, 18, 1, 36, 57, 0, time.UTC),
-			Announcement: announcementOf(host),
+			Key:           stellar.Key{Digest: sha256.Sum256([]byte(host)), Kind: "X.509 certificate"},
+			Version:       "TLS 1.3",
+			KeyExchange:   "X25519MLKEM768",
+			PostQuantum:   host != "classical.example",
+			KeyAlgorithm:  "ECDSA P-256",
+			Issuer:        "Example CA",
+			NotAfter:      time.Date(2027, 2, 18, 1, 36, 57, 0, time.UTC),
+			Receipts:      receiptsOf(host),
+			ReceiptsBlind: host == "alone.example",
+			Announcement:  announcementOf(host),
 		}, nil
+	}
+}
+
+// receiptsOf gives each test host the receipts of its certificate: two that
+// verify, none, one that does not verify, or one from an unknown log.
+func receiptsOf(host string) []stellar.Receipt {
+	at := time.Date(2026, 11, 20, 8, 52, 0, 0, time.UTC)
+	switch host {
+	case "unlogged.example":
+		return nil
+	case "forged.example", "alone.example":
+		return []stellar.Receipt{{Log: "Example Log", Operator: "Example", At: at, Known: true}}
+	case "newlog.example":
+		return []stellar.Receipt{{At: at}}
+	}
+	return []stellar.Receipt{
+		{Log: "Example Log 2027h1", Operator: "Example", At: at.Add(time.Minute), Known: true, Verified: true},
+		{Log: "Other Log 2027h1", Operator: "Other", At: at, Known: true, Verified: true},
+	}
+}
+
+// The page says what the receipts in a certificate are worth, and lists
+// each one with what its check gave.
+func TestLogged(t *testing.T) {
+	var calls atomic.Int32
+	h := New(fakeLookup(&calls)).Handler()
+	for host, wants := range map[string][]string{
+		"example.com": {`data-receipts="ok">Verified receipts: 2 (Example, Other), since 20 November 2026<`,
+			`<li data-state="ok">Example Log 2027h1<span>signature verified, received on 20 November 2026</span></li>`},
+		"unlogged.example": {`data-receipts="none">No receipt in this certificate`},
+		"forged.example":   {`data-receipts="bad">Receipts that do not verify: 1 of 1<`, `<li data-state="bad">Example Log<span>signature not verified`},
+		"alone.example":    {`data-receipts="blind">Receipts are there, but the site did not send what is needed to check them<`, `<li data-state="unknown">Example Log<span>not checked`},
+		"newlog.example":   {`data-receipts="unknown">Receipts from logs this version of Stellar does not know: 1<`, `<li data-state="unknown">A log Stellar does not know<span>not checked`},
+	} {
+		body := get(t, h, "/?host="+host).Body.String()
+		for _, want := range wants {
+			if !strings.Contains(body, want) {
+				i := strings.Index(body, "data-receipts")
+				t.Errorf("%s: want %s, got %.300s", host, want, body[max(0, i):])
+			}
+		}
+	}
+	if body := get(t, h, "/?host=SHA256:"+strings.Repeat("A", 43)).Body.String(); strings.Contains(body, "data-receipts") {
+		t.Error("a fingerprint alone is said to be logged or not")
 	}
 }
 

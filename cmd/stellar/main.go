@@ -8,6 +8,7 @@ import (
 	"io"
 	"net"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
@@ -136,6 +137,7 @@ func run() error {
 	if seen != nil {
 		// What the certificate and the handshake say, beside the key.
 		fmt.Printf("Certificate: %s, until %s, %s\n", seen.KeyAlgorithm, seen.NotAfter.UTC().Format("2006-01-02"), seen.Issuer)
+		fmt.Printf("Logged:      %s\n", logged(seen))
 		exchange := seen.KeyExchange
 		switch {
 		case exchange == "":
@@ -252,4 +254,39 @@ func useColor() bool {
 	}
 	info, err := os.Stdout.Stat()
 	return err == nil && info.Mode()&os.ModeCharDevice != 0
+}
+
+// logged says in a line what the public logs' receipts in the certificate
+// are worth: how many verify and from whom, or why none does.
+func logged(seen *stellar.Host) string {
+	var verified, failed, unknown int
+	var operators []string
+	var since time.Time
+	for _, r := range seen.Receipts {
+		switch {
+		case !r.Known:
+			unknown++
+		case !r.Verified:
+			failed++
+		default:
+			verified++
+			if !slices.Contains(operators, r.Operator) {
+				operators = append(operators, r.Operator)
+			}
+			if since.IsZero() || r.At.Before(since) {
+				since = r.At
+			}
+		}
+	}
+	switch {
+	case len(seen.Receipts) == 0:
+		return "no receipt in the certificate"
+	case seen.ReceiptsBlind && failed > 0:
+		return "receipts present, the issuer's certificate was not sent to check them"
+	case failed > 0:
+		return fmt.Sprintf("%d of %d receipts do not verify", failed, len(seen.Receipts))
+	case verified == 0:
+		return fmt.Sprintf("%d receipts from logs this version does not know", unknown)
+	}
+	return fmt.Sprintf("%d receipts verified (%s), since %s", verified, strings.Join(operators, ", "), since.Format("2006-01-02"))
 }

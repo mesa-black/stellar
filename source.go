@@ -162,6 +162,12 @@ type Host struct {
 	Issuer string
 	// NotAfter is when the certificate expires.
 	NotAfter time.Time
+	// Receipts are the public logs' signed words that they hold the
+	// certificate (see Receipts). ReceiptsBlind reports that the server
+	// did not send its issuer's certificate, without which none of them
+	// can be checked.
+	Receipts      []Receipt
+	ReceiptsBlind bool
 	// Announcement is what the DNS says the host's key should be (see
 	// LookupAnnouncement). InspectHost leaves it nil; nil means nobody asked,
 	// or the question got no usable answer.
@@ -193,6 +199,12 @@ func InspectHost(ctx context.Context, netDialer *net.Dialer, addr string, insecu
 		NotAfter:     cert.NotAfter,
 	}
 	host.Key.Label = addr
+	var above *x509.Certificate
+	if len(state.PeerCertificates) > 1 {
+		above = state.PeerCertificates[1]
+	}
+	host.Receipts = Receipts(cert, above, state.SignedCertificateTimestamps)
+	host.ReceiptsBlind = above == nil
 	if state.CurveID != 0 {
 		host.KeyExchange = state.CurveID.String()
 	}

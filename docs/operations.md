@@ -29,8 +29,9 @@ and would otherwise let the heap grow until the kernel killed the pod.
 
 - **`Probe`**, every half hour, from GitHub's machines (`.github/workflows/probe.yml`,
   `tools/probe`): the site answers, it can read a host, the key it serves is
-  confirmed and another is refused, no sentence is broken, the certificate
-  has more than fourteen days left. A failure is a mail from GitHub.
+  confirmed and another is refused, the public logs' receipts in its
+  certificate verify, no sentence is broken, the certificate has more than
+  fourteen days left. A failure is a mail from GitHub.
 - **The pipeline**, at each push: formatting, vet, the tests, the 32
   reference skies in Go and in JavaScript, the site driven in a headless
   Firefox, then the image, then the deployment, and it ends only when the
@@ -42,6 +43,20 @@ and would otherwise let the heap grow until the kernel killed the pod.
 What nothing watches yet: how many requests are served and how many fail.
 The server writes no log, on purpose: a line per request would hold the
 names visitors ask about.
+
+## The list of public logs
+
+Stellar checks the receipts of the Certificate Transparency logs in each
+certificate against the keys in `ctlogs.json`, which is built into the
+program. Logs rotate: each takes the certificates that expire in a given
+half-year, and new ones open a few times a year. A receipt from a log the
+list does not hold is shown as "from a log this version does not know",
+never as a fault, but once most certificates carry such receipts the fact
+is worth nothing.
+
+The probe checks that the receipts in the site's own certificate verify.
+When it fails on that line, or every few months: `make ctlogs`, read the
+diff, commit, and let the pipeline deploy.
 
 ## Looking at it
 

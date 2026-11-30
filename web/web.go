@@ -242,6 +242,14 @@ type view struct {
 	LogsState  string
 	Logs       []loggedSky
 	LogsFrieze template.HTML
+	// Logged says what the receipts in the certificate are worth: "ok"
+	// (at least one verifies and none fails), "none", "unknown" (from logs
+	// this build does not know), "blind" (the issuer's certificate was
+	// not sent) or "bad" (one does not verify). LoggedText is the
+	// sentence shown, and Receipts each receipt, one line each.
+	Logged     string
+	LoggedText template.HTML
+	Receipts   []receiptLine
 	// LogsKeyed counts the logged keys whose type is known, and LogsQuantum
 	// those of them that are post-quantum.
 	LogsKeyed   int
@@ -406,6 +414,7 @@ func (s *Server) showHost(r *http.Request, v *view, query string) int {
 	v.show(seen.Key)
 	v.KeyAlgorithm, v.Issuer = seen.KeyAlgorithm, seen.Issuer
 	v.Version, v.KeyExchange, v.PostQuantum = seen.Version, seen.KeyExchange, seen.PostQuantum
+	v.logged(seen)
 	if !seen.NotAfter.IsZero() {
 		v.ValidUntil = longDate(v.Lang, seen.NotAfter)
 	}
