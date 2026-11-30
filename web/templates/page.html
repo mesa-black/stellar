@@ -155,6 +155,10 @@
     <p><a class="button" href="{{.LogsURL}}">{{.T "logs.ask"}}</a></p>
     {{else if eq .LogsState "shown"}}
     <p>{{.T "logs.shown"}}{{if not .LogsCurrent}} <strong>{{.T "logs.absent"}}</strong>{{end}}</p>
+    {{if .LogsFrieze}}
+    {{.LogsFrieze}}
+    <p>{{.T "logs.frieze"}}</p>
+    {{end}}
     <ol class="skies">
       {{range .Logs}}
       <li{{if .Current}} class="current"{{end}}>

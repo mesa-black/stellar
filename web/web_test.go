@@ -438,6 +438,7 @@ func TestLogs(t *testing.T) {
 	}
 
 	now := time.Date(2026, 11, 20, 0, 0, 0, 0, time.UTC)
+	s.now = func() time.Time { return now }
 	shown, older, strange := sha256.Sum256([]byte("example.com")), sha256.Sum256([]byte("older")), sha256.Sum256([]byte("strange"))
 	s.Logs = func(_ context.Context, host string) ([]Issuance, error) {
 		asked.Add(1)
@@ -471,6 +472,11 @@ func TestLogs(t *testing.T) {
 	}
 	if strings.Count(body, `class="current"`) != 1 || strings.Contains(body, "is not among them") {
 		t.Error("the key the site showed is not marked among the logged ones")
+	}
+	// The frieze sets the two certificates along time, marks the one shown,
+	// and says where today is.
+	if strings.Count(body, `<g class="bar`) != 2 || strings.Count(body, `<g class="bar current">`) != 1 || !strings.Contains(body, `<g class="today">`) {
+		t.Error("the certificates are not drawn along time")
 	}
 	get(t, h, "/?host=example.com&logs=1")
 	if asked.Load() != 1 {

@@ -241,6 +241,7 @@ type view struct {
 	// site does not read them.
 	LogsState   string
 	Logs        []loggedSky
+	LogsFrieze  template.HTML
 	LogsCurrent bool
 	LogsURL     string
 
@@ -416,7 +417,7 @@ func (s *Server) showHost(r *http.Request, v *view, query string) int {
 			case err != nil:
 				v.LogsState = "failed"
 			default:
-				v.showLogs(issuances, seen.Key.Digest)
+				v.showLogs(issuances, seen.Key.Digest, s.now())
 			}
 		}
 	}

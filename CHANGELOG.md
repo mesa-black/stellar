@@ -14,6 +14,10 @@ and may be ahead of the last entry: what it has gained since is under
   connection, stardate) shows a few lines on what the fact is when the
   pointer or the keyboard reaches it, in the three languages, without
   script.
+- The certificates read in the public logs are drawn along time, one
+  line each from issuance to expiry, with today and the one the site
+  serves marked: it shows that the certificate served is seldom the
+  latest one obtained, and the page says why.
 - When a key given differs from the one a host serves, the site can look
   for it in the public certificate logs, and say whether it is one of the
   site's own keys or one no authority ever certified for that name.

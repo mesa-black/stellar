@@ -273,6 +273,16 @@ pre { margin: 0; padding: 12px; background: var(--panel); border-radius: var(--r
 .logs p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; max-width: 46rem; }
 .logs p strong { color: var(--warn); }
 .logs .source { font-size: 13px; }
+/* The certificates of a host along time: the one shown now in green, the
+   ones issued after it in blue, the older ones plain. */
+.frieze { display: block; width: 100%; max-width: 46rem; height: auto; margin: 4px 0 12px; }
+.frieze text { font: 10px var(--mono); fill: var(--muted); }
+.frieze rect { fill: var(--line); }
+.frieze .later rect { fill: var(--accent); opacity: .7; }
+.frieze .current rect { fill: var(--ok); }
+.frieze .current text { fill: var(--ok); }
+.frieze .today line { stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 3; }
+.frieze .today text { fill: var(--text); }
 .skies { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 16px; }
 .skies li { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--muted); }
 .skies svg { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); }

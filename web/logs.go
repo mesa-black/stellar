@@ -7,10 +7,12 @@ import (
 	"errors"
 	"fmt"
 	"html/template"
+	"math"
 	"net"
 	"net/http"
 	"net/url"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/mesa-black/stellar"
@@ -150,7 +152,7 @@ func (s *Server) logged(ctx context.Context, host string) ([]Issuance, error) {
 // showLogs puts on the page the keys that hold a valid certificate for the
 // host, most recent first, and says whether the key the site showed is one
 // of them.
-func (v *view) showLogs(issuances []Issuance, seen [32]byte) {
+func (v *view) showLogs(issuances []Issuance, seen [32]byte, now time.Time) {
 	type span struct {
 		since, until time.Time
 		issuer       string
@@ -179,6 +181,7 @@ func (v *view) showLogs(issuances []Issuance, seen [32]byte) {
 	}
 
 	v.LogsState = "empty"
+	var bars []friezeBar
 	for _, key := range order {
 		sp := byKey[key]
 		c := stellar.New(key)
@@ -197,5 +200,79 @@ func (v *view) showLogs(issuances []Issuance, seen [32]byte) {
 		}
 		v.Logs = append(v.Logs, sky)
 		v.LogsState = "shown"
+		bars = append(bars, friezeBar{sky.Name, sp.since, sp.until, sky.Current})
 	}
+	v.LogsFrieze = frieze(bars, now, v.S("logs.today"), func(t time.Time) string { return longDate(v.Lang, t) })
+}
+
+// friezeBar is one certificate on the frieze: whose key, and from when to
+// when it is valid.
+type friezeBar struct {
+	name         string
+	since, until time.Time
+	current      bool
+}
+
+// frieze draws the certificates of a host along time: one line each, from
+// the day it was issued to the day it expires, and a mark for today. It
+// shows what a list of dates does not: that the certificates overlap, and
+// that the one a site serves is seldom the last one it obtained. A bar is
+// marked "current" for the key the site showed, "later" for a certificate
+// issued after that one, and is plain otherwise.
+func frieze(bars []friezeBar, now time.Time, today string, date func(time.Time) string) template.HTML {
+	if len(bars) < 2 {
+		return ""
+	}
+	first, last := bars[0].since, bars[0].until
+	var shown *friezeBar
+	for i := range bars {
+		if bars[i].since.Before(first) {
+			first = bars[i].since
+		}
+		if bars[i].until.After(last) {
+			last = bars[i].until
+		}
+		if bars[i].current {
+			shown = &bars[i]
+		}
+	}
+	whole := last.Sub(first).Seconds()
+	if whole <= 0 {
+		return ""
+	}
+	const (
+		width, names, row, top = 720.0, 150.0, 18.0, 22.0
+	)
+	x := func(t time.Time) float64 {
+		share := t.Sub(first).Seconds() / whole
+		return names + math.Max(0, math.Min(1, share))*(width-names)
+	}
+	height := top + row*float64(len(bars)) + 22
+	var b strings.Builder
+	fmt.Fprintf(&b, `<svg class="frieze" viewBox="0 0 %g %g" role="img" aria-label="%s">`, width, height, template.HTMLEscapeString(today+": "+date(now)))
+	for i, bar := range bars {
+		class := "bar"
+		switch {
+		case bar.current:
+			class += " current"
+		case shown != nil && bar.since.After(shown.since):
+			class += " later"
+		}
+		y := top + row*float64(i)
+		from, to := x(bar.since), x(bar.until)
+		fmt.Fprintf(&b, `<g class="%s"><text x="0" y="%.1f">%s</text><rect x="%.1f" y="%.1f" width="%.1f" height="6" rx="3"/></g>`,
+			class, y+9, template.HTMLEscapeString(bar.name), from, y+3, math.Max(2, to-from))
+	}
+	if !now.Before(first) && !now.After(last) {
+		at := x(now)
+		anchor := "middle"
+		if at > width-60 {
+			anchor = "end"
+		}
+		fmt.Fprintf(&b, `<g class="today"><line x1="%.1f" y1="%g" x2="%.1f" y2="%.1f"/><text x="%.1f" y="11" text-anchor="%s">%s</text></g>`,
+			at, top-6, at, top+row*float64(len(bars)), at, anchor, template.HTMLEscapeString(today))
+	}
+	fmt.Fprintf(&b, `<g class="ends"><text x="%g" y="%.1f">%s</text><text x="%g" y="%.1f" text-anchor="end">%s</text></g></svg>`,
+		names, height-4, template.HTMLEscapeString(date(first)), width, height-4, template.HTMLEscapeString(date(last)))
+	return template.HTML(b.String())
 }
