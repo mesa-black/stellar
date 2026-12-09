@@ -278,12 +278,15 @@ pre { margin: 0; padding: 12px; background: var(--panel); border-radius: var(--r
 
 .logs { margin: 0 0 32px; padding-top: 20px; border-top: 1px solid var(--line); }
 .logs h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
-.logs p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; max-width: 46rem; }
+.logs p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .logs p strong { color: var(--warn); }
 .logs .source { font-size: 13px; }
 /* The certificates of a host along time: the one shown now in green, the
    ones issued after it in blue, the older ones plain. */
-.frieze { display: block; width: 100%; max-width: 46rem; height: auto; margin: 4px 0 12px; }
+.frieze { display: block; width: 100%; height: auto; margin: 4px 0 12px; }
+/* On a phone the frieze keeps a width its names and dates can be read at, and
+   scrolls sideways inside its own box rather than shrinking to a smudge. */
+.frieze-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .frieze text { font: 10px var(--mono); fill: var(--muted); }
 .frieze rect { fill: var(--line); }
 .frieze .later rect { fill: var(--accent); opacity: .7; }
@@ -370,4 +373,5 @@ footer .credit { font-size: 13px; }
   .self { max-width: 420px; margin: 0 auto; }
   .row { flex-wrap: wrap; }
   .row input { flex: 1 1 14rem; }
+  .frieze { min-width: 760px; }
 }

@@ -265,7 +265,9 @@ func frieze(bars []friezeBar, now time.Time, today string, date func(time.Time) 
 		return ""
 	}
 	const (
-		width, names, row, top = 720.0, 150.0, 18.0, 22.0
+		// As wide as the page's column (920px), so that its text is drawn
+		// at its own size and the bars run to the end of the section's rule.
+		width, names, row, top = 920.0, 150.0, 18.0, 22.0
 	)
 	x := func(t time.Time) float64 {
 		share := t.Sub(first).Seconds() / whole

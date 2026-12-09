@@ -157,7 +157,7 @@
     {{else if eq .LogsState "shown"}}
     <p>{{.T "logs.shown"}}{{if not .LogsCurrent}} <strong>{{.T "logs.absent"}}</strong>{{end}}</p>
     {{if .LogsFrieze}}
-    {{.LogsFrieze}}
+    <div class="frieze-scroll">{{.LogsFrieze}}</div>
     <p>{{.T "logs.frieze"}}</p>
     {{end}}
     <ol class="skies">
