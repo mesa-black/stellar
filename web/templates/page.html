@@ -47,6 +47,7 @@
           {{range .Gate}}<li title="{{.Name}}">{{.SVG}}<span>{{.Word}}</span></li>
           {{end}}{{if .Origin}}<li class="origin" title="{{.Origin.Name}}">{{.Origin.SVG}}<span>{{.Origin.Word}}</span><span>{{.T "gate.origin"}}</span></li>{{end}}
         </ol>
+        <p class="arrival">{{.T "gate.arrival"}}</p>
         <p class="note">{{if .Origin}}{{.T "gate.text"}}{{else}}{{.T "gate.text.alone"}}{{end}}</p>
         {{if .Host}}
         <div class="verify" id="verify"{{if .Verify}} data-signs="{{.Signs}}" data-gate="{{.Verify.Gate}}"{{end}}>

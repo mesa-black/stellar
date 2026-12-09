@@ -157,6 +157,7 @@ button.quiet:hover { background: var(--panel); }
 .gate .origin { position: relative; border-color: var(--accent); color: var(--accent); }
 .gate .origin span { color: var(--accent); }
 .gate .origin::before { content: ""; position: absolute; top: -7px; left: 50%; width: 10px; height: 10px; margin-left: -5px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.gate .arrival { margin: 8px 0 0; color: var(--accent); font: 500 .62rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 .gate .note { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 
 /* Checking a key the visitor was given: its six signs in a row, each lit
