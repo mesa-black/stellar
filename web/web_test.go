@@ -796,6 +796,7 @@ func TestCompress(t *testing.T) {
 func TestSecurityHeaders(t *testing.T) {
 	var calls atomic.Int32
 	s := New(fakeLookup(&calls))
+	s.Legal = true
 	rec := get(t, s.Handler(), "/")
 	if rec.Header().Get("Permissions-Policy") == "" || rec.Header().Get("Cross-Origin-Opener-Policy") != "same-origin" {
 		t.Errorf("headers: %v", rec.Header())
@@ -831,6 +832,7 @@ func TestSecurityHeaders(t *testing.T) {
 func TestLegal(t *testing.T) {
 	var calls atomic.Int32
 	s := New(fakeLookup(&calls))
+	s.Legal = true
 	h := s.Handler()
 	for lang, title := range map[string]string{"en": "Legal notice and privacy", "fr": "Mentions légales et confidentialité", "es": "Aviso legal y privacidad"} {
 		rec := get(t, h, "/legal?lang="+lang)
@@ -921,7 +923,9 @@ func TestSecurityTxt(t *testing.T) {
 // and the notice does not mention it.
 func TestAudit(t *testing.T) {
 	var calls atomic.Int32
-	h := New(fakeLookup(&calls)).Handler()
+	s := New(fakeLookup(&calls))
+	s.Legal = true
+	h := s.Handler()
 	for _, path := range []string{"/audit/", "/audit/.gitkeep", "/audit/en/", "/audit/nope.html"} {
 		if rec := get(t, h, path); rec.Code != 404 {
 			t.Errorf("%s: status %d", path, rec.Code)
@@ -1288,6 +1292,7 @@ func TestNoSentenceIsBroken(t *testing.T) {
 	s.BaseURL = "https://stellar.example"
 	s.RefreshSelf()
 	s.Logs = func(context.Context, string) ([]Issuance, error) { return nil, nil }
+	s.Legal = true
 	h := s.Handler()
 	other := stellar.Key{Digest: sha256.Sum256([]byte("example.org"))}
 	served := stellar.Key{Digest: sha256.Sum256([]byte("example.com"))}
@@ -1351,5 +1356,18 @@ func TestDownload(t *testing.T) {
 	}
 	if rec := get(t, h, "/sky/localhost.png"); rec.Code != 400 {
 		t.Errorf("a private name: status %d", rec.Code)
+	}
+}
+
+// The notice names one deployment's publisher, host and third parties. A site
+// run by somebody else, without -legal, must neither serve it nor link to it.
+func TestLegalOff(t *testing.T) {
+	var calls atomic.Int32
+	h := New(fakeLookup(&calls)).Handler()
+	if rec := get(t, h, "/legal"); rec.Code != 404 {
+		t.Errorf("/legal without -legal: status %d", rec.Code)
+	}
+	if body := get(t, h, "/").Body.String(); strings.Contains(body, `href="/legal`) {
+		t.Error("the footer links to a notice this site does not serve")
 	}
 }

@@ -148,6 +148,8 @@ It is meant to run every few minutes. What it does and does not do:
 
 **Music.** Off by default. `stellar serve -music https://… -music-credit "…"` plays the file at that address on the pages, in a loop, from the visitor's first click, with a button pinned to the corner to cut it; the choice is remembered in the browser. The file is not served by Stellar: visitors fetch it from that address, whose server sees theirs, and only once the music starts. The content security policy opens to that host and the hosts under it, for media alone. Whether a piece may be played on your site is yours to know.
 
+**Legal notice.** Off by default. `stellar serve -legal` serves `/legal` and links it from the foot of the pages: who publishes the site, who hosts it, what the server keeps and which third parties receive what. Its text is that of stellar.mesa.black — BlackMesa as publisher, OVH as host — and would be false of any other deployment, which is why it is a switch: if you run Stellar yourself, leave it off and publish your own.
+
 **Sharing a sky.** Once a sky is drawn, a "Send on Threema" link opens Threema with a message naming the host, its sky and its fingerprint, to edit before sending. It is a plain link: nothing loads from Threema until someone clicks. Start the site with its public address (`stellar serve -url https://stellar.example`, or `make serve URL=…`) and the message ends with a link back to the sky; without it, the message carries no link.
 
 **What the server agrees to connect to.** The site connects to hosts named by strangers, so it is restricted:

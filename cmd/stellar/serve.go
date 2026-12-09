@@ -24,6 +24,7 @@ func serve(args []string) error {
 	logs := fs.Bool("logs", false, "let visitors look a host up in the public certificate logs; its name is then sent to Cert Spotter (SSLMate)")
 	music := fs.String("music", "", "play the music at this https `address` on the pages, with a button to cut it; visitors fetch it from that server")
 	credit := fs.String("music-credit", "", "the `line` that says what the music is, shown at the foot of the pages")
+	legal := fs.Bool("legal", false, "serve /legal, the legal notice of stellar.mesa.black: its publisher, host and third parties, true of that deployment only")
 	fs.Parse(args)
 
 	site := web.New(web.PublicLookup)
@@ -38,6 +39,7 @@ func serve(args []string) error {
 	if *logs {
 		site.Logs = web.CertSpotter
 	}
+	site.Legal = *legal
 	if *base != "" {
 		u, err := url.Parse(*base)
 		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {

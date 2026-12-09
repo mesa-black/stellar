@@ -70,6 +70,12 @@ type Server struct {
 	Music       string
 	MusicCredit string
 
+	// Legal serves /legal and links it from the foot of the pages. Its
+	// text names a publisher, a host and the third parties of one
+	// deployment, stellar.mesa.black's, and would be false of any other:
+	// off unless whoever runs the site says it is that one.
+	Legal bool
+
 	lookup Lookup
 	now    func() time.Time
 	slots  chan struct{}
@@ -119,7 +125,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /chart/{file}", s.chartFile)
 	mux.HandleFunc("GET /signs/{file}", signsFile)
 	mux.Handle("GET /static/", static())
-	mux.HandleFunc("GET /legal", s.legal)
+	if s.Legal {
+		mux.HandleFunc("GET /legal", s.legal)
+	}
 	mux.HandleFunc("GET /.well-known/security.txt", s.securityTxt)
 	mux.Handle("GET /audit/", auditFiles())
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, "ok\n") })
@@ -225,6 +233,9 @@ type view struct {
 	// the site asks the public logs: that page names Cert Spotter only then.
 	Legal     bool
 	ReadsLogs bool
+	// HasLegal is whether this deployment serves /legal at all, for the
+	// link at the foot of every page.
+	HasLegal bool
 
 	Query string // what the visitor typed, echoed in the form
 	Error string
@@ -290,7 +301,7 @@ type view struct {
 
 // newView starts a page in the language of the request.
 func (s *Server) newView(r *http.Request, query string) view {
-	v := view{Query: query, Base: s.BaseURL, Music: s.Music, MusicCredit: s.MusicCredit, Static: "/static/" + staticVersion()}
+	v := view{Query: query, Base: s.BaseURL, Music: s.Music, MusicCredit: s.MusicCredit, HasLegal: s.Legal, Static: "/static/" + staticVersion()}
 	now := s.now().UTC()
 	v.Stardate, v.StardateOf = stardate(now), now.Format("2006-01-02 15:04 UTC")
 	if host := s.selfHost(); host != "" {
