@@ -165,7 +165,9 @@ jobs:
   # that never becomes ready would leave the old build serving under a green
   # pipeline. This waits until the site answers with this very commit, five
   # times in a row since two builds answer in turn while one replaces the
-  # other, then asks it what a visitor would.
+  # other, then asks it what a visitor would. Two pushes minutes apart may
+  # both deploy before the first is seen: a later build that contains this
+  # commit serves it too, and is not a failure.
   live:
     name: Served, and answering
     needs: deploy
@@ -175,6 +177,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       -
         name: Wait for this build to be the one that answers
         run: |
@@ -185,6 +189,11 @@ jobs:
               in_a_row=$((in_a_row + 1))
               [ "$in_a_row" -ge 5 ] && { echo "served: $served"; exit 0; }
               sleep 2
+            elif printf '%s' "$served" | grep -Eqx '[0-9a-f]{40}' \
+                && git fetch -q origin "$served" 2>/dev/null \
+                && git merge-base --is-ancestor "$GITHUB_SHA" "$served"; then
+              echo "superseded: the site serves $served, a later build that contains this one"
+              exit 0
             else
               in_a_row=0
               sleep 10
