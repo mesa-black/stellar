@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"image/png"
 	"io"
+	"io/fs"
 	"math"
 	"net"
 	"net/http"
@@ -812,6 +813,138 @@ func TestSecurityHeaders(t *testing.T) {
 	if got := rec.Header().Get("Strict-Transport-Security"); got != "max-age=31536000" {
 		t.Errorf("Strict-Transport-Security = %q", got)
 	}
+	// What other sites may load: the skies the page offers to embed and the
+	// pictures of link previews, nothing else.
+	for path, want := range map[string]string{
+		"/": "same-origin", "/?host=example.com": "same-origin", "/legal": "same-origin",
+		"/static/app.css": "same-origin", "/chart/example.com.svg": "same-origin", "/nope": "same-origin",
+		"/sky/example.com.svg": "cross-origin", "/sky/example.com.png": "cross-origin", "/card/example.com.png": "cross-origin",
+	} {
+		if got := get(t, s.Handler(), path).Header().Get("Cross-Origin-Resource-Policy"); got != want {
+			t.Errorf("%s: Cross-Origin-Resource-Policy = %q, want %q", path, got, want)
+		}
+	}
+}
+
+// The legal notice is one page in each language, linked from every footer.
+// It names a third party only when the site actually uses it.
+func TestLegal(t *testing.T) {
+	var calls atomic.Int32
+	s := New(fakeLookup(&calls))
+	h := s.Handler()
+	for lang, title := range map[string]string{"en": "Legal notice and privacy", "fr": "Mentions légales et confidentialité", "es": "Aviso legal y privacidad"} {
+		rec := get(t, h, "/legal?lang="+lang)
+		body := rec.Body.String()
+		if rec.Code != 200 || rec.Header().Get("Content-Language") != lang {
+			t.Fatalf("%s: status %d, language %q", lang, rec.Code, rec.Header().Get("Content-Language"))
+		}
+		for _, want := range []string{
+			"<title>" + title + " · Stellar</title>", "<h1>" + title + "</h1>",
+			"982 207 466", "FR60 982 207 466", "9 rue des Colonnes", "Jérôme Nadaud", "OVH SAS", "424 761 419",
+			"<code>?host=…</code>", `href="mailto:hello@mesa.black"`, "Gandi", "Threema", "OpenTimestamps", `href="/.well-known/security.txt"`,
+			"extension/LISTING.md#privacy-policy", `href="/legal?lang=` + lang + `">`,
+		} {
+			if !strings.Contains(body, want) {
+				t.Errorf("%s: the notice lacks %q", lang, want)
+			}
+		}
+		// The other languages lead to this same page.
+		for _, other := range languages {
+			if other != lang && !strings.Contains(body, `href="/legal?lang=`+other+`"`) {
+				t.Errorf("%s: no link to the notice in %s", lang, other)
+			}
+		}
+		if strings.Contains(body, `class="search"`) {
+			t.Errorf("%s: the notice carries the search form", lang)
+		}
+	}
+	if rec := get(t, h, "/"); !strings.Contains(rec.Body.String(), `<a href="/legal">Legal notice and privacy</a>`) {
+		t.Error("the footer does not link to the notice")
+	}
+	if rec := get(t, h, "/?lang=fr"); !strings.Contains(rec.Body.String(), `<a href="/legal?lang=fr">Mentions légales et confidentialité</a>`) {
+		t.Error("the footer's link does not carry the language chosen")
+	}
+
+	body := get(t, h, "/legal").Body.String()
+	if strings.Contains(body, "Internet Archive") || strings.Contains(body, "Cert Spotter") {
+		t.Error("a site without music or logs names their third parties")
+	}
+	s.Music = "https://archive.example/theme.mp3"
+	s.Logs = func(context.Context, string) ([]Issuance, error) { return nil, nil }
+	body = get(t, s.Handler(), "/legal").Body.String()
+	for _, want := range []string{"Internet Archive", "Cert Spotter", "whether you cut the music"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("a site with music and logs does not say %q", want)
+		}
+	}
+}
+
+// security.txt (RFC 9116) says where to report a flaw, and until when to
+// believe it. Its date is fixed: this test fails once it has passed, which is
+// the reminder to renew it, on all the sites at once.
+func TestSecurityTxt(t *testing.T) {
+	var calls atomic.Int32
+	s := New(fakeLookup(&calls))
+	rec := get(t, s.Handler(), "/.well-known/security.txt")
+	body := rec.Body.String()
+	if rec.Code != 200 || rec.Header().Get("Content-Type") != "text/plain; charset=utf-8" {
+		t.Fatalf("status %d, type %q", rec.Code, rec.Header().Get("Content-Type"))
+	}
+	for _, want := range []string{
+		"Contact: https://github.com/mesa-black/stellar/security/advisories/new\n",
+		"Preferred-Languages: fr, en, es\n",
+		"Policy: https://github.com/mesa-black/stellar/security/policy\n",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("security.txt lacks %q", want)
+		}
+	}
+	if strings.Contains(body, "Canonical:") {
+		t.Error("a site that does not know its address names a canonical one")
+	}
+	expires := regexp.MustCompile(`(?m)^Expires: (\S+)$`).FindStringSubmatch(body)
+	if len(expires) != 2 {
+		t.Fatalf("no Expires in %q", body)
+	}
+	if at, err := time.Parse(time.RFC3339, expires[1]); err != nil || !at.After(time.Now()) {
+		t.Errorf("Expires %q: %v; renew it", expires[1], err)
+	}
+
+	s.BaseURL = "https://stellar.example"
+	if body := get(t, s.Handler(), "/.well-known/security.txt").Body.String(); !strings.Contains(body, "Canonical: https://stellar.example/.well-known/security.txt\n") {
+		t.Errorf("no canonical address in %q", body)
+	}
+}
+
+// The inventory is served as Sablier wrote it, files only, under a policy
+// that lets its inline style through. Before the first audit there is none,
+// and the notice does not mention it.
+func TestAudit(t *testing.T) {
+	var calls atomic.Int32
+	h := New(fakeLookup(&calls)).Handler()
+	for _, path := range []string{"/audit/", "/audit/.gitkeep", "/audit/en/", "/audit/nope.html"} {
+		if rec := get(t, h, path); rec.Code != 404 {
+			t.Errorf("%s: status %d", path, rec.Code)
+		}
+	}
+	legal := get(t, h, "/legal?lang=fr").Body.String()
+	if _, err := fs.Stat(auditFS, "audit/report.html"); err != nil {
+		if strings.Contains(legal, "/audit/") {
+			t.Error("the notice links to an inventory that does not exist")
+		}
+		return
+	}
+	rec := get(t, h, "/audit/report.html")
+	if rec.Code != 200 || !strings.HasPrefix(rec.Header().Get("Content-Type"), "text/html") ||
+		!strings.Contains(rec.Header().Get("Content-Security-Policy"), "style-src 'unsafe-inline'") {
+		t.Errorf("/audit/report.html: status %d, %v", rec.Code, rec.Header())
+	}
+	if rec := get(t, h, "/audit/report.html.sig"); rec.Code != 200 || rec.Header().Get("Content-Type") != "application/json" {
+		t.Errorf("/audit/report.html.sig: status %d, type %q", rec.Code, rec.Header().Get("Content-Type"))
+	}
+	if !strings.Contains(legal, `<a href="/audit/report.html">`) {
+		t.Error("the notice does not link to the inventory")
+	}
 }
 
 // The music is off unless the site was started with one. With one, the page
@@ -1166,6 +1299,7 @@ func TestNoSentenceIsBroken(t *testing.T) {
 			"/verify?host=example.com&key=" + url.QueryEscape(other.Fingerprint()),
 			"/verify?host=example.com&logs=1&key=" + url.QueryEscape(other.Fingerprint()),
 			"/verify?host=example.com&key=nonsense",
+			"/legal?",
 		} {
 			body := get(t, h, path+"&lang="+lang).Body.String()
 			if i := strings.Index(body, "%!"); i >= 0 {

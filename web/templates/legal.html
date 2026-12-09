@@ -1,0 +1,42 @@
+{{define "legal"}}<article class="legal">
+  <h1>{{.T "legal.title"}}</h1>
+
+  <h2>{{.T "legal.h.publisher"}}</h2>
+  <p>{{.T "legal.publisher"}}</p>
+  <p>{{.T "legal.director"}}</p>
+
+  <h2>{{.T "legal.h.host"}}</h2>
+  <p>{{.T "legal.host"}}</p>
+
+  <h2>{{.T "legal.h.source"}}</h2>
+  <p>{{.T "legal.source"}}</p>
+
+  <h2>{{.T "legal.h.server"}}</h2>
+  <p>{{.T "legal.server.log"}}</p>
+  <p>{{.T "legal.server.host"}}</p>
+  <p>{{.T "legal.server.memory"}}</p>
+
+  <h2>{{.T "legal.h.browser"}}</h2>
+  <p>{{.T "legal.browser"}}{{if .Music}} {{.T "legal.browser.sound"}}{{end}} {{.T "legal.browser.erase"}}</p>
+
+  <h2>{{.T "legal.h.third"}}</h2>
+  <ul>
+    <li>{{.T "legal.third.ovh"}}</li>
+    <li>{{.T "legal.third.gandi"}}</li>
+    <li>{{.T "legal.third.github"}}</li>
+    {{if .Music}}<li>{{.T "legal.third.archive"}}</li>{{end}}
+    {{if .ReadsLogs}}<li>{{.T "legal.third.logs"}}</li>{{end}}
+    <li>{{.T "legal.third.threema"}}</li>
+    <li>{{.T "legal.third.ots"}}</li>
+  </ul>
+  <p>{{.T "legal.third.none"}}</p>
+
+  <h2>{{.T "legal.h.extension"}}</h2>
+  <p>{{.T "legal.extension"}}</p>
+
+  <h2>{{.T "legal.h.rights"}}</h2>
+  <p>{{.T "legal.rights"}}</p>
+
+  <h2>{{.T "legal.h.security"}}</h2>
+  <p>{{.T "legal.security"}}{{with .AuditURL}} {{$.T "legal.audit" .}}{{end}}</p>
+</article>{{end}}

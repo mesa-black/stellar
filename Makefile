@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help test image serve stop sky extension browser ctlogs
+.PHONY: help test image serve stop sky extension browser ctlogs endorse audit anchor
 
 # Everything runs in containers: the workstation needs a container engine, not
 # Go. Podman by default; `make serve ENGINE=docker` works the same.
@@ -50,3 +50,59 @@ else
 	@test -n "$(KEY)" || { echo "usage: make sky KEY=<public key file> | HOST=<name>"; exit 2; }
 	@$(ENGINE) run --rm -i $(TTY) $(IMAGE) - < $(KEY)
 endif
+
+# --- the signed cryptographic inventory -------------------------------------
+# What Sablier says about this repository, as mesa.black and the Observatoire
+# publish it: signed by this repository's key, dated by three authorities in
+# three jurisdictions, anchored in Bitcoin. The pages go to web/audit, which
+# the binary embeds and serves under /audit/: French at the root, English and
+# Spanish under en/ and es/. Sablier runs from a release, in the image its own
+# Makefile pins, with the key mounted read-only; the key never enters the
+# repository: its public halves are in sablier.json, its private halves in
+# ~/.sablier.
+SABLIER_DIR ?= ../sablier
+SABLIER_KEY ?= $(HOME)/.sablier/stellar.key
+SABLIER_IMAGE ?= php:8.5-cli-alpine@sha256:d1fbbe78850d1eb9aa8f7da652ec5db61eb4c9377c8215cf5e23f3b528ed4f2b
+SABLIER = $(ENGINE) run --rm -i -e HOME=/tmp -v "$(CURDIR):/app" -v "$(abspath $(SABLIER_DIR)):/sablier:ro" \
+	-v "$(dir $(SABLIER_KEY)):/keys:ro" -w /app $(SABLIER_IMAGE) php /sablier/bin/sablier
+KEY_IN = /keys/$(notdir $(SABLIER_KEY))
+TSA ?= http://time.certum.pl,http://timestamp.globalsign.com/tsa/r6advanced1,http://timestamp.digicert.com
+ANCHOR ?= opentimestamps
+
+# A report that names a version it was not built from is the first thing this
+# tool refuses: sablier must stand exactly on a release tag, clean.
+# UNRELEASED=1 for a local run that is not meant to be published.
+SABLIER_RELEASED = v=$$(sed -n "s/^ *public const \(string \)\{0,1\}NUMBER = '\([^']*\)';.*/\2/p" $(SABLIER_DIR)/src/Version.php); \
+	 tag=$$(git -C $(SABLIER_DIR) describe --exact-match --tags HEAD 2>/dev/null || true); \
+	 if [ -z "$(UNRELEASED)" ] && { [ "$$tag" != "v$$v" ] || [ -n "$$(git -C $(SABLIER_DIR) status --porcelain)" ]; }; then \
+		echo "✗ sablier is not at a clean release ($$v, HEAD $${tag:-untagged}): check out the tag, or UNRELEASED=1"; exit 1; \
+	 fi; printf '  sablier %s (%s)\n' "$$v" "$$tag"
+
+endorse: ## Sign sablier.json, the declaration, with the repository's key
+	@test -f "$(SABLIER_KEY)" || { echo "✗ signing key not found: $(SABLIER_KEY)"; exit 1; }
+	@$(SABLIER) endorse sablier.json --sign=$(KEY_IN) --lang=fr
+
+# One rendering per language, each with its own timestamp tokens: a document
+# beside a token it never mentions would be a silent gap. The signature covers
+# the findings, not the page, so the three carry the same digest.
+audit: ## Write the signed, timestamped cryptographic inventory into web/audit
+	@test -f "$(SABLIER_KEY)" || { echo "✗ signing key not found: $(SABLIER_KEY)"; exit 1; }
+	@$(SABLIER_RELEASED)
+	@for lang in fr en es; do \
+		dir=web/audit; [ "$$lang" = fr ] || dir=web/audit/$$lang; \
+		mkdir -p "$$dir"; \
+		$(SABLIER) scan . --out="$$dir/report.html" --audit="$$dir/audit.html" --pdf="$$dir/report.pdf" \
+			--lang=$$lang --sign=$(KEY_IN) --timestamp=$(TSA) --anchor=$(ANCHOR) --quiet || exit 1; \
+		test -s "$$dir/report.html.tsr" \
+			|| { echo "✗ no token for $$lang: the inventory would claim a date nobody attests"; exit 1; }; \
+	done
+	@$(SABLIER) verify web/audit/report.html.sig --declare=sablier.json --lang=fr
+
+# A fresh anchoring is a promise from the calendars, not a proof: they put
+# their digests in a block every few hours. Run this some hours after `make
+# audit`, and commit the proofs it completes.
+anchor: ## Complete the Bitcoin anchoring of the inventory, hours after make audit
+	@for dir in web/audit web/audit/en web/audit/es; do \
+		test -f "$$dir/report.html.ots" || continue; \
+		$(SABLIER) anchor "$$dir/report.html.ots" --lang=fr; \
+	done

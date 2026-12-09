@@ -25,10 +25,13 @@ import (
 //go:embed templates/page.html
 var pageHTML string
 
+//go:embed templates/legal.html
+var legalHTML string
+
 //go:embed static
 var staticFS embed.FS
 
-var page = template.Must(template.New("page").Parse(pageHTML))
+var page = template.Must(template.Must(template.New("page").Parse(pageHTML)).Parse(legalHTML))
 
 const (
 	cacheTTL     = 5 * time.Minute
@@ -116,6 +119,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /chart/{file}", s.chartFile)
 	mux.HandleFunc("GET /signs/{file}", signsFile)
 	mux.Handle("GET /static/", static())
+	mux.HandleFunc("GET /legal", s.legal)
+	mux.HandleFunc("GET /.well-known/security.txt", s.securityTxt)
+	mux.Handle("GET /audit/", auditFiles())
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, "ok\n") })
 	// Which build answers: what a deployment waits for before it calls
 	// itself done, and what tells two builds apart while one replaces the
@@ -135,6 +141,12 @@ func (s *Server) Handler() http.Handler {
 // only to those who asked for that address: the same program reached under
 // another name, a developer's own machine for one, promises nothing about
 // that name.
+//
+// Other sites may not load what this one serves (Cross-Origin-Resource-Policy),
+// except the pictures of skies: the page offers an <img> to paste elsewhere,
+// and a link preview shows the card, sometimes fetched by the reader's own
+// browser rather than by the application's server. Both are public and the
+// same for everybody: there is nothing in them for another site to read.
 func (s *Server) headers(next http.Handler) http.Handler {
 	csp := "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 	if u, err := url.Parse(s.Music); err == nil && u.Scheme == "https" && u.Hostname() != "" {
@@ -151,6 +163,11 @@ func (s *Server) headers(next http.Handler) http.Handler {
 		h.Set("Content-Security-Policy", csp)
 		h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
 		h.Set("Cross-Origin-Opener-Policy", "same-origin")
+		if strings.HasPrefix(r.URL.Path, "/sky/") || strings.HasPrefix(r.URL.Path, "/card/") {
+			h.Set("Cross-Origin-Resource-Policy", "cross-origin")
+		} else {
+			h.Set("Cross-Origin-Resource-Policy", "same-origin")
+		}
 		if secure != "" && strings.EqualFold(r.Host, secure) {
 			h.Set("Strict-Transport-Security", "max-age=31536000")
 		}
@@ -204,6 +221,10 @@ type view struct {
 	Trip  bool
 	// CardHost is the host whose picture illustrates a link to this page.
 	CardHost string
+	// Legal is the page of the legal notice and privacy, and ReadsLogs says
+	// the site asks the public logs: that page names Cert Spotter only then.
+	Legal     bool
+	ReadsLogs bool
 
 	Query string // what the visitor typed, echoed in the form
 	Error string
@@ -289,13 +310,17 @@ func (s *Server) newView(r *http.Request, query string) view {
 // finish sets what depends on the page's final content: the switcher's
 // links, which lead to this same page in another language.
 func (v *view) finish() {
+	path := "/"
+	if v.Legal {
+		path = "/legal"
+	}
 	for _, code := range languages {
 		q := url.Values{}
 		if v.Host != "" {
 			q.Set("host", v.Host)
 		}
 		q.Set("lang", code)
-		v.Langs = append(v.Langs, langLink{Code: code, Name: languageNames[code], URL: "/?" + q.Encode(), Current: code == v.Lang})
+		v.Langs = append(v.Langs, langLink{Code: code, Name: languageNames[code], URL: path + "?" + q.Encode(), Current: code == v.Lang})
 	}
 }
 
@@ -305,6 +330,14 @@ func (v view) Home() string {
 		return "/"
 	}
 	return "/?lang=" + v.LangParam
+}
+
+// LegalURL is the address of the legal notice, in the language chosen.
+func (v view) LegalURL() string {
+	if v.LangParam == "" {
+		return "/legal"
+	}
+	return "/legal?lang=" + v.LangParam
 }
 
 // HostURL is the address of a host's page, in the language chosen.

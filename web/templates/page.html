@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{if .Name}}{{.Name}} · {{end}}Stellar</title>
+<title>{{if .Name}}{{.Name}} · {{else if .Legal}}{{.S "legal.title"}} · {{end}}Stellar</title>
 <meta name="description" content="{{.S "meta.description"}}">
 {{if .CardHost}}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Stellar">
@@ -24,6 +24,7 @@
 </header>
 
 <main>
+  {{if .Legal}}{{template "legal" .}}{{else}}
   <form class="search" action="/" method="get">
     <label for="host">{{.T "form.label"}}</label>
     <div class="row">
@@ -213,12 +214,13 @@
       <button type="submit">{{.T "form.submit"}}</button>
     </form>
   </details>
+  {{end}}
 </main>
 
 <footer>
   <p>{{.T "footer.text"}}</p>
   <p class="links">
-    <a href="https://github.com/mesa-black/sablier" rel="noopener noreferrer" target="_blank">Sablier</a><span class="sep" aria-hidden="true">·</span><a href="https://mesa.black" rel="noopener noreferrer" target="_blank">BlackMesa Labs</a>
+    <a href="https://github.com/mesa-black/sablier" rel="noopener noreferrer" target="_blank">Sablier</a><span class="sep" aria-hidden="true">·</span><a href="https://mesa.black" rel="noopener noreferrer" target="_blank">BlackMesa Labs</a><span class="sep" aria-hidden="true">·</span><a href="{{.LegalURL}}">{{.T "footer.legal"}}</a>
   </p>
   <p class="links credit">{{.T "footer.proofs"}}</p>
   <p class="links credit">{{.T "footer.design"}}</p>

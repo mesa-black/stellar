@@ -328,6 +328,18 @@ pre { margin: 0; padding: 12px; background: var(--panel); border-radius: var(--r
 .self figcaption { margin-top: 10px; font-size: 14px; }
 .self strong { color: var(--text); font-weight: 600; }
 
+/* The legal notice: one column of reading, set like the explanations of the
+   empty page, a little wider since it is read through. */
+.legal { max-width: 640px; margin: 0 auto 32px; color: var(--muted); font-size: 15px; }
+.legal h1 { color: var(--text); }
+.legal h2 { margin: 28px 0 8px; color: var(--text); font-size: 18px; font-weight: 600; }
+.legal p, .legal li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.legal ul { padding-left: 1.2em; }
+.legal li { margin: 8px 0; }
+.legal strong { color: var(--text); }
+.legal a { color: var(--accent); text-underline-offset: .18em; }
+.legal code { font: .9em var(--mono); }
+
 .paste { margin: 0 auto; }
 .paste form { margin-top: 12px; }
 .paste button { margin-top: 8px; }

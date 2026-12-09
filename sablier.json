@@ -1,0 +1,51 @@
+{
+    "project": "Stellar",
+    "_regime": "A public site, a command line and a browser extension that read public keys and draw them. No accounts, no database, no form whose content is kept. No framework of its own applies to its cryptography: the general regime.",
+    "regime": "general",
+    "jurisdiction": "FR",
+    "_probe": "What the site negotiates is decided by the server (Traefik, cert-manager), not by these files.",
+    "probe": [
+        "stellar.mesa.black"
+    ],
+    "_lifetimes": "A DRAFT, to be corrected and declared by the owner: each domain below has neither declared_by nor declared_on yet, and the report prints \"author and date unknown\" beside it until it has. Almost everything here is public by construction; the one secret the code handles is the Gandi token of `stellar announce`, which lives in a Kubernetes Secret and never in this repository.",
+    "default_lifetime_years": 0,
+    "_exclude": "The inventory itself, which names algorithms on every page, and what `make` builds into bin/, which is not in the repository.",
+    "exclude": [
+        "web/audit/*",
+        "bin/*"
+    ],
+    "_signing": "The key expected for this repository's reports and for the endorsement of this declaration goes here once made (`signing_public_key`, `signing_public_key_pq`), as in the other sites' declarations: its public halves in this file, so changing it is a commit somebody reads; its private halves in ~/.sablier/stellar.key, never in the repository.",
+    "domains": {
+        "annonce DNS": {
+            "paths": [
+                "cmd/stellar/announce.go",
+                "cmd/stellar/announce_test.go"
+            ],
+            "lifetime_years": 1,
+            "note": "`stellar announce` remplace les enregistrements TLSA chez Gandi avec un jeton d'accès personnel, lu dans GANDI_TOKEN et envoyé à api.gandi.net seulement. Le jeton n'est pas dans le dépôt : il vit dans un Secret Kubernetes, et il expire le 2027-11-21. Sa confidentialité ne compte que jusque-là : un jeton expiré n'ouvre plus rien."
+        },
+        "site, bibliothèque et extension": {
+            "paths": [
+                "*.go",
+                "cmd/*",
+                "web/*",
+                "extension/*",
+                "tools/*",
+                "testdata/*",
+                "ctlogs.json"
+            ],
+            "lifetime_years": 0,
+            "note": "Stellar ne chiffre rien qu'il faille garder secret : il lit des clés publiques, en calcule les empreintes (SHA-256, SHAKE256) et vérifie des signatures (chaînes de certificats, reçus des journaux de transparence). Ce qu'il sert est public par construction. Une clé privée qu'un visiteur collerait par erreur n'est ni lue ni gardée, et la page refuse de l'envoyer : son script la reconnaît avant."
+        },
+        "chaîne de construction et de déploiement": {
+            "paths": [
+                "Dockerfile",
+                ".github/*",
+                "Makefile",
+                ".dockerignore"
+            ],
+            "lifetime_years": 0,
+            "note": "La CI construit l'image et la pousse sur ghcr.io avec le jeton du run (GITHUB_TOKEN), qui expire avec lui ; elle écrit ensuite l'empreinte de l'image dans le dépôt de déploiement avec une clé qui ne peut écrire que là (K3S_STACK_DEPLOY_KEY), un secret GitHub qui n'entre jamais dans ce dépôt. Aucun de ces fichiers ne contient de secret."
+        }
+    }
+}
