@@ -4,7 +4,9 @@ What each release of the command line brought. The website follows `main`
 and may be ahead of the last entry: what it has gained since is under
 *Unreleased*.
 
-## Unreleased
+## v0.7.0 — 2026-12-09
+
+What your own browser received, checked against the logs.
 
 - **Stellar for Firefox 0.6.0** checks the receipts of the public logs in
   the certificate your own browser received, and lists them in its popup:
@@ -13,6 +15,11 @@ and may be ahead of the last entry: what it has gained since is under
   certificates, `testdata/receipts-v1.json`.
 - The foot of the site says that releases and reference skies are
   timestamped, and links to the proofs.
+- A star beside the kind of key of the certificate shown now says in a few
+  words what that kind of key is, as beside every other fact of a sky.
+- The frieze of the certificates in the public logs, and the words around
+  it, run the width of the page, justified; on a phone the frieze scrolls
+  sideways in its own box instead of shrinking past reading.
 
 ## v0.6.0 — 2026-12-01
 
