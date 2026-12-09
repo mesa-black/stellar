@@ -62,7 +62,7 @@ endif
 # ~/.sablier.
 SABLIER_DIR ?= ../sablier
 SABLIER_KEY ?= $(HOME)/.sablier/stellar.key
-SABLIER_IMAGE ?= php:8.5-cli-alpine@sha256:d1fbbe78850d1eb9aa8f7da652ec5db61eb4c9377c8215cf5e23f3b528ed4f2b
+SABLIER_IMAGE ?= php:8.5-cli-alpine@sha256:1b413e16d0cb7eeba41057586d782e662f99079f2f260e368b0d64169e966404
 SABLIER = $(ENGINE) run --rm -i -e HOME=/tmp -v "$(CURDIR):/app" -v "$(abspath $(SABLIER_DIR)):/sablier:ro" \
 	-v "$(dir $(SABLIER_KEY)):/keys:ro" -w /app $(SABLIER_IMAGE) php /sablier/bin/sablier
 KEY_IN = /keys/$(notdir $(SABLIER_KEY))

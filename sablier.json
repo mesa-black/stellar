@@ -7,14 +7,16 @@
     "probe": [
         "stellar.mesa.black"
     ],
-    "_lifetimes": "A DRAFT, to be corrected and declared by the owner: each domain below has neither declared_by nor declared_on yet, and the report prints \"author and date unknown\" beside it until it has. Almost everything here is public by construction; the one secret the code handles is the Gandi token of `stellar announce`, which lives in a Kubernetes Secret and never in this repository.",
+    "_lifetimes": "Declared by the owner on 9 December 2026. Almost everything here is public by construction; the one secret the code handles is the Gandi token of `stellar announce`, which lives in a Kubernetes Secret and never in this repository.",
     "default_lifetime_years": 0,
     "_exclude": "The inventory itself, which names algorithms on every page, and what `make` builds into bin/, which is not in the repository.",
     "exclude": [
         "web/audit/*",
         "bin/*"
     ],
-    "_signing": "The key expected for this repository's reports and for the endorsement of this declaration goes here once made (`signing_public_key`, `signing_public_key_pq`), as in the other sites' declarations: its public halves in this file, so changing it is a commit somebody reads; its private halves in ~/.sablier/stellar.key, never in the repository.",
+    "_signing": "The key expected for this repository's reports and for the endorsement of this declaration. Its public halves live here, so changing it is a commit somebody reads; its private halves live in ~/.sablier and never enter the repository.",
+    "signing_public_key": "CY/IxZabrMRq/1KNbUS/WltWiDN7i9inF564ZsKF6S8=",
+    "signing_public_key_pq": "-----BEGIN PUBLIC KEY-----\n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\nL2UFGnB2\n-----END PUBLIC KEY-----\n",
     "domains": {
         "annonce DNS": {
             "paths": [
@@ -22,7 +24,9 @@
                 "cmd/stellar/announce_test.go"
             ],
             "lifetime_years": 1,
-            "note": "`stellar announce` remplace les enregistrements TLSA chez Gandi avec un jeton d'accès personnel, lu dans GANDI_TOKEN et envoyé à api.gandi.net seulement. Le jeton n'est pas dans le dépôt : il vit dans un Secret Kubernetes, et il expire le 2027-11-21. Sa confidentialité ne compte que jusque-là : un jeton expiré n'ouvre plus rien."
+            "note": "`stellar announce` remplace les enregistrements TLSA chez Gandi avec un jeton d'accès personnel, lu dans GANDI_TOKEN et envoyé à api.gandi.net seulement. Le jeton n'est pas dans le dépôt : il vit dans un Secret Kubernetes, et il expire le 2027-11-21. Sa confidentialité ne compte que jusque-là : un jeton expiré n'ouvre plus rien.",
+            "declared_by": "Jérôme Nadaud",
+            "declared_on": "2026-12-09"
         },
         "site, bibliothèque et extension": {
             "paths": [
@@ -35,7 +39,9 @@
                 "ctlogs.json"
             ],
             "lifetime_years": 0,
-            "note": "Stellar ne chiffre rien qu'il faille garder secret : il lit des clés publiques, en calcule les empreintes (SHA-256, SHAKE256) et vérifie des signatures (chaînes de certificats, reçus des journaux de transparence). Ce qu'il sert est public par construction. Une clé privée qu'un visiteur collerait par erreur n'est ni lue ni gardée, et la page refuse de l'envoyer : son script la reconnaît avant."
+            "note": "Stellar ne chiffre rien qu'il faille garder secret : il lit des clés publiques, en calcule les empreintes (SHA-256, SHAKE256) et vérifie des signatures (chaînes de certificats, reçus des journaux de transparence). Ce qu'il sert est public par construction. Une clé privée qu'un visiteur collerait par erreur n'est ni lue ni gardée, et la page refuse de l'envoyer : son script la reconnaît avant.",
+            "declared_by": "Jérôme Nadaud",
+            "declared_on": "2026-12-09"
         },
         "chaîne de construction et de déploiement": {
             "paths": [
@@ -45,7 +51,9 @@
                 ".dockerignore"
             ],
             "lifetime_years": 0,
-            "note": "La CI construit l'image et la pousse sur ghcr.io avec le jeton du run (GITHUB_TOKEN), qui expire avec lui ; elle écrit ensuite l'empreinte de l'image dans le dépôt de déploiement avec une clé qui ne peut écrire que là (K3S_STACK_DEPLOY_KEY), un secret GitHub qui n'entre jamais dans ce dépôt. Aucun de ces fichiers ne contient de secret."
+            "note": "La CI construit l'image et la pousse sur ghcr.io avec le jeton du run (GITHUB_TOKEN), qui expire avec lui ; elle écrit ensuite l'empreinte de l'image dans le dépôt de déploiement avec une clé qui ne peut écrire que là (K3S_STACK_DEPLOY_KEY), un secret GitHub qui n'entre jamais dans ce dépôt. Aucun de ces fichiers ne contient de secret.",
+            "declared_by": "Jérôme Nadaud",
+            "declared_on": "2026-12-09"
         }
     }
 }

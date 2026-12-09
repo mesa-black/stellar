@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sablier — Stellar</title>
+<style>:root{--ink:#16181d;--muted:#5d6470;--paper:#fbfaf8;--line:#e5e2dc;--bad:#a3281f;--warn:#9a5b10;--ok:#1d6b4f;--cool:#2a4c7d;--sand:#c8a44a}
+@media (prefers-color-scheme:dark){:root{--ink:#e8e6e1;--muted:#9aa0aa;--paper:#14161a;--line:#2b2f36;
+    --bad:#e0685c;--warn:#d69a4a;--ok:#5fbb92;--cool:#7aa2d8}
+    /* The browser's own link blue reads badly on the dark paper: the
+       warm orange of the warnings instead. */
+    a{color:var(--warn)}}
+*{box-sizing:border-box}
+body{margin:0;padding:2.5rem 1.25rem 4rem;background:var(--paper);color:var(--ink);
+     font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+     max-width:52rem;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
+       border-bottom:2px solid var(--ink);padding-bottom:.6rem;margin-bottom:2rem}
+.build{font-weight:400;font-size:.62em;letter-spacing:.04em;opacity:.55;vertical-align:.12em}
+.brand{font-weight:700;letter-spacing:.22em;font-size:.95rem}
+.meta{color:var(--muted);font-size:.82rem}
+.headline{font-size:1.5rem;line-height:1.32;font-weight:500;margin:0 0 .8rem;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 2.4rem;font-size:.92rem}
+h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+   margin:2.6rem 0 1rem;font-weight:600}
+.count{background:var(--ink);color:var(--paper);border-radius:2px;padding:.05em .45em;font-size:.9em;letter-spacing:0}
+.timeline .chart{position:relative;border-left:1px solid var(--line);padding:1.8rem 0 .4rem}
+.mark{position:absolute;top:0;bottom:0;border-left:1px dashed var(--muted);padding-left:.4rem}
+.mark.expiry{border-left:2px solid var(--bad)}
+.mark span{font-size:.68rem;color:var(--muted);line-height:1.2;display:block}
+.mark.expiry span{color:var(--bad)}
+.row{display:grid;grid-template-columns:9rem 1fr 4rem;gap:.6rem;align-items:center;margin:.35rem 0}
+.lbl{font-size:.8rem;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{background:#00000008;height:14px;border-radius:2px;position:relative}
+.bar{height:100%;background:var(--cool);border-radius:2px}
+.bar.over{background:var(--bad)}
+.yrs{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend{font-size:.8rem;color:var(--muted);margin:.8rem 0 0}
+.crossings{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:.9rem}
+.crossings h3{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.crossings ul{margin:0;padding-left:1.1rem;font-size:.88rem}
+.crossings li{margin:.2rem 0}
+.crossings li.past{color:var(--bad)}
+article{border-top:1px solid var(--line);padding:1rem 0}
+article h3{margin:0 0 .3rem;font-size:1rem;font-weight:600;display:flex;gap:.55rem;align-items:baseline;flex-wrap:wrap}
+.dom{font-weight:400;color:var(--muted);font-size:.82rem}
+.conf{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);border:1px solid currentColor;border-radius:2px;padding:.05em .35em}
+.loc{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:var(--muted)}
+pre{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;background:#00000006;border:1px solid var(--line);
+    border-radius:2px;padding:.5rem .6rem;overflow-x:auto;margin:.5rem 0}
+article p{margin:.4rem 0 0}
+.detail{color:var(--muted)}
+.fix{margin-top:.5rem;font-size:.85rem}
+.fix span{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-right:.4rem}
+.verdict.compromised h2 .count,.verdict.urgent h2 .count{background:var(--bad)}
+.verdict.migrate h2 .count{background:var(--warn)}
+.absences{margin-top:1.2rem}
+code{word-break:break-all}
+.blind{border:1px solid var(--line);border-radius:3px;padding:1.1rem 1.3rem;margin-top:3rem;background:#00000004}
+.blind h2{margin-top:0}
+.blind ul{margin:0;padding-left:1.1rem}
+.blind li{margin-bottom:.4rem}
+.blind p{color:var(--muted);font-size:.85rem;margin:.9rem 0 0}
+.about{border-left:2px solid var(--sand);padding:.1rem 0 .1rem 1rem;margin:0 0 2rem;
+       color:var(--muted);font-size:.88rem;line-height:1.55;
+       text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:34rem){.about{text-align:left;hyphens:manual}}
+.about strong{color:var(--ink)}
+.stale{color:var(--warn)}
+.projection{border:1px solid var(--warn);color:var(--warn);border-radius:3px;
+            padding:.6rem .85rem;margin:0 0 1.4rem;font-size:.86rem}
+.imported{border:1px solid var(--cool);color:var(--cool);border-radius:3px;
+          padding:.6rem .85rem;margin:0 0 1.4rem;font-size:.86rem}
+.probe{border-top:1px solid var(--line);padding:.9rem 0}
+.probe h3{margin:0 0 .5rem;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;font-weight:600}
+.probe dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.35rem 1.2rem}
+.probe dt{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.probe dd{margin:0 0 .3rem;font-size:.88rem;font-variant-numeric:tabular-nums}
+.probe-notes{margin:.7rem 0 0;padding-left:1.1rem;font-size:.82rem;color:var(--warn)}
+.summary details{border-top:1px solid var(--line);padding:.6rem 0}
+.summary summary{cursor:pointer;font-size:.92rem}
+.summary .dom{margin-left:.4rem}
+.files{margin:.6rem 0 0;padding-left:1.1rem;font-family:ui-monospace,Menlo,monospace;font-size:.74rem;color:var(--muted)}
+.seal{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.seal dl,.probe dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.35rem 1.2rem}
+.seal dt{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.seal dd{margin:0 0 .3rem;font-size:.84rem;word-break:break-all}
+.seal code{font-family:var(--mono,ui-monospace,Menlo,monospace);font-size:.82em}
+.seal-sky{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.3rem;margin:1.3rem 0 0}
+.seal-sky svg{flex:none;width:13rem;height:13rem}
+.seal-sky figcaption{flex:1 1 17rem;font-size:.8rem;color:var(--muted)}
+.seal-sky strong{color:var(--ink,inherit);font-size:.95rem;letter-spacing:.03em}
+.seal-sky-label{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}
+.seal-sky code{word-break:break-all}
+.seal-caveat{border-left:2px solid var(--warn);padding-left:.9rem;color:var(--warn);
+             font-size:.84rem;margin:.9rem 0 0;text-align:justify;hyphens:auto}
+.fp{margin-top:.8rem;font-size:.84rem}
+.fp summary{cursor:pointer;color:var(--muted)}
+.fp summary code{font-size:.92em}
+.fp p{margin:.7rem 0 .2rem}
+.fp-lead{color:var(--muted)}
+.fp-cli{color:var(--muted)}
+.fp-legend{border:1px solid var(--line);border-radius:3px;padding:1.1rem 1.3rem;margin-top:2.6rem;font-size:.86rem}
+.fp-legend h2{margin-top:0}
+.fp-legend p{margin:.8rem 0 .2rem}
+.fp-legend pre{margin:.5rem 0}
+pre.recipe{white-space:pre;overflow-x:auto;line-height:1.5}
+.fp-note{color:var(--muted)}
+.verdict.accepted .count{background:var(--muted)}
+article.accepted h3{opacity:.85}
+.plan{margin-top:3rem;border-top:2px solid var(--ink);padding-top:1.2rem}
+.plan ol{margin:1.4rem 0 0;padding-left:0;list-style:none;counter-reset:step}
+.plan li{counter-increment:step;position:relative;padding:0 0 1.5rem 2.6rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.plan li::before{content:counter(step);position:absolute;left:0;top:1rem;
+                 font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:700;color:var(--sand)}
+.plan h3{margin:0 0 .35rem;font-size:1.02rem;font-weight:600}
+.plan p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.share{margin:1.4rem 0 .3rem!important}
+.share a{display:inline-block;border:1px solid var(--accent-line,var(--ink));border-radius:3px;
+         padding:.45rem .9rem;text-decoration:none;color:var(--ink);font-size:.88rem}
+.share a:hover{background:var(--ink);color:var(--paper)}
+.share-note{color:var(--muted);font-size:.78rem;margin:0!important}
+@media (max-width:34rem){.plan p{text-align:left;hyphens:manual}}
+.share-text{margin:.5rem 0 0}
+.share-text summary{color:var(--muted);font-size:.78rem;cursor:pointer}
+.share-text pre{white-space:pre-wrap;font-size:.8rem;background:#00000008;
+                border-radius:3px;padding:.7rem .9rem;margin:.5rem 0 0;
+                user-select:all;-webkit-user-select:all}
+@media print{.share,.share-note,.share-text,.footer-pdf{display:none}}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.8rem}
+
+/* Print, and therefore PDF. The palette is forced back to light: a
+   report printed on a dark ground wastes ink and is unreadable on
+   paper, and the viewer's theme must not follow the file to the
+   printer. */
+@page{margin:18mm 15mm}
+@media print{
+    :root{--ink:#16181d;--muted:#55595f;--paper:#fff;--line:#d9d6d0;
+          --bad:#8f241c;--warn:#8a5210;--ok:#1a5f46;--cool:#2a4c7d;--sand:#bb9a45}
+    body{max-width:none;margin:0;padding:0;font-size:10.5pt;background:#fff}
+    header{border-bottom-width:1.5pt}
+    .headline{font-size:1.25rem}
+    section,article,details,.probe{break-inside:avoid}
+    h2{break-after:avoid}
+    .timeline,.probes,.blind{break-inside:avoid}
+    .blind{background:none}
+    /* At 10.5pt the label column is too narrow and the names run
+       into the bars: give them room, not a smaller size. */
+    .row{grid-template-columns:11.5rem 1fr 3.4rem;gap:.5rem}
+    .lbl{font-size:.74rem}
+    .summary details{display:block}
+    .summary details>summary{list-style:none}
+    .files{display:none}
+    /* Paper has no disclosure triangle, so a closed <details>
+       prints as a dead question. Unfold them — the browser that
+       makes the PDF is also told to open them, because this
+       pseudo-element is recent and the export must not depend on
+       which Chrome the machine happens to have. The acceptance
+       block is dropped per finding: the legend carries one, and
+       the command line below it carries the fingerprint. */
+    details::details-content{content-visibility:visible;block-size:auto}
+    .fp,.fp-legend{break-inside:avoid}
+    .fp summary{list-style:none}
+    .fp pre{display:none}
+    pre{white-space:pre-wrap;word-break:break-word}
+    footer{break-before:avoid}
+}</style></head>
+<body>
+<header>
+  <div class="brand">SABLIER <span class="build">0.18.1</span></div>
+  <div class="meta">Stellar · 09/12/2026 02:29 UTC · 88 archivos leídos · análisis en 1,5 s</div>
+</header>
+
+<div class="about"><strong>Lo post-cuántico, en tres frases.</strong> La criptografía que protege hoy la web se apoya en problemas fáciles en un sentido e inviables en el otro: multiplicar dos números primos grandes es inmediato, recuperar esos factores llevaría miles de años. Un computador cuántico suficientemente grande hace posible ese camino de vuelta: RSA y las curvas elípticas, es decir casi todo lo que cifra y firma hoy, caen de golpe, y el tamaño de las claves no cambia nada. La criptografía <em>post-cuántica</em> son los algoritmos diseñados para resistir a esa máquina, normalizados en 2024 (ML-KEM para el cifrado, ML-DSA para la firma); el cifrado simétrico, AES y ChaCha20, no está amenazado.</div>
+<div class="about"><strong>Sablier</strong> inventaría la criptografía de un proyecto y la confronta con un dato que ninguna herramienta posee: <em>cuánto tiempo debe permanecer confidencial cada dato</em>. Un dato cifrado hoy con RSA o con una curva elíptica, y que debe seguir siendo secreto más allá de la caducidad de esos algoritmos, <em>ya está perdido</em>: un adversario captura ahora lo que descifrará después, y la migración solo protegerá lo que venga tras ella.<br><br>Por eso este informe distingue lo que se recolecta (el cifrado) de lo que no (las firmas), deja en paz la criptografía simétrica, y separa los problemas de hoy —MD5, SHA-1— del plazo cuántico.</div>
+
+
+
+<p class="headline">Ningún dato cuya duración de confidencialidad supere la caducidad de los algoritmos que lo protegen.</p>
+<p class="sub">9 hallazgos retenidos sobre el conjunto analizado. Fecha de caducidad empleada: <strong>2035</strong> — es el plazo reglamentario, no una predicción de ruptura criptográfica. Plazo verificado con sus fuentes el 30/09/2026.</p>
+
+<section class="timeline">
+  <h2>Duración de confidencialidad de los datos, frente a la caducidad de los algoritmos</h2>
+  <template id="chart">{"title":"Duración de confidencialidad de los datos, frente a la caducidad de los algoritmos","start":2026,"end":2046,"marks":[{"year":2030,"label":"depreciación"},{"year":2035,"label":"caducidad"}],"bars":[{"name":"site, bibliothèque et extension","years":0,"exposed":false},{"name":"sin declarar","years":0,"exposed":false}]}</template>
+  <div class="chart">
+    <div class="mark" style="left:20%"><span>2030<br>depreciación</span></div>
+    <div class="mark expiry" style="left:45%"><span>2035<br>caducidad</span></div>
+    <div class="row"><div class="lbl">site, bibliothèque et extension</div><div class="track"><div class="bar " style="width:0%"></div></div><div class="yrs">0 año</div></div><div class="row"><div class="lbl">sin declarar</div><div class="track"><div class="bar " style="width:0%"></div></div><div class="yrs">0 año</div></div>
+  </div>
+  <p class="legend">Cada barra es el tiempo durante el cual el dato debe seguir siendo confidencial. Pasa a rojo cuando un algoritmo recolectable lo protege más allá de la línea de caducidad; superar la línea sin ponerse en rojo significa que el dato dura mucho, pero lo protege una criptografía que aguantará.</p>
+  
+</section>
+<section class="probes"><h2>Lo que el servidor negocia realmente</h2><div class="probe"><h3>stellar.mesa.black</h3><dl><div><dt>servicio</dt><dd>HTTPS</dd></div><div><dt>protocolo negociado</dt><dd>TLSv1.3</dd></div><div><dt>suite</dt><dd>TLS_AES_128_GCM_SHA256 (128 bits)</dd></div><div><dt>grupo negociado</dt><dd>X25519MLKEM768</dd></div><div><dt>firma del certificado</dt><dd>ecdsa-with-SHA384</dd></div><div><dt>clave del certificado</dt><dd>curva elíptica 256 bits</dd></div><div><dt>cadena</dt><dd>4 certificados</dd></div><div><dt>certificado válido hasta</dt><dd>18/02/2027</dd></div><div><dt>versiones aceptadas</dt><dd>TLSv1.3</dd></div></dl></div><p class="legend">Un handshake, no la lectura de un archivo: es la única forma de saber qué protege de verdad el tráfico, y puede contradecir lo que declara el repositorio.</p></section>
+<section class="verdict watch"><h2>VIGILAR <span class="count">8</span></h2><article><h3>Ed25519 <span class="dom">site, bibliothèque et extension</span> </h3>
+                 <div class="loc">source.go:1</div>
+                 <pre>ssh-ed25519</pre>
+                 <p>Firma: no se puede recolectar. Migrar antes de 2030 por conformidad, sin urgencia de confidencialidad. <span class="detail">Clave SSH.</span></p><div class="fix"><span>Sustitución</span> ML-DSA</div><details class="fp"><summary>¿Falso positivo? huella <code>dbc864c4</code></summary>
+               <p class="fp-lead">Aceptar este hallazgo: <code>sablier accept dbc864c4 --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <pre>&quot;accepted&quot;: {
+  &quot;dbc864c4&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-lead">¿La herramienta se equivoca? <a href="https://github.com/mesa-black/sablier/issues/new?title=Faux%20positif%20%3A%20ed25519%20dans%20source.go&amp;body=Empreinte%20%3A%20dbc864c4%0AAlgorithme%20%3A%20ed25519%0AVerdict%20%3A%20VIGILAR%0AFichier%20%3A%20source.go%3A1%0APreuve%20%3A%20ssh-ed25519%0A%0APourquoi%20ce%20constat%20est%20faux%20%3A%0A&amp;labels=false-positive">Abrir un aviso precargado</a></p>
+             </details></article><article><h3>Ed25519 <span class="dom">site, bibliothèque et extension</span> </h3>
+                 <div class="loc">stellar_test.go:1</div>
+                 <pre>BEGIN OPENSSH PRIVATE KEY</pre>
+                 <p>Firma: no se puede recolectar. Migrar antes de 2030 por conformidad, sin urgencia de confidencialidad. <span class="detail">Clave privada OpenSSH (tipo por confirmar).</span></p><div class="fix"><span>Sustitución</span> ML-DSA</div><details class="fp"><summary>¿Falso positivo? huella <code>72b99fdc</code></summary>
+               <p class="fp-lead">Aceptar este hallazgo: <code>sablier accept 72b99fdc --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <pre>&quot;accepted&quot;: {
+  &quot;72b99fdc&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-lead">¿La herramienta se equivoca? <a href="https://github.com/mesa-black/sablier/issues/new?title=Faux%20positif%20%3A%20ed25519%20dans%20stellar_test.go&amp;body=Empreinte%20%3A%2072b99fdc%0AAlgorithme%20%3A%20ed25519%0AVerdict%20%3A%20VIGILAR%0AFichier%20%3A%20stellar_test.go%3A1%0APreuve%20%3A%20BEGIN%20OPENSSH%20PRIVATE%20KEY%0A%0APourquoi%20ce%20constat%20est%20faux%20%3A%0A&amp;labels=false-positive">Abrir un aviso precargado</a></p>
+             </details></article><article><h3>RSA <span class="dom">site, bibliothèque et extension</span> </h3>
+                 <div class="loc">stellar_test.go:1</div>
+                 <pre>ssh-rsa</pre>
+                 <p>Firma: no se puede recolectar. Migrar antes de 2030 por conformidad, sin urgencia de confidencialidad. <span class="detail">Clave SSH.</span></p><div class="fix"><span>Sustitución</span> ML-DSA, o SLH-DSA para un ancla de confianza de larga duración</div><details class="fp"><summary>¿Falso positivo? huella <code>67631748</code></summary>
+               <p class="fp-lead">Aceptar este hallazgo: <code>sablier accept 67631748 --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <pre>&quot;accepted&quot;: {
+  &quot;67631748&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-lead">¿La herramienta se equivoca? <a href="https://github.com/mesa-black/sablier/issues/new?title=Faux%20positif%20%3A%20rsa-sign%20dans%20stellar_test.go&amp;body=Empreinte%20%3A%2067631748%0AAlgorithme%20%3A%20rsa-sign%0AVerdict%20%3A%20VIGILAR%0AFichier%20%3A%20stellar_test.go%3A1%0APreuve%20%3A%20ssh-rsa%0A%0APourquoi%20ce%20constat%20est%20faux%20%3A%0A&amp;labels=false-positive">Abrir un aviso precargado</a></p>
+             </details></article><article><h3>Ed25519 <span class="dom">site, bibliothèque et extension</span> </h3>
+                 <div class="loc">stellar_test.go:1</div>
+                 <pre>ssh-ed25519</pre>
+                 <p>Firma: no se puede recolectar. Migrar antes de 2030 por conformidad, sin urgencia de confidencialidad. <span class="detail">Clave SSH.</span></p><div class="fix"><span>Sustitución</span> ML-DSA</div><details class="fp"><summary>¿Falso positivo? huella <code>04c8ed7a</code></summary>
+               <p class="fp-lead">Aceptar este hallazgo: <code>sablier accept 04c8ed7a --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <pre>&quot;accepted&quot;: {
+  &quot;04c8ed7a&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-lead">¿La herramienta se equivoca? <a href="https://github.com/mesa-black/sablier/issues/new?title=Faux%20positif%20%3A%20ed25519%20dans%20stellar_test.go&amp;body=Empreinte%20%3A%2004c8ed7a%0AAlgorithme%20%3A%20ed25519%0AVerdict%20%3A%20VIGILAR%0AFichier%20%3A%20stellar_test.go%3A1%0APreuve%20%3A%20ssh-ed25519%0A%0APourquoi%20ce%20constat%20est%20faux%20%3A%0A&amp;labels=false-positive">Abrir un aviso precargado</a></p>
+             </details></article><article><h3>Ed25519 <span class="dom">site, bibliothèque et extension</span> </h3>
+                 <div class="loc">web/browser_test.go:1</div>
+                 <pre>BEGIN OPENSSH PRIVATE KEY</pre>
+                 <p>Firma: no se puede recolectar. Migrar antes de 2030 por conformidad, sin urgencia de confidencialidad. <span class="detail">Clave privada OpenSSH (tipo por confirmar).</span></p><div class="fix"><span>Sustitución</span> ML-DSA</div><details class="fp"><summary>¿Falso positivo? huella <code>aaef3392</code></summary>
+               <p class="fp-lead">Aceptar este hallazgo: <code>sablier accept aaef3392 --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <pre>&quot;accepted&quot;: {
+  &quot;aaef3392&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-lead">¿La herramienta se equivoca? <a href="https://github.com/mesa-black/sablier/issues/new?title=Faux%20positif%20%3A%20ed25519%20dans%20browser_test.go&amp;body=Empreinte%20%3A%20aaef3392%0AAlgorithme%20%3A%20ed25519%0AVerdict%20%3A%20VIGILAR%0AFichier%20%3A%20web%2Fbrowser_test.go%3A1%0APreuve%20%3A%20BEGIN%20OPENSSH%20PRIVATE%20KEY%0A%0APourquoi%20ce%20constat%20est%20faux%20%3A%0A&amp;labels=false-positive">Abrir un aviso precargado</a></p>
+             </details></article><article><h3>Ed25519 <span class="dom">site, bibliothèque et extension</span> </h3>
+                 <div class="loc">web/templates/page.html:1</div>
+                 <pre>ssh-ed25519</pre>
+                 <p>Firma: no se puede recolectar. Migrar antes de 2030 por conformidad, sin urgencia de confidencialidad. <span class="detail">Clave SSH.</span></p><div class="fix"><span>Sustitución</span> ML-DSA</div><details class="fp"><summary>¿Falso positivo? huella <code>3ecbb5a8</code></summary>
+               <p class="fp-lead">Aceptar este hallazgo: <code>sablier accept 3ecbb5a8 --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <pre>&quot;accepted&quot;: {
+  &quot;3ecbb5a8&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-lead">¿La herramienta se equivoca? <a href="https://github.com/mesa-black/sablier/issues/new?title=Faux%20positif%20%3A%20ed25519%20dans%20page.html&amp;body=Empreinte%20%3A%203ecbb5a8%0AAlgorithme%20%3A%20ed25519%0AVerdict%20%3A%20VIGILAR%0AFichier%20%3A%20web%2Ftemplates%2Fpage.html%3A1%0APreuve%20%3A%20ssh-ed25519%0A%0APourquoi%20ce%20constat%20est%20faux%20%3A%0A&amp;labels=false-positive">Abrir un aviso precargado</a></p>
+             </details></article><article><h3>Ed25519 <span class="dom">site, bibliothèque et extension</span> </h3>
+                 <div class="loc">web/web_test.go:1</div>
+                 <pre>BEGIN OPENSSH PRIVATE KEY</pre>
+                 <p>Firma: no se puede recolectar. Migrar antes de 2030 por conformidad, sin urgencia de confidencialidad. <span class="detail">Clave privada OpenSSH (tipo por confirmar).</span></p><div class="fix"><span>Sustitución</span> ML-DSA</div><details class="fp"><summary>¿Falso positivo? huella <code>7be727a4</code></summary>
+               <p class="fp-lead">Aceptar este hallazgo: <code>sablier accept 7be727a4 --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <pre>&quot;accepted&quot;: {
+  &quot;7be727a4&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-lead">¿La herramienta se equivoca? <a href="https://github.com/mesa-black/sablier/issues/new?title=Faux%20positif%20%3A%20ed25519%20dans%20web_test.go&amp;body=Empreinte%20%3A%207be727a4%0AAlgorithme%20%3A%20ed25519%0AVerdict%20%3A%20VIGILAR%0AFichier%20%3A%20web%2Fweb_test.go%3A1%0APreuve%20%3A%20BEGIN%20OPENSSH%20PRIVATE%20KEY%0A%0APourquoi%20ce%20constat%20est%20faux%20%3A%0A&amp;labels=false-positive">Abrir un aviso precargado</a></p>
+             </details></article><article><h3>ECDSA <span class="dom">sin declarar</span> </h3>
+                 <div class="loc">tls://stellar.mesa.black:443</div>
+                 <pre>ecdsa-with-SHA384 · EC-256</pre>
+                 <p>Firma: no se puede recolectar. Migrar antes de 2030 por conformidad, sin urgencia de confidencialidad. <span class="detail">Certificado de servidor. Su vida útil es corta: sustituirlo por una firma post-cuántica se hará en la renovación, sin migrar datos.</span></p><div class="fix"><span>Sustitución</span> ML-DSA</div><details class="fp"><summary>¿Falso positivo? huella <code>3b6fba3b</code></summary>
+               <p class="fp-lead">Aceptar este hallazgo: <code>sablier accept 3b6fba3b --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <pre>&quot;accepted&quot;: {
+  &quot;3b6fba3b&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-lead">¿La herramienta se equivoca? <a href="https://github.com/mesa-black/sablier/issues/new?title=Faux%20positif%20%3A%20ecdsa%20dans%20stellar.mesa.black%3A443&amp;body=Empreinte%20%3A%203b6fba3b%0AAlgorithme%20%3A%20ecdsa%0AVerdict%20%3A%20VIGILAR%0AFichier%20%3A%20tls%3A%2F%2Fstellar.mesa.black%3A443%3A0%0APreuve%20%3A%20ecdsa-with-SHA384%20%C2%B7%20EC-256%0A%0APourquoi%20ce%20constat%20est%20faux%20%3A%0A&amp;labels=false-positive">Abrir un aviso precargado</a></p>
+             </details></article></section><section class="verdict clear summary"><h2>CONFORME <span class="count">1</span></h2><details><summary><strong>ML-KEM</strong> · 1 uso <span class="dom">Normalizado como FIPS 203.</span></summary><ul class="files"><li>tls://stellar.mesa.black:443:0</li></ul></details></section>
+<section class="blind"><h2>Lo que este informe no ha mirado</h2><ul><li>la criptografía de sus servicios gestionados —base de datos, almacenamiento de objetos, terminación TLS en un intermediario— no aparece en ningún archivo de este repositorio</li><li>lo que realmente se negocia en ejecución, para cualquier host no declarado en la sección de sonda</li><li>las claves custodiadas en un HSM o en un proveedor</li><li>la vida real de los datos: viene de su declaración, no del código; un dominio no declarado se calcula con una duración por defecto de 0 años</li><li>El horizonte de explotación del sistema no está declarado: el cálculo supone que deja de escribir datos hoy. Es la lectura optimista: un servicio todavía en producción dentro de diez años producirá diez años más de datos que proteger. Añada `service_until` a la declaración.</li><li>Caducidad empleada: 2035, según NIST IR 8547. Otro marco —institucional, defensa— da otra fecha: véase `regime` en la declaración.</li><li>Las sumas de control (CRC32, Adler-32) solo se señalan junto a un token, un enlace o un secreto. Un dígito de control de Luhn o un módulo escritos a mano nunca: nada los distingue de un cálculo ordinario, y un código que acepta un número por su dígito de control no aparece aquí.</li><li>Los archivos binarios (imágenes, fuentes, archivos comprimidos) se leen enteros hasta 8 MiB (8.388.608 bytes) — los más grandes no se leen en absoluto —, y solo en busca de tres señales verificables: un bloque de clave, bytes después del final de la imagen, una extensión que miente sobre el contenido. Un mensaje oculto en los bits de una imagen no se detecta aquí, y no se pretende lo contrario.</li><li>Los archivos YAML de configuración se leen como texto, no se interpretan: un algoritmo definido por un parámetro, por un archivo importado o por una variable de entorno no se ve aquí.</li></ul>
+            <p>Un inventario que no dice lo que no ha mirado no es un inventario.</p></section><section class="blind absences"><h2>Lo que buscó y no encontró</h2><p class="legend">Cada línea es un resultado, no un silencio: un detector abrió esos archivos y no sacó nada de ellos. La cifra está ahí para que juzgue el alcance de la frase en lugar de creerla.</p><ul><li>7 archivo(s) binario(s) examinado(s): ninguno lleva un bloque de clave, bytes tras el final de la imagen, ni una extensión que mienta sobre su contenido.</li><li>4 script(s) y Dockerfile leído(s): ningún comando criptográfico.</li></ul></section>
+<section class="effort"><h2>Lo que hay que cambiar</h2><p class="lead">8 lugar(es) por revisar, en 6 archivo(s). Las filas siguientes cuentan lugares, no semanas.</p><table><thead><tr><th>Algoritmo</th><th>Llamadas</th><th>Archivos</th><th>Dominios</th><th>Qué cambia eso</th></tr></thead><tbody><tr><td>Ed25519</td><td class="n">6</td><td class="n">5</td><td class="n">1</td><td></td></tr><tr><td>ECDSA</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td></td></tr><tr><td>RSA</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td></td></tr></tbody></table><p class="legend">La hoja de ruta europea cuenta el esfuerzo de migración entre los tres factores del riesgo cuántico. Esta herramienta lo cuenta en lugares, porque es lo que un repositorio sabe decir; no lo convierte en una duración. Ocho llamadas en un archivo detrás de una misma función son una tarde; ocho repartidas en seis servicios con un protocolo entre ellos son un trimestre, y nada en los archivos distingue ambos casos. Esa estimación es suya.</p></section>
+<section class="plan">
+  <h2>Qué hacer, y en qué orden</h2>
+  <p class="legend">Un inventario que no concluye nada acaba archivado. Aquí está el arbitraje, y el orden importa tanto como la lista.</p>
+  <ol><li><h3>Nada urgente, y eso también es un resultado</h3><p>Ningún dato de larga duración está expuesto a la recolección y nada está roto hoy. No hacer nada es aquí la decisión correcta: sustituir criptografía que aguanta cuesta tiempo, introduce riesgo y no mejora nada.</p></li><li><h3>Volver a poner este informe en el calendario</h3><p>La ventana se cierra sola: la fecha de caducidad no se mueve (2035), pero cada año que pasa acerca sus datos a esa línea. Un dominio conforme hoy con una duración de nueve años dejará de serlo el año que viene. Basta con repetir el análisis una vez al año, y comprobar de paso que el plazo reglamentario no se ha movido.</p></li></ol>
+  <p class="share" id="partager"><a href="threema://compose?text=Sablier%200.18.1%20%E2%80%94%20inventario%20criptogr%C3%A1fico%20de%20Stellar%20%2809%2F12%2F2026%2002%3A29%20UTC%29%0A%0ANing%C3%BAn%20dato%20cuya%20duraci%C3%B3n%20de%20confidencialidad%20supere%20la%20caducidad%20de%20los%20algoritmos%20que%20lo%20protegen.%0A%0A9%20hallazgos%20retenidos.%20Fecha%20de%20caducidad%20empleada%3A%202035.%0APrimera%20acci%C3%B3n%3A%20Nada%20urgente%2C%20y%20eso%20tambi%C3%A9n%20es%20un%20resultado.%0A%0AHuella%20de%20los%20hallazgos%0Ab6fc09d1307acfcaa9cf32b312eb8573f082215315ed0d644045a110da0c6baf%0A%0AHuella%20de%20las%20claves%20que%20la%20firmaron%0A6F74%20D476%20B109%2090AA%20E63B%20A86A%20F25D%206F6E%0A%0AEstas%20dos%20l%C3%ADneas%20son%20lo%20que%20este%20mensaje%20sirve%20para%20establecer%3A%20el%20informe%20y%20su%20firma%20pueden%20llegar%20por%20cualquier%20ruta%2C%20es%20este%20canal%20el%20que%20prueba%20qui%C3%A9n%20habla.%20Para%20comprobar%2C%20con%20el%20archivo%20.sig%20depositado%20junto%20al%20informe%3A%0Asablier%20verify%20report.html.sig%20--fingerprint%3D%22%3Cla%20segunda%20l%C3%ADnea%3E%22%0A%0AEl%20cielo%20de%20estas%20claves%20se%20llama%20Hedanax%20Ratinus%3A%20la%20p%C3%A1gina%20firmada%20lo%20dibuja%20bajo%20su%20sello%2C%20y%20%C2%ABsablier%20verify%C2%BB%20lo%20nombra.%20Otro%20nombre%20son%20otras%20claves%3B%20el%20mismo%20nombre%20es%20un%20indicio%2C%20no%20una%20prueba.%20La%20prueba%20es%20la%20huella%20de%20arriba.%0A%0AFecha%20atestiguada%20el%2009%2F12%2F2026%2002%3A29%20UTC%20por%20Asseco%20Data%20Systems%20S.A.">Enviar el resumen por Threema</a></p>
+  <p class="share-note">Abre Threema en un teléfono donde la aplicación esté instalada. En un ordenador el esquema no suele estar registrado y el navegador rechaza el enlace: copie el texto de abajo. No se envía nada a terceros.</p>
+  <details class="share-text"><summary>Ver el texto que enviaría</summary><pre>Sablier 0.18.1 — inventario criptográfico de Stellar (09/12/2026 02:29 UTC)
+
+Ningún dato cuya duración de confidencialidad supere la caducidad de los algoritmos que lo protegen.
+
+9 hallazgos retenidos. Fecha de caducidad empleada: 2035.
+Primera acción: Nada urgente, y eso también es un resultado.
+
+Huella de los hallazgos
+b6fc09d1307acfcaa9cf32b312eb8573f082215315ed0d644045a110da0c6baf
+
+Huella de las claves que la firmaron
+6F74 D476 B109 90AA E63B A86A F25D 6F6E
+
+Estas dos líneas son lo que este mensaje sirve para establecer: el informe y su firma pueden llegar por cualquier ruta, es este canal el que prueba quién habla. Para comprobar, con el archivo .sig depositado junto al informe:
+sablier verify report.html.sig --fingerprint=&quot;&lt;la segunda línea&gt;&quot;
+
+El cielo de estas claves se llama Hedanax Ratinus: la página firmada lo dibuja bajo su sello, y «sablier verify» lo nombra. Otro nombre son otras claves; el mismo nombre es un indicio, no una prueba. La prueba es la huella de arriba.
+
+Fecha atestiguada el 09/12/2026 02:29 UTC por Asseco Data Systems S.A.</pre></details>
+</section>
+<section class="fp-legend"><h2>¿Falso positivo?</h2>
+               <p>Dos cosas distintas se llaman «falso positivo», y no van al mismo sitio.</p>
+               <p><strong>1.</strong> La herramienta tiene razón, pero aquí se acepta el hallazgo. Es una decisión del proyecto: añada este bloque a su declaración. Está versionada, así que la revisión ocurre en la revisión de código. El motivo y la fecha de caducidad son obligatorios.</p>
+               <pre>&quot;accepted&quot;: {
+  &quot;&lt;huella&gt;&quot;: {
+    &quot;reason&quot;: &quot;…&quot;,
+    &quot;until&quot;: &quot;2027-06-09&quot;
+  }
+}</pre>
+               <p class="fp-cli">En línea de comandos: <code>sablier accept &lt;huella&gt; --reason=&quot;…&quot; --until=2027-06-09</code></p>
+               <p><strong>2.</strong> La herramienta se equivoca. Es una regla que corregir, y su sitio es el repositorio de Sablier: <a href="https://github.com/mesa-black/sablier/issues/new">github.com/mesa-black/sablier</a></p>
+               <p class="fp-note">La huella impresa junto a cada hallazgo lo identifica, y es lo que se cita en ambos casos. Se calcula a partir de la evidencia, no del número de línea: sobrevive a un desplazamiento del código y cambia el día en que la línea cambia de verdad.</p>
+             </section>
+
+<section class="seal"><h2>Huella y firma</h2><dl class="probe-facts"><div><dt>huella de los hallazgos</dt><dd><code>b6fc09d1307acfcaa9cf32b312eb8573f082215315ed0d644045a110da0c6baf</code></dd></div><div><dt>firmado el</dt><dd>Ed25519 + ML-DSA-65 · 09/12/2026 02:29</dd></div><div><dt>clave pública</dt><dd><code>CY/IxZabrMRq/1KN…</code></dd></div><div><dt>firma de la página</dt><dd><code>report.html.page.sig</code></dd></div><div><dt>fecha atestiguada</dt><dd>09/12/2026 02:29 UTC · Asseco Data Systems S.A.</dd></div><div><dt>anclaje Bitcoin</dt><dd>pendiente · enviado a alice.btc.calendar.opentimestamps.org, bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com, btc.calendar.catallaxy.com el 09/12/2026 02:29 UTC, completo en unas horas</dd></div></dl><p class="legend">La huella cubre los hallazgos, no este archivo: dos renderizados del mismo inventario, en dos idiomas, dan el mismo valor.</p><p class="seal-caveat">Este informe lleva dos firmas: Ed25519, verificable en cualquier parte, y ML-DSA-65, que resiste a los algoritmos cuánticos conocidos. Ninguna sustituye a la otra: es la hibridación que pide la ANSSI, aplicada al propio documento.</p><p class="legend">Lo que el sellado de tiempo establece: la huella anterior existía en esa fecha, según un tercero sin interés alguno en estas conclusiones. Ninguna firma de este informe puede probarlo, porque la fecha que lleva sale del reloj de la máquina que firmó. Su límite: el token está firmado con RSA-4096, que este mismo informe clasifica como vulnerable al cuántico — es una prueba para un litigio en los próximos años, no para 2040.</p><p class="legend">La fecha se comprueba sin esta herramienta, con el token depositado junto al informe:</p><pre class="recipe"># 1. el almacén de certificados de su openssl, donde esté
+O=$(openssl version -d | sed &#039;s/.*&quot;\(.*\)&quot;/\1/&#039;)
+for f in &quot;$O/cert.pem&quot; &quot;$O/certs/ca-certificates.crt&quot; /etc/ssl/ca-bundle.pem; do
+  [ -f &quot;$f&quot; ] &amp;&amp; CA=&quot;$f&quot; &amp;&amp; break
+done
+
+# 2. la cadena que el testigo ya lleva, extraída para entregarla explícitamente
+openssl ts -reply -in report.html.tsr -token_out -out token.der
+openssl pkcs7 -inform DER -in token.der -print_certs -out chain.pem
+
+# 3. la verificación
+openssl ts -verify -digest b6fc09d1307acfcaa9cf32b312eb8573f082215315ed0d644045a110da0c6baf -in report.html.tsr -CAfile &quot;$CA&quot; -untrusted chain.pem</pre><p class="legend">Tres pasos en lugar de una línea, y cada uno repara una suposición falsa. La ruta del almacén de certificados no es la misma de un sistema a otro: el comando que se lee en todas partes, `-CAfile /etc/ssl/certs/ca-certificates.crt`, falla en Fedora, Rocky y openSUSE, donde ese archivo no existe. Y el testigo lleva su cadena completa, pero LibreSSL — el openssl que viene con macOS — no la lee y responde `unable to get local issuer certificate`: entregarla con `-untrusted` no cambia nada en los demás casos y resuelve ese. Verificado tal cual en Debian, Ubuntu, Alpine, Fedora, Rocky, openSUSE y en macOS con los dos openssl.</p><p class="legend">La misma huella se presentó a otras autoridades, en otras jurisdicciones. Cada una firmó su propio testigo sin saber nada de las demás, y cada una fija un límite independiente: la fecha defendible sin confiar en un solo operador es la más tardía de esta lista, así que falsificar la más antigua ya no basta para desligar este documento de una fecha.</p><ul class="legend"><li>09/12/2026 02:29 UTC, por GlobalSign nv-sa — testigo en report.html.2.tsr, verificable con la misma receta.</li><li>09/12/2026 02:29 UTC, por DigiCert — testigo en report.html.3.tsr, verificable con la misma receta.</li></ul><p class="legend">Lo que el anclaje establecerá: que la huella anterior existía a más tardar en un bloque de la cadena Bitcoin, sin autoridad a la que creer. Mientras la transacción de los calendarios no esté en un bloque, el archivo solo dice qué calendarios consultar; sablier verify lo completa entonces, y desde ese momento la prueba ya no los necesita.</p><p class="legend">Se verifica sin ninguna autoridad, con la prueba depositada junto al informe:</p><pre class="recipe">ots verify -d b6fc09d1307acfcaa9cf32b312eb8573f082215315ed0d644045a110da0c6baf report.html.ots</pre><p class="legend">El cliente oficial (pip install opentimestamps-client) toma la cabecera del bloque de un nodo Bitcoin propio. sablier verify la toma de dos exploradores públicos que deben coincidir, y comprueba él mismo la prueba de trabajo de la cabecera en lugar de creerles; en una máquina sin red, la cabecera se pasa a mano con --block-header.</p><p class="legend">Lo que la firma garantiza: la lista de lo que se encontró — cada algoritmo, el archivo donde se encontró, el veredicto que recibió. No depende de cómo está maquetada esta página ni del idioma en que está escrita: el mismo análisis se verifica en francés, inglés o español. La página tiene su propia firma, en el archivo report.html.page.sig depositado junto a ella. Esa se calcula sobre una huella del archivo — cambie un solo carácter y la huella cambia por completo —, así que si se modifica un solo carácter de esta página, un veredicto, una fecha, una coma, la verificación falla. Lo que ninguna de las dos puede impedir: quien tiene la clave de firma puede firmar otra página. Saber qué clave es la buena es el tema del párrafo siguiente. Un solo comando verifica las dos: <code>sablier verify report.html.sig --declare=sablier.json</code></p><p class="legend">Lo que las firmas establecen: la lista y la página fueron firmadas por la clave que designa la declaración. Lo que ata esa clave a alguien no es esta página — es el historial del archivo que la declara, donde cualquier cambio de clave es un commit fechado que cualquiera puede leer.</p><figure class="seal-sky"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Hedanax Ratinus"><defs><radialGradient id="sky-night" gradientUnits="userSpaceOnUse" cx="500" cy="420" r="750"><stop offset="0" stop-color="#16204a"/><stop offset="1" stop-color="#05060f"/></radialGradient></defs><rect width="1000" height="1000" rx="4" fill="url(#sky-night)"/><g fill="#cfd8ff"><circle cx="76.2" cy="822.3" r="0.9" opacity="0.14"/><circle cx="486.3" cy="146.5" r="1.7" opacity="0.34"/><circle cx="794.9" cy="404.3" r="1.3" opacity="0.24"/><circle cx="818.4" cy="568.4" r="0.9" opacity="0.14"/><circle cx="310.5" cy="275.4" r="1.7" opacity="0.34"/><circle cx="537.1" cy="623.0" r="1.3" opacity="0.24"/><circle cx="41.0" cy="853.5" r="1.3" opacity="0.24"/><circle cx="68.4" cy="978.5" r="1.3" opacity="0.24"/><circle cx="482.4" cy="76.2" r="1.7" opacity="0.34"/><circle cx="865.2" cy="763.7" r="1.3" opacity="0.24"/><circle cx="861.3" cy="947.3" r="1.7" opacity="0.34"/><circle cx="134.8" cy="517.6" r="1.7" opacity="0.34"/><circle cx="423.8" cy="455.1" r="0.9" opacity="0.14"/><circle cx="52.7" cy="13.7" r="1.7" opacity="0.34"/><circle cx="400.4" cy="908.2" r="1.7" opacity="0.34"/><circle cx="41.0" cy="845.7" r="0.9" opacity="0.14"/><circle cx="619.1" cy="68.4" r="1.7" opacity="0.34"/><circle cx="962.9" cy="357.4" r="1.7" opacity="0.34"/><circle cx="630.9" cy="580.1" r="1.3" opacity="0.24"/><circle cx="279.3" cy="525.4" r="0.9" opacity="0.14"/><circle cx="521.5" cy="17.6" r="0.9" opacity="0.14"/><circle cx="498.0" cy="400.4" r="1.3" opacity="0.24"/><circle cx="662.1" cy="240.2" r="1.3" opacity="0.24"/><circle cx="919.9" cy="486.3" r="1.3" opacity="0.24"/><circle cx="412.1" cy="587.9" r="1.7" opacity="0.34"/><circle cx="306.6" cy="685.5" r="1.7" opacity="0.34"/><circle cx="80.1" cy="388.7" r="0.9" opacity="0.14"/><circle cx="701.2" cy="314.5" r="0.9" opacity="0.14"/><circle cx="72.3" cy="771.5" r="0.9" opacity="0.14"/><circle cx="888.7" cy="830.1" r="1.7" opacity="0.34"/><circle cx="494.1" cy="5.9" r="0.9" opacity="0.14"/><circle cx="291.0" cy="841.8" r="0.9" opacity="0.14"/><circle cx="529.3" cy="951.2" r="0.9" opacity="0.14"/><circle cx="447.3" cy="919.9" r="0.9" opacity="0.14"/><circle cx="716.8" cy="834.0" r="1.7" opacity="0.34"/><circle cx="451.2" cy="330.1" r="0.9" opacity="0.14"/><circle cx="498.0" cy="244.1" r="1.3" opacity="0.24"/><circle cx="669.9" cy="666.0" r="1.3" opacity="0.24"/><circle cx="87.9" cy="216.8" r="1.3" opacity="0.24"/><circle cx="947.3" cy="462.9" r="1.3" opacity="0.24"/><circle cx="798.8" cy="662.1" r="1.7" opacity="0.34"/><circle cx="76.2" cy="595.7" r="0.9" opacity="0.14"/></g><g fill="#e8ecff" stroke="#e8ecff" stroke-width="15.0" stroke-linecap="round"><line x1="408.6" y1="648.9" x2="213.6" y2="563.6"/><line x1="408.6" y1="648.9" x2="579.2" y2="600.2"/><line x1="408.6" y1="648.9" x2="286.7" y2="271.1"/><line x1="213.6" y1="563.6" x2="347.7" y2="124.8"/><line x1="408.6" y1="648.9" x2="457.3" y2="490.5"/><line x1="347.7" y1="124.8" x2="554.8" y2="76.1"/><line x1="579.2" y1="600.2" x2="457.3" y2="490.5"/><line x1="286.7" y1="271.1" x2="347.7" y2="124.8"/><circle cx="408.6" cy="648.9" r="18.0" stroke="none"/><circle cx="213.6" cy="563.6" r="13.5" stroke="none"/><circle cx="579.2" cy="600.2" r="13.5" stroke="none"/><circle cx="286.7" cy="271.1" r="13.5" stroke="none"/><circle cx="347.7" cy="124.8" r="18.0" stroke="none"/><circle cx="457.3" cy="490.5" r="13.5" stroke="none"/><circle cx="554.8" cy="76.1" r="13.5" stroke="none"/></g><g fill="url(#sky-night)" stroke="url(#sky-night)" stroke-width="6.6" stroke-linecap="round"><line x1="408.6" y1="648.9" x2="213.6" y2="563.6"/><line x1="408.6" y1="648.9" x2="579.2" y2="600.2"/><line x1="408.6" y1="648.9" x2="286.7" y2="271.1"/><line x1="213.6" y1="563.6" x2="347.7" y2="124.8"/><line x1="408.6" y1="648.9" x2="457.3" y2="490.5"/><line x1="347.7" y1="124.8" x2="554.8" y2="76.1"/><line x1="579.2" y1="600.2" x2="457.3" y2="490.5"/><line x1="286.7" y1="271.1" x2="347.7" y2="124.8"/><circle cx="408.6" cy="648.9" r="13.8" stroke="none"/><circle cx="213.6" cy="563.6" r="9.3" stroke="none"/><circle cx="579.2" cy="600.2" r="9.3" stroke="none"/><circle cx="286.7" cy="271.1" r="9.3" stroke="none"/><circle cx="347.7" cy="124.8" r="13.8" stroke="none"/><circle cx="457.3" cy="490.5" r="9.3" stroke="none"/><circle cx="554.8" cy="76.1" r="9.3" stroke="none"/></g><g fill="#e8ecff" stroke="#e8ecff" stroke-width="4.2" stroke-linecap="round"><circle cx="213.6" cy="563.6" r="3.3" stroke="none"/><path d="M569.9 600.2H588.5"/><path d="M333.9 124.8H361.5M347.7 111.0V138.6"/><circle cx="457.3" cy="490.5" r="9.3" stroke="none"/></g><text x="500" y="935" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" letter-spacing="10" fill="#e8ecff">HEDANAX RATINUS</text></svg><figcaption><span class="seal-sky-label">cielo de las claves</span> <strong>Hedanax Ratinus</strong><br>Un dibujo y un nombre inventado, derivados ambos de las claves. Las mismas claves dibujan siempre el mismo cielo, y otras claves uno sin relación: un informe de la mano habitual se reconoce de un vistazo. Es otra vista de la huella de las claves (6F74 D476 B109 90AA E63B A86A F25D 6F6E) y no prueba nada más que ella: una página dibuja su propio cielo. Sirve para advertir un cambio; la huella recibida por otro canal sigue siendo la comprobación.<br>El hash completo de las claves, para dibujar este cielo con otra herramienta (Stellar lee esta línea): <code>SHA256:b3TUdrEJkKrmO6hq8l1vbncd0L/LCLGi15KGqprMdqU</code></figcaption></figure></section>
+<footer>Sablier no guarda nada y no depende de nada. Para este informe, de esta máquina no salió nada más que: un handshake TLS, el mismo que hace cualquier navegador, con el host declarado (stellar.mesa.black); la huella de los hallazgos — 32 bytes, en una solicitud de unos 70, nunca el código ni los hallazgos mismos — hacia las autoridades de sellado de tiempo (Asseco Data Systems S.A, GlobalSign nv-sa, DigiCert); una huella de esa huella, mezclada con un número aleatorio (32 bytes), hacia los calendarios OpenTimestamps (alice.btc.calendar.opentimestamps.org, bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com, btc.calendar.catallaxy.com). Este archivo no carga ningún recurso externo: puede leerse sin conexión y reenviarse tal cual — <a href="#partager">por Threema</a><span class="footer-pdf">, o <a href="report.pdf">en PDF</a></span>.</footer>
+</body></html>
