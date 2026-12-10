@@ -381,7 +381,8 @@ footer .credit { font-size: 13px; }
 
 /* Where the shooting stars pass: over the night, under everything else. The
    streak is drawn head first, its tail fading behind it. */
-.heavens { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+/* Behind the planet (z-index -2): a star is not seen through a world. */
+.heavens { position: fixed; inset: 0; z-index: -3; overflow: hidden; pointer-events: none; }
 .heavens b { position: absolute; border-radius: 50%; background: #e8ecff; }
 .heavens i { position: absolute; top: 0; left: 0; height: 1px; border-radius: 1px; opacity: 0; transform-origin: 0 50%; background: linear-gradient(90deg, transparent, #e8ecff); }
 
@@ -406,4 +407,83 @@ footer .credit { font-size: 13px; }
 @media (max-width: 480px) {
   .gate ol, .verify ol { gap: 4px; }
   .gate li span, .verify li span { font-size: .5rem; letter-spacing: 0; }
+}
+
+/* A planet's limb low on the left, the sun rising on its edge: the page seen
+   from orbit. Drawn here, not an image: nothing to fetch, no rights to clear.
+   Fixed behind everything, faint enough never to compete with the text.
+
+   Geometry, in vmax so that it holds at any size: the disc's radius is 95,
+   its centre 23 left of the screen and 55 below it. The sun sits on the edge
+   at 68 degrees above that centre's horizon, which is (12.6, 33.1) from the
+   bottom-left corner; there the horizon runs 22 degrees below the horizontal,
+   the angle of the flare. */
+html::before,
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+/* The planet: lit from the sun's side, a band of pale teal just inside the
+   lit edge, the rest falling into shadow; faint veils of cloud for relief; and
+   the atmosphere, a thin glow along the whole edge. */
+body::before {
+  /* Opaque: it hides the stars behind it. Discreet by its colours, not by
+     transparency. */
+  z-index: -2;
+  width: 190vmax;
+  height: 190vmax;
+  left: -118vmax;
+  bottom: -150vmax;
+  border-radius: 50%;
+  background:
+    /* What shows of the disc is its upper right: x from 62 to 100%, y from 0
+       to about 21%. The edge passes through (65%, 2%), (75%, 7%), (85%, 14%),
+       (95%, 28%); clouds and seas sit just inside it. */
+    /* Light only where the sun reaches: a few veils of cloud on the lit
+       edge, under the sun. The rest of the world is in its own night. */
+    radial-gradient(ellipse 10% 1.2% at 69.5% 6.4%, rgba(130, 195, 245, .10), transparent 70%),
+    radial-gradient(ellipse 7% 1.4% at 75.5% 9.6%, rgba(120, 185, 240, .07), transparent 70%),
+    /* The lit patch, small and close to the sun, falling fast into the dark
+       side; the dark side itself barely lighter than the page, so that the
+       planet shows by its edge and by the stars it hides. */
+    radial-gradient(circle at 69% 5%, #0d2846 0, #0a1f3c 1.5%, #08162e 4%, #060e20 8%, #05091a 13%, var(--night) 22%);
+  box-shadow:
+    inset 0 0 6px 1px rgba(170, 215, 255, .19),
+    inset 0 -40px 120px rgba(0, 0, 0, .30),
+    0 0 2px 1px rgba(170, 215, 255, .22),
+    0 0 36px 6px rgba(110, 170, 255, .09),
+    0 0 140px 30px rgba(70, 120, 230, .05);
+}
+/* The sun, just over the limb: a white core, its bloom, a long thin flare
+   along the horizon and a short one across it. */
+body::after {
+  width: 80vmax;
+  height: 80vmax;
+  left: calc(12.6vmax - 40vmax);
+  bottom: calc(33.1vmax - 40vmax);
+  background:
+    radial-gradient(circle, #fff 0, rgba(255, 255, 255, .95) .2vmax, rgba(215, 232, 255, .5) .7vmax, transparent 2.2vmax),
+    radial-gradient(circle, rgba(170, 210, 255, .28) 0, rgba(120, 170, 255, .08) 5vmax, transparent 11vmax),
+    radial-gradient(ellipse 46% .7% at 50% 50%, rgba(225, 238, 255, .7), transparent 100%),
+    radial-gradient(ellipse 22% 1.6% at 50% 50%, rgba(190, 220, 255, .25), transparent 100%),
+    radial-gradient(ellipse .45% 5% at 50% 50%, rgba(225, 238, 255, .45), transparent 100%);
+  transform: rotate(22deg);
+  opacity: .5;
+}
+/* Its rays: fine spokes, fading a few lengths from the core. */
+html::before {
+  width: 30vmax;
+  height: 30vmax;
+  left: calc(12.6vmax - 15vmax);
+  bottom: calc(33.1vmax - 15vmax);
+  background: repeating-conic-gradient(from 7deg, rgba(210, 230, 255, .22) 0 .6deg, transparent .6deg 11deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 12%, transparent 48%);
+  mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 12%, transparent 48%);
+  opacity: .35;
+}
+@media (prefers-reduced-transparency: reduce) {
+  html::before, body::before, body::after { display: none; }
 }
