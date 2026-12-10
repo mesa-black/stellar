@@ -19,6 +19,9 @@
   --warn: #ffb070;
   --bad: #ff8f80;
   --radius: 3px;
+  /* Images and the tiles that hold them: borderless, flush to their edges,
+     softer corners than the text panels but far from a pill. */
+  --radius-img: 8px;
   --system: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: "Bricolage", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --mono: "Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -144,19 +147,20 @@ button.quiet:hover { background: var(--panel); }
   align-items: start;
   margin-bottom: 32px;
 }
-.sky svg { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line), 0 24px 60px #0008; }
+.sky svg { display: block; width: 100%; height: auto; border-radius: var(--radius-img); }
 
 /* The gate: the sky in six signs, in a line under it, and the sky of the
    site that looked, set apart under its chevron. */
 .gate { margin-top: 18px; }
 .gate .over { margin: 0 0 8px; }
 .gate ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.gate li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 5px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
+.gate li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 5px; border-radius: var(--radius-img); color: var(--text); }
 .gate li svg { display: block; width: 100%; height: auto; box-shadow: none; border-radius: 0; }
 .gate li span { max-width: 100%; text-align: center; color: var(--muted); font: 500 .58rem/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-.gate .origin { position: relative; border-color: var(--accent); color: var(--accent); }
+/* The origin is marked by its chevron alone: the tile stays like the others. */
+.gate .origin { position: relative; color: var(--accent); }
 .gate .origin span { color: var(--accent); }
-.gate .origin::before { content: ""; position: absolute; top: -7px; left: 50%; width: 10px; height: 10px; margin-left: -5px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.gate .origin::before { content: ""; position: absolute; top: -8px; left: 50%; width: 14px; height: 11px; margin-left: -7px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .gate .arrival { margin: 8px 0 0; color: var(--accent); font: 500 .62rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 .gate .note { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 
@@ -166,15 +170,15 @@ button.quiet:hover { background: var(--panel); }
 .verify { margin-top: 14px; }
 .verify .over { margin: 0 0 8px; }
 .verify ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.verify li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 5px; border: 1px solid var(--line); border-radius: var(--radius); }
+.verify li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 5px; border-radius: var(--radius-img); }
 /* The face of a place is square, like a sign: the picture of the catalogue,
    eight signs across, shows exactly one of them in it. */
 .verify .face { width: 100%; background-size: 800% 800%; background-repeat: no-repeat; }
 .verify li svg { display: block; width: 100%; height: auto; box-shadow: none; border-radius: 0; }
 .verify li span { max-width: 100%; text-align: center; color: var(--muted); font: 500 .58rem/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-.verify li.ok { border-color: var(--ok); color: var(--ok); }
-.verify li.bad { border-color: var(--bad); color: var(--bad); }
-.verify li.spin { border-color: var(--line); color: var(--muted); }
+.verify li.ok { color: var(--ok); }
+.verify li.bad { color: var(--bad); }
+.verify li.spin { color: var(--muted); }
 .verify li.spin svg { visibility: hidden; }
 .verdict { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--muted); background: var(--panel); border-radius: 0 var(--radius) var(--radius) 0; font-size: 14px; }
 .verdict[data-match="yes"] { border-color: var(--ok); }
@@ -206,7 +210,7 @@ button.quiet:hover { background: var(--panel); }
 }
 .chart .over { margin: 0 0 10px; }
 .chart .note { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
-.chart svg { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line), 0 24px 60px #0008; }
+.chart svg { display: block; width: 100%; height: auto; border-radius: var(--radius-img); }
 .chart .take { margin: 16px 0 0; }
 /* Another key on the chart: its point and the line to it, in green. */
 .chart .other { opacity: 1; }
@@ -215,7 +219,7 @@ button.quiet:hover { background: var(--panel); }
 .chart .with { color: var(--text); }
 .chart .with.bad { color: var(--bad); }
 .compare { margin-top: 18px; }
-.chart svg { background: radial-gradient(circle at 50% 45%, var(--dusk), var(--night) 75%); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.chart svg { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .chart svg.held { cursor: grabbing; }
 .chart .rim { fill: none; stroke: var(--line); stroke-width: .8; }
 .chart polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -297,7 +301,7 @@ pre { margin: 0; padding: 12px; background: var(--panel); border-radius: var(--r
 .frieze .today text { fill: var(--text); }
 .skies { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 16px; }
 .skies li { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--muted); }
-.skies svg { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); }
+.skies svg { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: var(--radius-img); }
 .skies .current svg { box-shadow: 0 0 0 2px var(--ok); }
 .skies strong { color: var(--text); font-size: 14.5px; }
 .skies .key { font: 11px var(--mono); }
@@ -325,7 +329,7 @@ pre { margin: 0; padding: 12px; background: var(--panel); border-radius: var(--r
 }
 .self { margin: 0; }
 .self a { display: block; }
-.self svg { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line), 0 24px 60px #0008; }
+.self svg { display: block; width: 100%; height: auto; border-radius: var(--radius-img); }
 .self figcaption { margin-top: 10px; font-size: 14px; }
 .self strong { color: var(--text); font-weight: 600; }
 
@@ -388,3 +392,10 @@ footer .credit { font-size: 13px; }
   .row input { flex: 1 1 14rem; }
   .frieze { min-width: 760px; }
 }
+
+/* On the page, the skies float on the page's own night: their drawn ground
+   (the first rect of each SVG) is hidden here only. A downloaded SVG or PNG
+   keeps it: the drawing itself does not change. */
+.sky svg > rect:first-of-type,
+.skies svg > rect:first-of-type,
+.self svg > rect:first-of-type { fill: none; }
