@@ -399,3 +399,11 @@ footer .credit { font-size: 13px; }
 .sky svg > rect:first-of-type,
 .skies svg > rect:first-of-type,
 .self svg > rect:first-of-type { fill: none; }
+
+/* Seven signs abreast on a phone leave each one about 40px: "CHEVRON" in the
+   label's usual size and spacing is wider than that, and the labels ran into
+   each other. Smaller, unspaced, on narrow screens only. */
+@media (max-width: 480px) {
+  .gate ol, .verify ol { gap: 4px; }
+  .gate li span, .verify li span { font-size: .5rem; letter-spacing: 0; }
+}
