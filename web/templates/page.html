@@ -31,7 +31,7 @@
       <input id="host" name="host" type="text" value="{{.Query}}" placeholder="example.com"
              autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" required{{if not .Name}} autofocus{{end}}>
       {{if .LangParam}}<input type="hidden" name="lang" value="{{.LangParam}}">{{end}}
-      <button type="submit">{{.T "form.submit"}}</button>
+      <button type="submit" aria-label="{{.S "form.submit"}}" title="{{.S "form.submit"}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1C12.8 8 16 11.2 23 12C16 12.8 12.8 16 12 23C11.2 16 8 12.8 1 12C8 11.2 11.2 8 12 1Z"/></svg></button>
     </div>
   </form>
 
@@ -39,7 +39,7 @@
 
   {{if .Name}}
   <article class="result" id="result" data-host="{{.Host}}" data-name="{{.Name}}" data-fingerprint="{{.Fingerprint}}"
-           data-new="{{.S "seen.new"}}" data-same="{{.S "seen.same"}}" data-changed="{{.S "seen.changed"}}" data-accepted="{{.S "seen.accepted"}}">
+           data-new="{{.S "seen.new"}}" data-same="{{.S "seen.same"}}" data-changed="{{.S "seen.changed"}}" data-accepted="{{.S "seen.accepted"}}" data-forgotten="{{.S "seen.forgotten"}}">
     <div class="sky">{{.SVG}}
       <div class="gate">
         <p class="over">{{.T "gate.label"}}</p>
@@ -85,6 +85,7 @@
       <h1>{{.Name}}</h1>
       <p class="status" id="status" hidden></p>
       <button type="button" class="quiet" id="accept" hidden>{{.T "result.remember"}}</button>
+      <button type="button" class="quiet" id="forget" hidden>{{.T "result.forget"}}</button>
       <dl>
         {{if .Label}}<dt>{{.T "fact.keyof"}}</dt><dd>{{.Label}}</dd>{{end}}
         <dt>{{.T "fact.kind"}} <button type="button" class="ask" aria-label="{{.S "about.open" (.S "fact.kind")}}" aria-describedby="about-kind"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0.5 L9.7 6.3 L15.5 8 L9.7 9.7 L8 15.5 L6.3 9.7 L0.5 8 L6.3 6.3 Z"/></svg></button><span class="gloss" role="tooltip" id="about-kind">{{.T "about.kind"}}</span></dt><dd>{{.KindLabel}}</dd>

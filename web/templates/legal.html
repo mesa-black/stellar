@@ -18,6 +18,9 @@
 
   <h2>{{.T "legal.h.browser"}}</h2>
   <p>{{.T "legal.browser"}}{{if .Music}} {{.T "legal.browser.sound"}}{{end}} {{.T "legal.browser.erase"}}</p>
+  <p>{{.T "legal.browser.law"}}</p>
+  <p>{{.T "legal.browser.forget"}}</p>
+  <p class="forget-all"><button type="button" class="quiet" id="forget-all" data-done="{{.S "legal.forgotten"}}" hidden>{{.T "legal.forget"}}</button> <span id="forget-all-done" role="status"></span></p>
 
   <h2>{{.T "legal.h.third"}}</h2>
   <ul>

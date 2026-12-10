@@ -79,6 +79,19 @@ label code, .about code { font: .9em var(--mono); }
 
 /* As wide as the block under it, so that their edges line up. */
 .search { margin: 0 auto 28px; }
+/* The button sits inside the field, on its right, as a star: the field keeps
+   the whole width, on a phone too. */
+.search .row { position: relative; flex-wrap: nowrap; }
+.search input { padding-right: 2.8rem; }
+.search button {
+  position: absolute; top: 3px; right: 3px; bottom: 3px;
+  width: 2.3rem; padding: 0;
+  display: grid; place-items: center;
+  background: transparent; color: var(--accent);
+  border-radius: calc(var(--radius) - 2px);
+}
+.search button:hover { background: var(--line); }
+.search button svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
 .row { display: flex; gap: .6rem; align-items: stretch; }
 
 input, textarea {
@@ -243,7 +256,7 @@ h1 { margin: 4px 0 12px; font-size: 30px; font-weight: 600; letter-spacing: .04e
 .status[data-state="same"] { border-color: var(--ok); }
 .status[data-state="new"] { border-color: var(--accent); }
 .status[data-state="changed"] { border-color: var(--warn); color: var(--warn); }
-#accept { margin-bottom: 16px; }
+#accept, #forget { margin-bottom: 16px; }
 
 .quantum { margin: 0 0 16px; padding: 10px 12px; border-left: 3px solid var(--muted); background: var(--panel); border-radius: 0 var(--radius) var(--radius) 0; color: var(--muted); font-size: 14px; }
 .quantum strong { color: var(--text); font-weight: 600; }

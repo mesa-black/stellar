@@ -8,6 +8,7 @@
 
   var status = document.getElementById("status");
   var accept = document.getElementById("accept");
+  var forget = document.getElementById("forget");
   var storageKey = "stellar:host:" + result.dataset.host;
   var seen = { name: result.dataset.name, fingerprint: result.dataset.fingerprint };
 
@@ -70,6 +71,43 @@
       }
     });
   }
+
+  // Forgetting is offered once something is kept, and erases only this host.
+  if (load()) {
+    forget.hidden = false;
+    forget.addEventListener("click", function () {
+      try { localStorage.removeItem(storageKey); } catch (e) {}
+      accept.hidden = true;
+      forget.hidden = true;
+      say("forgotten", words.forgotten);
+    });
+  }
+})();
+
+// Forget everything, on the legal page: every key this site wrote, in both
+// storages. Without a script nothing was ever written, so the button only
+// appears with one.
+(function () {
+  "use strict";
+
+  var button = document.getElementById("forget-all");
+  if (!button) return;
+
+  function clear(storage) {
+    try {
+      for (var i = storage.length - 1; i >= 0; i--) {
+        var key = storage.key(i);
+        if (key && key.indexOf("stellar:") === 0) storage.removeItem(key);
+      }
+    } catch (e) {}
+  }
+
+  button.hidden = false;
+  button.addEventListener("click", function () {
+    clear(localStorage);
+    clear(sessionStorage);
+    document.getElementById("forget-all-done").textContent = button.dataset.done;
+  });
 })();
 
 // The music, when the site has one: on by default, cut by its button. No
