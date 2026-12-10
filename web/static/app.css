@@ -79,19 +79,19 @@ label code, .about code { font: .9em var(--mono); }
 
 /* As wide as the block under it, so that their edges line up. */
 .search { margin: 0 auto 28px; }
-/* The button sits inside the field, on its right, as a star: the field keeps
-   the whole width, on a phone too. */
-.search .row { position: relative; flex-wrap: nowrap; }
-.search input { padding-right: 2.8rem; }
-.search button {
+/* The buttons of the two one-line fields sit inside them, on their right, as
+   a star: the field keeps the whole width, on a phone too. */
+.search .row, .compare .row { position: relative; flex-wrap: nowrap; }
+.search input, .compare input[type="text"] { padding-right: 2.8rem; }
+.search button, .compare button {
   position: absolute; top: 3px; right: 3px; bottom: 3px;
   width: 2.3rem; padding: 0;
   display: grid; place-items: center;
   background: transparent; color: var(--accent);
   border-radius: calc(var(--radius) - 2px);
 }
-.search button:hover { background: var(--line); }
-.search button svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+.search button:hover, .compare button:hover { background: var(--line); }
+.search button svg, .compare button svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
 .row { display: flex; gap: .6rem; align-items: stretch; }
 
 input, textarea {

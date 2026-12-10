@@ -144,7 +144,7 @@
           <input id="with" name="with" type="text" value="{{.WithQuery}}" placeholder="example.org"
                  autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" required>
           {{if .LangParam}}<input type="hidden" name="lang" value="{{.LangParam}}">{{end}}
-          <button type="submit" class="quiet">{{.T "chart.with.submit"}}</button>
+          <button type="submit" aria-label="{{.S "chart.with.submit"}}" title="{{.S "chart.with.submit"}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1C12.8 8 16 11.2 23 12C16 12.8 12.8 16 12 23C11.2 16 8 12.8 1 12C8 11.2 11.2 8 12 1Z"/></svg></button>
         </div>
       </form>
       <p class="share take"><span class="over">{{.T "chart.download"}}</span>
