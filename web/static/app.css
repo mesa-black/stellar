@@ -161,6 +161,11 @@ button.quiet:hover { background: var(--panel); }
   margin-bottom: 32px;
 }
 .sky svg { display: block; width: 100%; height: auto; border-radius: var(--radius-img); }
+/* The sky from before, when it has changed: behind today's, faint, shifted
+   and turned a little, as a trace that stays. */
+.sky { position: relative; isolation: isolate; }
+.sky .ghost { position: absolute; top: 0; left: 0; right: 0; z-index: -1; opacity: .3; transform: translate(3%, 2%) rotate(-4deg); pointer-events: none; }
+
 
 /* The gate: the sky in six signs, in a line under it, and the sky of the
    site that looked, set apart under its chevron. */
@@ -223,6 +228,8 @@ button.quiet:hover { background: var(--panel); }
 }
 .chart .over { margin: 0 0 10px; }
 .chart .note { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+.chart .note.celestial { font-size: 13px; }
+.chart .note a { color: var(--accent); text-underline-offset: .18em; }
 .chart svg { display: block; width: 100%; height: auto; border-radius: var(--radius-img); }
 .chart .take { margin: 16px 0 0; }
 /* Another key on the chart: its point and the line to it, in green. */

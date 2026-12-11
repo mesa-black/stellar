@@ -1,5 +1,7 @@
 // Remembers, in this browser only, the sky each host showed last time, and
-// says whether today's is the same. Nothing is sent anywhere.
+// says whether today's is the same. Nothing is sent anywhere. The drawing is
+// kept too: when the sky has changed, the one from before shows behind it,
+// faint and shifted, the way space keeps a trace of a wave that went by.
 (function () {
   "use strict";
 
@@ -10,6 +12,7 @@
   var accept = document.getElementById("accept");
   var forget = document.getElementById("forget");
   var storageKey = "stellar:host:" + result.dataset.host;
+  var drawing = document.querySelector(".sky > svg");
   var seen = { name: result.dataset.name, fingerprint: result.dataset.fingerprint };
 
   function load() {
@@ -26,7 +29,8 @@
         name: seen.name,
         fingerprint: seen.fingerprint,
         first: first,
-        last: Date.now()
+        last: Date.now(),
+        svg: drawing ? drawing.outerHTML : undefined
       }));
       return true;
     } catch (e) {
@@ -53,6 +57,38 @@
     status.hidden = false;
   }
 
+  // The sky from before, read back from storage as a picture and nothing
+  // more: no script, no outside link, no words (its name would sit on
+  // today's), and its ids renamed so that they do not collide with today's.
+  var ghost = null;
+  function haunt(markup) {
+    if (!markup || !drawing || !window.DOMParser) return false;
+    var svg = new DOMParser().parseFromString(markup, "image/svg+xml").documentElement;
+    if (!svg || svg.nodeName !== "svg") return false;
+    var all = svg.querySelectorAll("*");
+    for (var i = all.length - 1; i >= 0; i--) {
+      var node = all[i];
+      if (/^(script|foreignObject|a|text)$/i.test(node.nodeName)) { node.remove(); continue; }
+      for (var j = node.attributes.length - 1; j >= 0; j--) {
+        var attr = node.attributes[j];
+        if (/^on/i.test(attr.name) || /href$/i.test(attr.name)) node.removeAttribute(attr.name);
+        else if (attr.name === "id") attr.value = "was-" + attr.value;
+        else if (attr.value.indexOf("url(#") !== -1) attr.value = attr.value.replace(/url\(#/g, "url(#was-");
+      }
+    }
+    svg.removeAttribute("role");
+    svg.removeAttribute("aria-label");
+    ghost = document.createElement("div");
+    ghost.className = "ghost";
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.appendChild(document.importNode(svg, true));
+    drawing.parentNode.insertBefore(ghost, drawing);
+    return true;
+  }
+  function exorcise() {
+    if (ghost) { ghost.remove(); ghost = null; }
+  }
+
   var known = load();
   if (!known || !known.fingerprint) {
     if (save(Date.now())) {
@@ -62,11 +98,13 @@
     save(known.first);
     say("same", fill(words.same, { date: day(known.first) }));
   } else {
-    say("changed", fill(words.changed, { date: day(known.last), name: known.name }));
+    var behind = haunt(known.svg);
+    say("changed", fill(words.changed, { date: day(known.last), name: known.name }) + (behind ? " " + words.ghost : ""));
     accept.hidden = false;
     accept.addEventListener("click", function () {
       if (save(Date.now())) {
         accept.hidden = true;
+        exorcise();
         say("new", fill(words.accepted, { name: seen.name }));
       }
     });
@@ -79,6 +117,7 @@
       try { localStorage.removeItem(storageKey); } catch (e) {}
       accept.hidden = true;
       forget.hidden = true;
+      exorcise();
       say("forgotten", words.forgotten);
     });
   }
