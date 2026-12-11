@@ -108,6 +108,24 @@ jobs:
         # identity, so there is no key to keep or lose. Anybody checks it:
         # gh attestation verify oci://ghcr.io/mesa-black/stellar@sha256:… --owner mesa-black
         name: Attest the build's provenance
+        id: attest
+        # Sigstore's transparency log answers 500 now and then (twice on
+        # 2026-12-11): a failure here gets a second try below.
+        continue-on-error: true
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/stellar
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+      -
+        name: Wait before the second try
+        if: steps.attest.outcome == 'failure'
+        run: sleep 30
+      -
+        # The same statement again; failing twice stops the job, and nothing
+        # unattested is deployed.
+        name: Attest the build's provenance (second try)
+        if: steps.attest.outcome == 'failure'
         uses: actions/attest@v4
         with:
           subject-name: ghcr.io/mesa-black/stellar
