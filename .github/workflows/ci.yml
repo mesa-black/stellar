@@ -109,8 +109,9 @@ jobs:
         # gh attestation verify oci://ghcr.io/mesa-black/stellar@sha256:… --owner mesa-black
         name: Attest the build's provenance
         id: attest
-        # Sigstore's transparency log answers 500 now and then (twice on
-        # 2026-12-11): a failure here gets a second try below.
+        # Sigstore's transparency log answers 500 now and then, sometimes for
+        # more than half a minute (2026-12-11): a failure here gets a second
+        # try below, two minutes later.
         continue-on-error: true
         uses: actions/attest@v4
         with:
@@ -120,7 +121,7 @@ jobs:
       -
         name: Wait before the second try
         if: steps.attest.outcome == 'failure'
-        run: sleep 30
+        run: sleep 120
       -
         # The same statement again; failing twice stops the job, and nothing
         # unattested is deployed.
