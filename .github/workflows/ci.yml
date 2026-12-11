@@ -57,6 +57,11 @@ jobs:
     permissions:
       contents: read
       packages: write
+      # The provenance attestation: a token to ask Sigstore for a signing
+      # certificate in this run's name, and the right to store the result.
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     # The digest of what was pushed: the deployment pins it next to the tag.
     outputs:
       digest: ${{ steps.build.outputs.digest }}
@@ -96,6 +101,18 @@ jobs:
             org.opencontainers.image.description=Stellar, a public key drawn as a constellation: the website, one static binary
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      -
+        # A signed statement beside the image: this digest was built by this
+        # workflow, from this commit of this repository (SLSA build
+        # provenance, in-toto). Signed through Sigstore with the run's own
+        # identity, so there is no key to keep or lose. Anybody checks it:
+        # gh attestation verify oci://ghcr.io/mesa-black/stellar@sha256:… --owner mesa-black
+        name: Attest the build's provenance
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/stellar
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
 
   # GitOps: CI never talks to the cluster. It changes one line in the
   # deployment repository, and Argo CD, which watches that repository, does the
