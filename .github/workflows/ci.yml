@@ -121,6 +121,10 @@ jobs:
   deploy:
     name: Deploy via Argo CD
     needs: image
+    # Reads the attestations of the image job's build; writes nothing here.
+    permissions:
+      contents: read
+      attestations: read
     runs-on: ubuntu-26.04
     # Two pushes in a row must not race each other's commit. Queued, never
     # cancelled: a cancelled deploy would leave the older image running.
@@ -128,6 +132,19 @@ jobs:
       group: deploy-stellar
       cancel-in-progress: false
     steps:
+      -
+        # Deployed only if GitHub attests that this digest was built by this
+        # repository's own workflow, on main: the attestation the image job
+        # made. A digest that does not check out never reaches k3s-stack.
+        name: Check the build provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: |
+          gh attestation verify "oci://ghcr.io/mesa-black/stellar@$DIGEST" \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" \
+            --source-ref refs/heads/main
       -
         # A deploy key with write access to k3s-stack, and to nothing else.
         # Its private half is a secret of this repository.
