@@ -1,6 +1,7 @@
 package web
 
 import (
+	"bytes"
 	"compress/gzip"
 	"context"
 	"crypto/sha256"
@@ -915,6 +916,30 @@ func TestSecurityTxt(t *testing.T) {
 	s.BaseURL = "https://stellar.example"
 	if body := get(t, s.Handler(), "/.well-known/security.txt").Body.String(); !strings.Contains(body, "Canonical: https://stellar.example/.well-known/security.txt\n") {
 		t.Errorf("no canonical address in %q", body)
+	}
+}
+
+// The repository's declaration and its signature are served where a program
+// would look, byte for byte as signed, by stellar.mesa.black only: a site run
+// from this code elsewhere does not claim BlackMesa's declaration.
+func TestDeclaration(t *testing.T) {
+	var calls atomic.Int32
+	s := New(fakeLookup(&calls))
+	if rec := get(t, s.Handler(), "/.well-known/sablier.json"); rec.Code != 404 {
+		t.Errorf("without -legal: status %d, want 404", rec.Code)
+	}
+	s.Legal = true
+	for path, want := range map[string][]byte{
+		"/.well-known/sablier.json":     stellar.Declaration,
+		"/.well-known/sablier.json.sig": stellar.DeclarationSignature,
+	} {
+		rec := get(t, s.Handler(), path)
+		if rec.Code != 200 || rec.Header().Get("Content-Type") != "application/json" {
+			t.Errorf("%s: status %d, type %q", path, rec.Code, rec.Header().Get("Content-Type"))
+		}
+		if !bytes.Equal(rec.Body.Bytes(), want) || len(want) == 0 {
+			t.Errorf("%s: %d bytes served, not the %d embedded", path, rec.Body.Len(), len(want))
+		}
 	}
 }
 

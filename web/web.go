@@ -129,6 +129,11 @@ func (s *Server) Handler() http.Handler {
 		mux.HandleFunc("GET /legal", s.legal)
 	}
 	mux.HandleFunc("GET /.well-known/security.txt", s.securityTxt)
+	if s.Legal {
+		// The declaration is stellar.mesa.black's, as the legal notice is.
+		mux.HandleFunc("GET /.well-known/sablier.json", serveDeclaration(stellar.Declaration))
+		mux.HandleFunc("GET /.well-known/sablier.json.sig", serveDeclaration(stellar.DeclarationSignature))
+	}
 	mux.Handle("GET /audit/", auditFiles())
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, "ok\n") })
 	// Which build answers: what a deployment waits for before it calls

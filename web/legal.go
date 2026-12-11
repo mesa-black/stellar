@@ -40,6 +40,18 @@ func (s *Server) securityTxt(w http.ResponseWriter, _ *http.Request) {
 	io.WriteString(w, text)
 }
 
+// serveDeclaration answers with the repository's declaration to Sablier, or its
+// signature: both JSON, where a program looking for what the site declares
+// would look. `sablier verify sablier.json.sig --declare=sablier.json` checks
+// the pair.
+func serveDeclaration(body []byte) http.HandlerFunc {
+	return func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		w.Write(body)
+	}
+}
+
 // The signed inventory of the site's cryptography, as Sablier writes it with
 // `make audit`: the report in French at the root, in English and Spanish under
 // en/ and es/, each with its signatures, timestamp tokens and Bitcoin anchoring
