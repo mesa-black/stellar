@@ -110,9 +110,11 @@ jobs:
         name: Attest the build's provenance
         id: attest
         # Sigstore's transparency log answers 500 now and then, sometimes for
-        # more than half a minute (2026-12-11): a failure here gets a second
-        # try below, two minutes later.
+        # minutes (2026-12-11): a failure here gets a second try two minutes
+        # later, then a last one five minutes after that. Each try is capped,
+        # so a hung log cannot hold the runner.
         continue-on-error: true
+        timeout-minutes: 3
         uses: actions/attest@v4
         with:
           subject-name: ghcr.io/mesa-black/stellar
@@ -123,10 +125,29 @@ jobs:
         if: steps.attest.outcome == 'failure'
         run: sleep 120
       -
-        # The same statement again; failing twice stops the job, and nothing
-        # unattested is deployed.
+        # The same statement again.
         name: Attest the build's provenance (second try)
+        id: attest-again
         if: steps.attest.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/stellar
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+      -
+        name: Wait before the last try
+        if: steps.attest-again.outcome == 'failure'
+        run: sleep 300
+      -
+        # The barrier: no bypass. A third failure stops the job, and the
+        # digest, pushed but unattested, is never deployed; the deploy job
+        # checks the attestation again anyway. The next push, or a rerun,
+        # tries afresh.
+        name: Attest the build's provenance (last try)
+        if: steps.attest-again.outcome == 'failure'
+        timeout-minutes: 3
         uses: actions/attest@v4
         with:
           subject-name: ghcr.io/mesa-black/stellar
