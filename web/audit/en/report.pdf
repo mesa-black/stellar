@@ -59,15 +59,15 @@ BT 0 g /F1 9.5 Tf 56.00 339.89 Td (the repository declares.) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 310.78 Td (WATCH 15) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 279.91 Td (ECDSA site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 262.11 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 244.00 Td (Accept this finding: sablier accept f48edb8c --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 244.00 Td (Accept this finding: sablier accept f48edb8c --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 225.89 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 196.78 Td (RSA site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 178.98 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 160.87 Td (Accept this finding: sablier accept 4b058e9b --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 160.87 Td (Accept this finding: sablier accept 4b058e9b --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 142.76 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 113.65 Td (ECDSA site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 95.85 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 77.74 Td (Accept this finding: sablier accept a47a9e6f --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 77.74 Td (Accept this finding: sablier accept a47a9e6f --reason="…" --until=2027-06-14) Tj ET
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Stellar · 1/7) Tj ET
 
 endstream
@@ -81,36 +81,36 @@ stream
 BT 0 g /F1 9.5 Tf 56.00 785.89 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 756.78 Td (ECDSA site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 738.98 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 720.87 Td (Accept this finding: sablier accept a08eef86 --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 720.87 Td (Accept this finding: sablier accept a08eef86 --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 702.76 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 673.65 Td (ECDSA site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 655.85 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 637.74 Td (Accept this finding: sablier accept 794a72fc --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 637.74 Td (Accept this finding: sablier accept 794a72fc --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 619.63 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 590.52 Td (ECDSA site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 572.72 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 554.61 Td (Accept this finding: sablier accept c6793cd4 --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 554.61 Td (Accept this finding: sablier accept c6793cd4 --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 536.50 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 507.39 Td (ECDSA site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 489.59 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 471.48 Td (Accept this finding: sablier accept 16a97a99 --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 471.48 Td (Accept this finding: sablier accept 16a97a99 --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 453.37 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 424.26 Td (Ed25519 site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 406.46 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. SSH key.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 388.35 Td (Accept this finding: sablier accept dbc864c4 --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 388.35 Td (Accept this finding: sablier accept dbc864c4 --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 370.24 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 341.13 Td (Ed25519 site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 323.33 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. OpenSSH private) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 310.22 Td (key \(type to confirm\).) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 292.11 Td (Accept this finding: sablier accept 72b99fdc --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 292.11 Td (Accept this finding: sablier accept 72b99fdc --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 274.00 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 244.89 Td (RSA site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 227.09 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. SSH key.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 208.98 Td (Accept this finding: sablier accept 67631748 --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 208.98 Td (Accept this finding: sablier accept 67631748 --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 190.87 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 161.76 Td (Ed25519 site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 143.96 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. SSH key.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 125.85 Td (Accept this finding: sablier accept 04c8ed7a --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 125.85 Td (Accept this finding: sablier accept 04c8ed7a --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 107.74 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Stellar · 2/7) Tj ET
 
@@ -125,21 +125,21 @@ stream
 BT 0 g /F2 10.0 Tf 56.00 785.89 Td (Ed25519 site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 768.09 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. OpenSSH private) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 754.98 Td (key \(type to confirm\).) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 736.87 Td (Accept this finding: sablier accept aaef3392 --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 736.87 Td (Accept this finding: sablier accept aaef3392 --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 718.76 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 689.65 Td (Ed25519 site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 671.85 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. SSH key.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 653.74 Td (Accept this finding: sablier accept 3ecbb5a8 --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 653.74 Td (Accept this finding: sablier accept 3ecbb5a8 --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 635.63 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 606.52 Td (Ed25519 site, bibliothèque et extension) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 588.72 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. OpenSSH private) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 575.61 Td (key \(type to confirm\).) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 557.50 Td (Accept this finding: sablier accept 7be727a4 --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 557.50 Td (Accept this finding: sablier accept 7be727a4 --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 539.39 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 510.28 Td (ECDSA undeclared) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 492.48 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. Server certificate.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 479.37 Td (Its lifetime is short: replacing it with a post-quantum signature happens at renewal, with no data migration.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 461.26 Td (Accept this finding: sablier accept 3b6fba3b --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 461.26 Td (Accept this finding: sablier accept 3b6fba3b --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 443.15 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 414.04 Td (CLEAR 14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 394.17 Td (-) Tj ET
@@ -189,7 +189,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 17 0 R /F2 18 0 R /F3 19 0 R >> >> /Contents 10 0 R >>
 endobj
 10 0 obj
-<< /Length 5620 >>
+<< /Length 5622 >>
 stream
 BT 0 g /F1 9.5 Tf 56.00 785.89 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 785.89 Td (sct_test.go:78) Tj ET
@@ -204,49 +204,49 @@ BT 0 g /F1 9.5 Tf 70.00 721.45 Td (web/browser_test.go:43) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 705.34 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 705.34 Td (web/browser_test.go:44) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 689.23 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 689.23 Td (web/web_test.go:102) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 689.23 Td (web/web_test.go:1007) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 673.12 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 673.12 Td (web/web_test.go:1020) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 673.12 Td (web/web_test.go:1022) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 657.01 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 657.01 Td (web/web_test.go:104) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 657.01 Td (web/web_test.go:103) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 640.90 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 640.90 Td (web/web_test.go:1050) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 640.90 Td (web/web_test.go:1049) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 624.79 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 624.79 Td (web/web_test.go:1059) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 624.79 Td (web/web_test.go:105) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 608.68 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 608.68 Td (web/web_test.go:106) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 608.68 Td (web/web_test.go:107) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 592.57 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 592.57 Td (web/web_test.go:1115) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 592.57 Td (web/web_test.go:1079) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 576.46 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 576.46 Td (web/web_test.go:1154) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 576.46 Td (web/web_test.go:1088) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 560.35 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 560.35 Td (web/web_test.go:1155) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 560.35 Td (web/web_test.go:1144) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 544.24 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 544.24 Td (web/web_test.go:1225) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 544.24 Td (web/web_test.go:1183) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 528.13 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 528.13 Td (web/web_test.go:1273) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 528.13 Td (web/web_test.go:1184) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 512.02 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 512.02 Td (web/web_test.go:1292) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 512.02 Td (web/web_test.go:1254) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 495.91 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 495.91 Td (web/web_test.go:1293) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 495.91 Td (web/web_test.go:1302) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 479.80 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 479.80 Td (web/web_test.go:240) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 479.80 Td (web/web_test.go:1322) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 463.69 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 463.69 Td (web/web_test.go:261) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 463.69 Td (web/web_test.go:1323) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 447.58 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 447.58 Td (web/web_test.go:334) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 447.58 Td (web/web_test.go:241) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 431.47 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 431.47 Td (web/web_test.go:39) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 431.47 Td (web/web_test.go:262) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 415.36 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 415.36 Td (web/web_test.go:460) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 415.36 Td (web/web_test.go:335) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 399.25 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 399.25 Td (web/web_test.go:464) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 399.25 Td (web/web_test.go:40) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 383.14 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 383.14 Td (web/web_test.go:489) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 383.14 Td (web/web_test.go:461) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 367.03 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 367.03 Td (web/web_test.go:978) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 367.03 Td (web/web_test.go:465) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 350.92 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 350.92 Td (web/web_test.go:993) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 350.92 Td (web/web_test.go:490) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 323.81 Td (What this report did not look at) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 303.94 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 303.94 Td (the cryptography of your managed services — database, object storage, TLS terminated by an intermediary —) Tj ET
@@ -348,7 +348,7 @@ BT 0 g /F2 11.5 Tf 56.00 167.28 Td (False positive?) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 147.41 Td (Two different things get called a false positive, and they do not go to the same place.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 129.30 Td (1. The tool is right, but this finding is accepted here. That is a project decision: add this block to your declaration. It) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 116.19 Td (is versioned, so the review happens in code review. A reason and an expiry date are both required.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 98.08 Td (On the command line: sablier accept <fingerprint> --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 98.08 Td (On the command line: sablier accept <fingerprint> --reason="…" --until=2027-06-14) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 79.97 Td (2. The tool is wrong. That is a rule to fix, and it belongs in Sablier's own repository: github.com/mesa-black/sablier) Tj ET
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Stellar · 5/7) Tj ET
 
@@ -358,7 +358,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 17 0 R /F2 18 0 R /F3 19 0 R >> >> /Contents 14 0 R >>
 endobj
 14 0 obj
-<< /Length 6736 >>
+<< /Length 6748 >>
 stream
 BT 0 g /F1 9.5 Tf 56.00 785.89 Td (The fingerprint printed next to each finding identifies it, and it is what you quote in either case. It is computed from) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 772.78 Td (the evidence rather than the line number: it survives the code moving, and it changes the day the line materially) Tj ET
@@ -375,47 +375,47 @@ BT 0 g /F1 9.5 Tf 206.00 665.36 Td (report.html.page.sig) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 650.25 Td (date attested) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 650.25 Td (09/12/2026 03:01 UTC · Asseco Data Systems S.A.) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 635.14 Td (Bitcoin anchoring) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 635.14 Td (pending · submitted to alice.btc.calendar.opentimestamps.org,) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 622.03 Td (bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com,) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 608.92 Td (btc.calendar.catallaxy.com on 09/12/2026 03:01 UTC, completes within a few) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 595.81 Td (hours) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 576.70 Td (The digest covers the findings, not this file: two renderings of the same inventory, in two languages, give the same) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 563.59 Td (value.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 545.48 Td (This report carries two signatures: Ed25519, verifiable anywhere, and ML-DSA-65, which resists the known) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 532.37 Td (quantum algorithms. Neither replaces the other — it is the hybridation ANSSI asks for, applied to the document) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 519.26 Td (itself.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 501.15 Td (What the timestamp establishes: the digest above existed on that date, according to a third party with no stake in) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 488.04 Td (these conclusions. No signature on this report can prove that, because the date it carries comes from the clock of) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 474.93 Td (the machine that signed. Its limit: the token is signed with RSA-4096, which this report itself classes as quantum) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 461.82 Td (vulnerable — it is evidence for a dispute in the next few years, not for 2040.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 443.71 Td (The date is checked without this tool, with the token filed beside the report:) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 425.60 Td (Three steps rather than one line, and each repairs a false assumption. The certificate store is not at the same path) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 412.49 Td (from one system to the next — the command everybody publishes, `-CAfile /etc/ssl/certs/ca-certificates.crt`, fails on) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 399.38 Td (Fedora, Rocky and openSUSE, where that file does not exist. And the token carries its full chain, but LibreSSL —) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 386.27 Td (the openssl shipped with macOS — does not read it and answers `unable to get local issuer certificate`: handing it) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 373.16 Td (over with `-untrusted` changes nothing elsewhere and settles that case. Checked as printed on Debian, Ubuntu,) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 360.05 Td (Alpine, Fedora, Rocky, openSUSE, and on macOS with both openssl builds.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 341.94 Td (The same imprint was presented to other authorities, in other jurisdictions. Each signed its own token knowing) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 328.83 Td (nothing of the others, and each sets an independent bound: the date defensible without trusting any single) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 315.72 Td (operator is the latest in this list, so forging the earliest no longer detaches this document from a date.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 297.61 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 297.61 Td (09/12/2026 03:01 UTC, by GlobalSign nv-sa — token in report.html.2.tsr, verifiable with the same recipe.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 281.50 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 281.50 Td (09/12/2026 03:01 UTC, by DigiCert — token in report.html.3.tsr, verifiable with the same recipe.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 265.39 Td (What the anchoring will establish: that the digest above existed no later than a block of the Bitcoin chain, with no) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 252.28 Td (authority to believe. Until the calendars' transaction is in a block, the file only says which calendars to ask; sablier) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 239.17 Td (verify completes it then, and from that moment the proof needs nothing from them.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 221.06 Td (Checked without any authority, with the proof filed beside the report:) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 202.95 Td (The official client \(pip install opentimestamps-client\) takes the block header from a Bitcoin node of your own.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 189.84 Td (sablier verify takes it from two public explorers that must agree, and checks the header's proof of work itself rather) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 176.73 Td (than believing them; on a machine with no network, the header is passed by hand with --block-header.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 158.62 Td (What the signature guarantees: the list of what was found — each algorithm, the file it was found in, the verdict it) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 145.51 Td (was given. It does not depend on how this page is laid out or on the language it is written in: the same analysis) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 132.40 Td (checks out in French, English or Spanish. The page itself has its own signature, in the file report.html.page.sig filed) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 119.29 Td (beside it. That one is made from a fingerprint of the file — change one character and the fingerprint changes) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 106.18 Td (completely — so if a single character of this page is changed, a verdict, a date, a comma, checking it fails. What) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 93.07 Td (neither signature can stop: whoever holds the signing key can sign another page. Which key is the right one is the) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 79.96 Td (subject of the next paragraph. One command checks both: sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 635.14 Td (block 979361 · 09/12/2026 03:13 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 616.03 Td (The digest covers the findings, not this file: two renderings of the same inventory, in two languages, give the same) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 602.92 Td (value.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 584.81 Td (This report carries two signatures: Ed25519, verifiable anywhere, and ML-DSA-65, which resists the known) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 571.70 Td (quantum algorithms. Neither replaces the other — it is the hybridation ANSSI asks for, applied to the document) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 558.59 Td (itself.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 540.48 Td (What the timestamp establishes: the digest above existed on that date, according to a third party with no stake in) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 527.37 Td (these conclusions. No signature on this report can prove that, because the date it carries comes from the clock of) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 514.26 Td (the machine that signed. Its limit: the token is signed with RSA-4096, which this report itself classes as quantum) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 501.15 Td (vulnerable — it is evidence for a dispute in the next few years, not for 2040.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 483.04 Td (The date is checked without this tool, with the token filed beside the report:) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 464.93 Td (Three steps rather than one line, and each repairs a false assumption. The certificate store is not at the same path) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 451.82 Td (from one system to the next — the command everybody publishes, `-CAfile /etc/ssl/certs/ca-certificates.crt`, fails on) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 438.71 Td (Fedora, Rocky and openSUSE, where that file does not exist. And the token carries its full chain, but LibreSSL —) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 425.60 Td (the openssl shipped with macOS — does not read it and answers `unable to get local issuer certificate`: handing it) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 412.49 Td (over with `-untrusted` changes nothing elsewhere and settles that case. Checked as printed on Debian, Ubuntu,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 399.38 Td (Alpine, Fedora, Rocky, openSUSE, and on macOS with both openssl builds.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 381.27 Td (The same imprint was presented to other authorities, in other jurisdictions. Each signed its own token knowing) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 368.16 Td (nothing of the others, and each sets an independent bound: the date defensible without trusting any single) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 355.05 Td (operator is the latest in this list, so forging the earliest no longer detaches this document from a date.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 336.94 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 336.94 Td (09/12/2026 03:01 UTC, by GlobalSign nv-sa — token in report.html.2.tsr, verifiable with the same recipe.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 320.83 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 320.83 Td (09/12/2026 03:01 UTC, by DigiCert — token in report.html.3.tsr, verifiable with the same recipe.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 304.72 Td (What the anchoring establishes: the digest above existed no later than that block of the Bitcoin chain, which) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 291.61 Td (thousands of independent machines hold. Nobody has to be believed: the proof is a chain of SHA-256 operations) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 278.50 Td (from the digest to the block's merkle root, checked without this tool and without any certificate. Its limits: it proves) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 265.39 Td (when, not who — that is the signature's job. Against a quantum computer, the proof itself is hashes only \(SHA-256,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 252.28 Td (sometimes RIPEMD-160\), which Grover's algorithm weakens without breaking, so it does not expire like the) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 239.17 Td (tokens' RSA; whether the Bitcoin chain keeps its consensus through that transition is outside what the proof can) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 226.06 Td (say.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 207.95 Td (Checked without any authority, with the proof filed beside the report:) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 189.84 Td (The official client \(pip install opentimestamps-client\) takes the block header from a Bitcoin node of your own.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 176.73 Td (sablier verify takes it from two public explorers that must agree, and checks the header's proof of work itself rather) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 163.62 Td (than believing them; on a machine with no network, the header is passed by hand with --block-header.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 145.51 Td (This date is earlier than the report's \(14/12/2026 23:17 UTC\), and that is not an inconsistency: the findings have) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 132.40 Td (not moved since, so the original signature and the original token are both kept. Only the rendering changed. The) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 119.29 Td (earliest attestation is the one that carries weight — re-signing and re-attesting on every run would destroy the) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 106.18 Td (antecedence it establishes, for no new information at all.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 88.07 Td (What the signature guarantees: the list of what was found — each algorithm, the file it was found in, the verdict it) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 74.96 Td (was given. It does not depend on how this page is laid out or on the language it is written in: the same analysis) Tj ET
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Stellar · 6/7) Tj ET
 
 endstream
@@ -424,11 +424,16 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 17 0 R /F2 18 0 R /F3 19 0 R >> >> /Contents 16 0 R >>
 endobj
 16 0 obj
-<< /Length 457 >>
+<< /Length 1237 >>
 stream
-BT 0 g /F1 9.5 Tf 56.00 785.89 Td (What the signatures establish: the list and the page were signed by the key the declaration designates. What ties) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 772.78 Td (that key to somebody is not this page — it is the history of the file that declares it, where any change of key is a) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 759.67 Td (dated commit anybody can read.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 785.89 Td (checks out in French, English or Spanish. The page itself has its own signature, in the file report.html.page.sig filed) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 772.78 Td (beside it. That one is made from a fingerprint of the file — change one character and the fingerprint changes) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 759.67 Td (completely — so if a single character of this page is changed, a verdict, a date, a comma, checking it fails. What) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 746.56 Td (neither signature can stop: whoever holds the signing key can sign another page. Which key is the right one is the) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 733.45 Td (subject of the next paragraph. One command checks both: sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 715.34 Td (What the signatures establish: the list and the page were signed by the key the declaration designates. What ties) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 702.23 Td (that key to somebody is not this page — it is the history of the file that declares it, where any change of key is a) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 689.12 Td (dated commit anybody can read.) Tj ET
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Stellar · 7/7) Tj ET
 
 endstream
@@ -443,7 +448,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 20 0 obj
-<< /Title (Sablier — Stellar) /Producer (Sablier 0.19.0) /CreationDate (D:20261209030138) >>
+<< /Title (Sablier — Stellar) /Producer (Sablier 0.20.0) /CreationDate (D:20261214231746) >>
 endobj
 xref
 0 21
@@ -458,18 +463,18 @@ xref
 0000008874 00000 n 
 0000013064 00000 n 
 0000013220 00000 n 
-0000018892 00000 n 
-0000019049 00000 n 
-0000025107 00000 n 
-0000025264 00000 n 
-0000032052 00000 n 
-0000032209 00000 n 
-0000032717 00000 n 
-0000032815 00000 n 
-0000032918 00000 n 
-0000033014 00000 n 
+0000018894 00000 n 
+0000019051 00000 n 
+0000025109 00000 n 
+0000025266 00000 n 
+0000032066 00000 n 
+0000032223 00000 n 
+0000033512 00000 n 
+0000033610 00000 n 
+0000033713 00000 n 
+0000033809 00000 n 
 trailer
 << /Size 21 /Root 1 0 R /Info 20 0 R >>
 startxref
-33123
+33918
 %%EOF
