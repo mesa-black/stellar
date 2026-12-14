@@ -216,15 +216,23 @@ button.quiet:hover { background: var(--panel); }
 
 /* The chart: the place of the key among the signs, turned by the script. A
    section of its own under the result, the drawing beside its words, so
-   that the column of the sky stops at the gate. */
+   that the column of the sky stops at the gate. The drawing takes the wider
+   column: its words grew to three paragraphs, and a sphere smaller than its
+   caption reads as an illustration rather than the thing being explained. */
 .chart {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 32px;
   align-items: center;
   margin: 0 0 32px;
   padding-top: 28px;
   border-top: 1px solid var(--line);
+}
+/* A quarter of the drawing is margin, kept for the origin when it turns
+   towards the eye. On a screen wide enough to have a margin of its own, the
+   drawing reaches into it on the left, and the sphere grows with it. */
+@media (min-width: 1040px) {
+  .chart-map svg { width: 112%; margin-left: -12%; }
 }
 .chart .over { margin: 0 0 10px; }
 .chart .note { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
