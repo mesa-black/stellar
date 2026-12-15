@@ -930,8 +930,10 @@ func TestDeclaration(t *testing.T) {
 	}
 	s.Legal = true
 	for path, want := range map[string][]byte{
-		"/.well-known/sablier.json":     stellar.Declaration,
-		"/.well-known/sablier.json.sig": stellar.DeclarationSignature,
+		"/.well-known/sablier.json":                stellar.Declaration,
+		"/.well-known/sablier.json.sig":            stellar.DeclarationSignature,
+		"/.well-known/crypto-declaration.json":     stellar.CryptoDeclaration,
+		"/.well-known/crypto-declaration.json.sig": stellar.CryptoDeclarationSignature,
 	} {
 		rec := get(t, s.Handler(), path)
 		if rec.Code != 200 || rec.Header().Get("Content-Type") != "application/json" {

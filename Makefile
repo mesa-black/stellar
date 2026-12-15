@@ -106,3 +106,10 @@ anchor: ## Complete the Bitcoin anchoring of the inventory, hours after make aud
 		test -f "$$dir/report.html.ots" || continue; \
 		$(SABLIER) anchor "$$dir/report.html.ots" --lang=fr; \
 	done
+
+# The site's declaration in the format of draft-nadaud-crypto-declaration: the
+# decisions of sablier.json for stellar.mesa.black, signed in full by both halves of the
+# repository's key, served at /.well-known/crypto-declaration.json. It prints
+# the TXT record that binds the key to the domain, at _crypto-declaration.
+declaration: ## Write /.well-known/crypto-declaration.json and print its DNS record
+	@$(SABLIER) publish-declaration sablier.json --host=stellar.mesa.black --sign=$(KEY_IN) --out=. --lang=fr

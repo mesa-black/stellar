@@ -1,0 +1,52 @@
+{
+    "version": 1,
+    "host": "stellar.mesa.black",
+    "declared_by": "Jérôme Nadaud",
+    "declared_on": "2026-12-09",
+    "deadlines": {
+        "deprecation": 2030,
+        "disallowance": 2035,
+        "source": "NIST IR 8547"
+    },
+    "default_lifetime_years": 0,
+    "data": [
+        {
+            "name": "annonce DNS",
+            "lifetime_years": 1,
+            "scope": [
+                "cmd/stellar/announce.go",
+                "cmd/stellar/announce_test.go"
+            ],
+            "note": "`stellar announce` remplace les enregistrements TLSA chez Gandi avec un jeton d'accès personnel, lu dans GANDI_TOKEN et envoyé à api.gandi.net seulement. Le jeton n'est pas dans le dépôt : il vit dans un Secret Kubernetes, et il expire le 2027-11-21. Sa confidentialité ne compte que jusque-là : un jeton expiré n'ouvre plus rien."
+        },
+        {
+            "name": "site, bibliothèque et extension",
+            "lifetime_years": 0,
+            "scope": [
+                "*.go",
+                "cmd/*",
+                "web/*",
+                "extension/*",
+                "tools/*",
+                "testdata/*",
+                "ctlogs.json"
+            ],
+            "note": "Stellar ne chiffre rien qu'il faille garder secret : il lit des clés publiques, en calcule les empreintes (SHA-256, SHAKE256) et vérifie des signatures (chaînes de certificats, reçus des journaux de transparence). Ce qu'il sert est public par construction. Une clé privée qu'un visiteur collerait par erreur n'est ni lue ni gardée, et la page refuse de l'envoyer : son script la reconnaît avant."
+        },
+        {
+            "name": "chaîne de construction et de déploiement",
+            "lifetime_years": 0,
+            "scope": [
+                "Dockerfile",
+                ".github/*",
+                "Makefile",
+                ".dockerignore"
+            ],
+            "note": "La CI construit l'image et la pousse sur ghcr.io avec le jeton du run (GITHUB_TOKEN), qui expire avec lui ; elle écrit ensuite l'empreinte de l'image dans le dépôt de déploiement avec une clé qui ne peut écrire que là (K3S_STACK_DEPLOY_KEY), un secret GitHub qui n'entre jamais dans ce dépôt. Aucun de ces fichiers ne contient de secret."
+        }
+    ],
+    "keys": {
+        "ed25519": "CY/IxZabrMRq/1KNbUS/WltWiDN7i9inF564ZsKF6S8=",
+        "ml-dsa-65": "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"
+    }
+}

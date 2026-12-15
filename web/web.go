@@ -133,6 +133,8 @@ func (s *Server) Handler() http.Handler {
 		// The declaration is stellar.mesa.black's, as the legal notice is.
 		mux.HandleFunc("GET /.well-known/sablier.json", serveDeclaration(stellar.Declaration))
 		mux.HandleFunc("GET /.well-known/sablier.json.sig", serveDeclaration(stellar.DeclarationSignature))
+		mux.HandleFunc("GET /.well-known/crypto-declaration.json", serveDeclaration(stellar.CryptoDeclaration))
+		mux.HandleFunc("GET /.well-known/crypto-declaration.json.sig", serveDeclaration(stellar.CryptoDeclarationSignature))
 	}
 	mux.Handle("GET /audit/", auditFiles())
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, "ok\n") })
