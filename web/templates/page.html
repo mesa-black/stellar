@@ -227,6 +227,7 @@
   </p>
   <p class="links credit">{{.T "footer.proofs"}}</p>
   <p class="links credit">{{.T "footer.design"}}</p>
+  <p class="links credit etat">{{.T "footer.etat"}} <a class="etat-bande" href="https://registre.mesa.black/" rel="noopener noreferrer" target="_blank"><img src="/etat.svg" width="425" height="14" alt="{{.S "footer.etat.alt"}}"></a></p>
   <p class="links langs">
     {{range $i, $l := .Langs}}{{if $i}}<span class="sep" aria-hidden="true">·</span>{{end}}{{if $l.Current}}<span aria-current="true">{{$l.Name}}</span>{{else}}<a href="{{$l.URL}}" hreflang="{{$l.Code}}" lang="{{$l.Code}}">{{$l.Name}}</a>{{end}}{{end}}
   </p>

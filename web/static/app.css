@@ -515,3 +515,8 @@ html::before {
 @media (prefers-reduced-transparency: reduce) {
   html::before, body::before, body::after { display: none; }
 }
+
+/* The strip from Registre, served from this address (/etat.svg, by the
+   cluster's relay): nothing is loaded from elsewhere. */
+footer .etat-bande { display: block; margin-top: 8px; line-height: 0; }
+footer .etat-bande img { max-width: 100%; height: auto; }
