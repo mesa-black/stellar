@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/mesa-black/stellar"
 )
@@ -181,5 +182,37 @@ func TestRecordName(t *testing.T) {
 		if got != want || (err == nil) != (want != "") {
 			t.Errorf("recordName(%q) = %q, %v; want %q", host, got, err, want)
 		}
+	}
+}
+
+// The loop keeps going after a failed run, and stops when asked, between runs.
+func TestAnnounceLoopSurvivesFailuresAndStops(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	runs := 0
+	out := &bytes.Buffer{}
+	a := announcer{
+		zone: "example.org",
+		ttl:  300,
+		out:  out,
+		inspect: func(context.Context, string) (stellar.Host, error) {
+			runs++
+			if runs == 3 {
+				cancel()
+			}
+			return stellar.Host{}, errors.New("connection refused")
+		},
+	}
+	done := make(chan struct{})
+	go func() { a.loop(ctx, []string{"example.org"}, time.Millisecond); close(done) }()
+	select {
+	case <-done:
+	case <-time.After(5 * time.Second):
+		t.Fatal("the loop did not stop")
+	}
+	if runs != 3 {
+		t.Errorf("runs = %d, want 3", runs)
+	}
+	if got := strings.Count(out.String(), "run failed:"); got != 3 {
+		t.Errorf("%d failures reported, want 3:\n%s", got, out)
 	}
 }

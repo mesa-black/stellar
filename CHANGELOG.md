@@ -4,6 +4,12 @@ What each release of the command line brought. The website follows `main`
 and may be ahead of the last entry: what it has gained since is under
 *Unreleased*.
 
+## Unreleased
+
+- `stellar announce -every 5m` stays up and runs again after each interval,
+  instead of being started by cron each time; a failed run is printed and
+  the next one tries again, SIGTERM stops it between two runs.
+
 ## v0.7.0 — 2026-12-09
 
 What your own browser received, checked against the logs.

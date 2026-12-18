@@ -11,7 +11,9 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"os/signal"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/mesa-black/stellar"
@@ -40,6 +42,7 @@ func announce(args []string) error {
 	zone := fs.String("zone", "", "the DNS `zone` at Gandi the hosts belong to, e.g. example.org")
 	ttl := fs.Int("ttl", 300, "lifetime of the records, in `seconds` (Gandi accepts 300 and more)")
 	dry := fs.Bool("dry-run", false, "print the records and publish nothing; needs no token")
+	every := fs.Duration("every", 0, "run again after each `interval` (e.g. 5m) and never exit on a failure; 0 runs once")
 	fs.Usage = func() {
 		fmt.Fprintln(fs.Output(), "Usage: GANDI_TOKEN=… stellar announce -zone <zone> [flags] <host>...")
 		fs.PrintDefaults()
@@ -51,6 +54,9 @@ func announce(args []string) error {
 	}
 	if *ttl < 300 {
 		return fmt.Errorf("-ttl %d: Gandi accepts 300 seconds and more", *ttl)
+	}
+	if *every < 0 || (*every > 0 && *every < time.Minute) {
+		return fmt.Errorf("-every %s: one minute or more, or 0 to run once", *every)
 	}
 
 	a := announcer{
@@ -68,7 +74,31 @@ func announce(args []string) error {
 		}
 		a.records = &gandi{base: "https://api.gandi.net/v5/livedns", zone: a.zone, token: token, client: gandiClient}
 	}
-	return a.run(context.Background(), fs.Args())
+	if *every == 0 {
+		return a.run(context.Background(), fs.Args())
+	}
+	// A long-running process instead of a CronJob: on a small node, starting
+	// a pod every five minutes costs more than the work itself. SIGTERM (the
+	// pod stopping) ends the wait, never a run half done.
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
+	defer stop()
+	a.loop(ctx, fs.Args(), *every)
+	return nil
+}
+
+// loop runs every interval until ctx ends. A failure is printed, and the next
+// run tries again: the hosts that failed stay as they were, as with a single run.
+func (a announcer) loop(ctx context.Context, hosts []string, interval time.Duration) {
+	for {
+		if err := a.run(context.WithoutCancel(ctx), hosts); err != nil {
+			fmt.Fprintf(a.out, "run failed: %v; next in %s\n", err, interval)
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(interval):
+		}
+	}
 }
 
 // records is the part of a DNS provider announce needs: the TLSA record set

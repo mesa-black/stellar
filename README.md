@@ -126,7 +126,7 @@ stellar announce -zone example.org -dry-run example.org www.example.org   # prin
 GANDI_TOKEN=… stellar announce -zone example.org example.org www.example.org
 ```
 
-It is meant to run every few minutes. What it does and does not do:
+It is meant to run every few minutes: from cron, or as a process that stays up with `-every 5m`, which runs at once, then after each interval, prints a failure and tries again next time, and stops between two runs on SIGTERM. On a small server, one process that waits costs less than a container started every five minutes. What it does and does not do:
 
 - The key comes from a TLS handshake whose certificate chain verifies. No private key is read, and a host that does not answer, or answers with a certificate the machine does not trust, keeps the record it had. Nothing is ever deleted.
 - Between a renewal and the next run, plus the record's lifetime in caches (`-ttl`, 300 seconds by default), the DNS announces the previous key. A client that enforces DANE would refuse the site for those minutes; browsers do not enforce it.
