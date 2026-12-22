@@ -21,7 +21,7 @@ The key of the page in front of you, drawn as a constellation, as your own machi
 La clé de la page devant vous, dessinée en constellation, telle que votre machine l'a reçue. Remarquez quand la clé d'un site change, et comparez-la en un clic à celle que reçoit un serveur situé ailleurs.
 
 **Español**
-La clave de la página que tiene delante, dibujada como una constelación, tal como la recibió su máquina. Note cuándo cambia la clave de un sitio y compárela con un clic con la que recibe un servidor en otro lugar.
+La clave de la página que tiene delante, dibujada como una constelación, tal como la recibió su máquina. Detecte cuándo cambia la clave de un sitio y compárela con un clic con la que recibe un servidor en otro lugar.
 
 ## Description
 

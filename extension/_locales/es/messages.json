@@ -48,7 +48,7 @@
     "message": "Recordar este cielo en su lugar"
   },
   "checkText": {
-    "message": "Esta es la clave que recibió su máquina. Pregunte a stellar.mesa.black si su servidor recibe la misma: dos claves distintas es lo que parece una interceptación. El nombre del sitio y esta huella se envían, solo cuando usted pulsa."
+    "message": "Esta es la clave que recibió su máquina. Pregunte a stellar.mesa.black si su servidor recibe la misma: dos claves distintas son la señal de una interceptación. El nombre del sitio y esta huella se envían solo cuando usted pulsa."
   },
   "checkGo": {
     "message": "Comparar con lo que ve el servidor"
