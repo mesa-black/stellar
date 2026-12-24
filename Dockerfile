@@ -18,7 +18,7 @@
 # machine that builds.
 # Pinned by digest: a tag is a pointer somebody else moves, and what compiles
 # the binary should be the bytes that were checked. Update it on purpose.
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 WORKDIR /src
 # No dependency outside the standard library: go.mod is the whole manifest.
 COPY go.mod ./
